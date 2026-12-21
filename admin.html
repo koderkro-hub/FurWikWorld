@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101018">
+  <title>Управление изображениями — FurWikWorld</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+  <header class="top"><a href="./" class="brand">FurWik<span>World</span><small>MEDIA ADMIN</small></a><a href="./" class="back">← На сайт</a></header>
+  <main class="wrap">
+    <section class="intro"><div class="eyebrow">FURWIKWORLD / CONTROL PANEL</div><h1>Библиотека изображений</h1><p>Загружай фотографии, добавляй подписи и источники, связывай изображения со статьями.</p></section>
+    <section id="authPanel" class="panel">
+      <h2>Вход администратора</h2>
+      <p class="muted">Войди с помощью почты и пароля Supabase. Если аккаунта ещё нет, его можно создать здесь.</p>
+      <form id="authForm" class="form-grid">
+        <label>Электронная почта<input id="email" type="email" autocomplete="email" required></label>
+        <label>Пароль<input id="password" type="password" autocomplete="current-password" minlength="8" required></label>
+        <div class="actions"><button type="submit" class="primary" id="loginBtn">Войти</button><button type="button" class="secondary" id="signupBtn">Создать аккаунт</button></div>
+      </form>
+      <p id="authMessage" class="message" aria-live="polite"></p>
+    </section>
+    <section id="pendingPanel" class="panel hidden">
+      <h2>Аккаунт создан, но ещё не назначен администратором</h2>
+      <p class="muted">Скопируй свой User ID и выполни SQL-команду в Supabase → SQL Editor. Это одноразовая настройка владельца проекта.</p>
+      <div class="copyline"><code id="userId"></code><button class="secondary" id="copyUserId">Копировать ID</button></div>
+      <pre id="promoteSql"></pre><button class="primary" id="copySql">Скопировать SQL</button>
+      <p class="muted small">После выполнения SQL нажми «Проверить доступ». Не передавай этот доступ другим людям.</p>
+      <div class="actions"><button class="primary" id="checkAdmin">Проверить доступ</button><button class="secondary" id="logoutPending">Выйти</button></div>
+      <p id="pendingMessage" class="message" aria-live="polite"></p>
+    </section>
+    <section id="adminPanel" class="hidden">
+      <div class="panel userbar"><div><strong>Режим администратора</strong><p id="signedInAs" class="muted"></p></div><button class="secondary" id="logoutBtn">Выйти</button></div>
+      <div class="panel">
+        <h2>Добавить изображения</h2>
+        <p class="muted">Можно выбрать сразу несколько файлов. Форматы: JPG, PNG, WebP, GIF, AVIF. Максимум 15 МБ на файл.</p>
+        <form id="uploadForm" class="form-grid">
+          <label class="wide">Файлы изображений<input id="files" type="file" accept="image/jpeg,image/png,image/webp,image/gif,image/avif" multiple required></label>
+          <label>ID статьи (необязательно)<input id="articleId" placeholder="например: fursuit или history"></label>
+          <label>Порядок показа<input id="sortOrder" type="number" value="0"></label>
+          <label>Alt-текст (RU)<input id="altRu" placeholder="Что изображено на картинке"></label>
+          <label>Alt text (EN)<input id="altEn" placeholder="What the image shows"></label>
+          <label>Подпись (RU)<input id="captionRu" placeholder="Подпись к изображению"></label>
+          <label>Caption (EN)<input id="captionEn" placeholder="Image caption"></label>
+          <label class="wide">Источник / URL<input id="sourceUrl" type="url" placeholder="https://..."></label>
+          <label>Автор / атрибуция<input id="credit" placeholder="Имя автора или организации"></label>
+          <label>Лицензия<input id="license" placeholder="Например, CC BY 4.0"></label>
+          <label class="check wide"><input id="isCover" type="checkbox"> Сделать обложкой статьи</label>
+          <div class="actions wide"><button class="primary" id="uploadBtn" type="submit">Загрузить изображения</button><span id="uploadMessage" class="message"></span></div>
+        </form>
+      </div>
+      <div class="panel">
+        <div class="library-head"><div><h2>Медиатека</h2><p class="muted">Все загруженные изображения проекта.</p></div><button class="secondary" id="refreshBtn">Обновить</button></div>
+        <div id="mediaGrid" class="media-grid"><p class="muted">Загрузка списка…</p></div>
+      </div>
+    </section>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="admin.js"></script>
+</body>
+</html>
