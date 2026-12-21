@@ -122,3 +122,11 @@ body::before{
 
 /* Private 18+ gallery */
 .adult-gallery-image{display:block;width:100%;max-height:520px;object-fit:contain;background:#090910;border-radius:14px;margin:0 0 14px}.adult-entry{overflow:hidden}.adult-upload-label{display:block;margin:12px 0}.adult-upload-label input{display:block;margin-top:8px;max-width:100%}
+
+
+/* Compact previews in the 18+ moderation queue */
+.adult-admin-heading{display:flex;align-items:center;gap:12px;margin-bottom:12px;min-width:0}
+.adult-admin-thumb,.adult-admin-thumb-placeholder{display:block;flex:0 0 64px;width:64px;height:64px;object-fit:cover;object-position:center;border-radius:10px;background:#090910;border:1px solid rgba(255,255,255,.12)}
+.adult-admin-thumb-placeholder{display:grid;place-items:center;color:#aaa;font-weight:700;font-size:15px}
+.adult-admin-heading-text{min-width:0}
+.adult-admin-heading-text h3{margin:4px 0 0}
