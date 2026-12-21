@@ -149,13 +149,21 @@
     const {data,error}=await db.from("fw_adult_content").select("*").order("created_at",{ascending:false}).limit(100);
     if(error){grid.innerHTML='<p class="empty">Ошибка: '+escapeHtml(errorText(error))+'</p>';return}
     if(!data?.length){grid.innerHTML='<p class="empty">Очередь 18+ пока пуста.</p>';return}
-    grid.innerHTML=data.map(item=>{
+    const signed=await Promise.all(data.map(async item=>{
+      if(!item.storage_path)return null;
+      const {data:result}=await db.storage.from("fw-adult-gallery").createSignedUrl(item.storage_path,3600);
+      return result?.signedUrl||null;
+    }));
+    grid.innerHTML=data.map((item,index)=>{
       const tags=(item.tags||[]).slice(0,20).map(escapeHtml).join(", ");
       const pending=item.status==="pending";
       const actions=pending
         ? '<div class="actions"><button class="primary" data-adult-approve="'+item.id+'">Получить изображение с e621 и опубликовать</button><button class="secondary" data-adult-reject="'+item.id+'">Отклонить</button></div>'
         : '<p class="meta">Статус: '+escapeHtml(item.status)+'</p>'+(item.storage_path?'<p class="success">Изображение в закрытом хранилище.</p>':'');
-      return '<article class="draft-card"><div class="draft-meta">'+(item.origin==="auto"?"Автопоиск":"Добавлено вручную")+' · '+new Date(item.created_at).toLocaleString("ru-RU")+'</div><h3>'+escapeHtml(item.title)+'</h3><p>Автор: '+escapeHtml(item.artist||"не указан")+'</p><p>Теги: '+tags+'</p><p>Лицензия: '+escapeHtml(item.license||"не проверена")+'</p><p><a href="'+escapeHtml(item.source_url)+'" target="_blank" rel="noopener noreferrer">Открыть оригинал ↗</a></p><p class="muted">'+escapeHtml(item.editorial_note||"")+'</p>'+actions+'</article>';
+      const thumbnail=signed[index]
+        ? '<img class="adult-admin-thumb" src="'+escapeHtml(signed[index])+'" alt="" loading="lazy" title="Изображение в галерее">'
+        : '<span class="adult-admin-thumb-placeholder" title="Изображение появится после импорта">18+</span>';
+      return '<article class="draft-card adult-admin-card"><div class="adult-admin-heading">'+thumbnail+'<div class="adult-admin-heading-text"><div class="draft-meta">'+(item.origin==="auto"?"Автопоиск":"Добавлено вручную")+' · '+new Date(item.created_at).toLocaleString("ru-RU")+'</div><h3>'+escapeHtml(item.title)+'</h3></div></div><p>Автор: '+escapeHtml(item.artist||"не указан")+'</p><p>Теги: '+tags+'</p><p>Лицензия: '+escapeHtml(item.license||"не проверена")+'</p><p><a href="'+escapeHtml(item.source_url)+'" target="_blank" rel="noopener noreferrer">Открыть оригинал ↗</a></p><p class="muted">'+escapeHtml(item.editorial_note||"")+'</p>'+actions+'</article>';
     }).join("");
     grid.querySelectorAll("[data-adult-approve]").forEach(b=>b.addEventListener("click",()=>publishAdultItem(b.dataset.adultApprove,b)));
     grid.querySelectorAll("[data-adult-reject]").forEach(b=>b.addEventListener("click",()=>reviewAdultItem(b.dataset.adultReject,"rejected")));
