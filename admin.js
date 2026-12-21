@@ -148,13 +148,17 @@
     if(!publishedGrid||!unpublishedGrid)return;
     publishedGrid.innerHTML='<p class="muted">Загружаю опубликованные материалы…</p>';
     unpublishedGrid.innerHTML='<p class="muted">Загружаю остальные материалы…</p>';
-    const {data,error}=await db.from("fw_adult_content").select("*").order("created_at",{ascending:false}).limit(100);
-    if(error){
-      const err='<p class="empty">Ошибка: '+escapeHtml(errorText(error))+'</p>';
+    const [publishedResult,unpublishedResult]=await Promise.all([
+      db.from("fw_adult_content").select("*").eq("status","approved").order("created_at",{ascending:false}).limit(100),
+      db.from("fw_adult_content").select("*").neq("status","approved").order("created_at",{ascending:false}).limit(100)
+    ]);
+    if(publishedResult.error||unpublishedResult.error){
+      const detail=[publishedResult.error,unpublishedResult.error].filter(Boolean).map(errorText).join("; ");
+      const err='<p class="empty">Ошибка: '+escapeHtml(detail)+'</p>';
       publishedGrid.innerHTML=err;unpublishedGrid.innerHTML=err;return;
     }
-    const published=(data||[]).filter(item=>item.status==="approved");
-    const unpublished=(data||[]).filter(item=>item.status!=="approved");
+    const published=publishedResult.data||[];
+    const unpublished=unpublishedResult.data||[];
     async function renderGroup(grid,items,emptyText,offset){
       if(!items.length){grid.innerHTML='<p class="empty">'+emptyText+'</p>';return;}
       const signed=await Promise.all(items.map(async item=>{
