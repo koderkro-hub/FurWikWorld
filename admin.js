@@ -216,6 +216,15 @@
     await loadAdultQueue();
   });
   $("adultRefreshBtn").addEventListener("click",loadAdultQueue);
+  $("adultClearBtn").addEventListener("click",async()=>{
+    if(!confirm("Удалить все найденные автоматически материалы, которые ещё ожидают проверки? Ручные добавления и опубликованные материалы останутся."))return;
+    $("adultClearBtn").disabled=true;
+    const {data,error}=await db.from("fw_adult_content").delete().eq("origin","auto").eq("status","pending").select("id");
+    $("adultClearBtn").disabled=false;
+    if(error){message("adultSearchMessage","Не удалось очистить найденное: "+errorText(error),"error");return}
+    message("adultSearchMessage","Удалено найденных материалов: "+(data?.length||0)+". Ручные и опубликованные записи сохранены.","success");
+    await loadAdultQueue();
+  });
 
   async function loadMedia() {
     const grid = $("mediaGrid");
