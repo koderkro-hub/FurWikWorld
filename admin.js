@@ -201,7 +201,8 @@
     await loadAdultQueue();
   });
   $("adultRefreshBtn").addEventListener("click",loadAdultQueue);
-\n  async function loadMedia() {
+
+  async function loadMedia() {
     const grid = $("mediaGrid");
     grid.innerHTML = '<p class="muted">Загружаю медиатеку…</p>';
     const { data, error } = await db.from("fw_media").select("*").order("created_at", { ascending: false });
