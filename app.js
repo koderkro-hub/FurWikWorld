@@ -58,7 +58,7 @@
   const target=$("#adultCatalog"); if(!target)return;
   try{
    const client=window.supabase?.createClient
-    ? window.supabase.createClient("https://jbxisyyarxdbchxpgkgk.supabase.co","eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJjb25uZWN0IiwicmVmIjoiamJ4aXN5eWFyeGRiY2h4cGdrZ2drIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc4Mzg2NzksImV4cCI6MjExMzQxNDY3OX0.nReQ3rdt8uS7f9H4vrf9Ddu56xHXM70UYaU4SCjQATU")
+    ? window.supabase.createClient("https://jbxisyyarxdbchxpgkgk.supabase.co","eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImpieGlzeXlhcnhkY2h4cGdrZ2drIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc4Mzg2NzksImV4cCI6MjExMzQxNDY3OX0.nReQ3rdt8uS7f9H4vrf9Ddu56xHXM70UYaU4SCjQATU")
     : null;
    let adminSession=null,isAdmin=false;
    if(client){
