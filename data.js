@@ -176,7 +176,7 @@ window.FW_DATA = {
   ,["Content warning (CW)","Предупреждение о содержании","Краткая пометка о потенциально тяжёлых или чувствительных темах до просмотра материала.","A brief notice about potentially distressing or sensitive topics before viewing material."]
   ,["Trigger warning (TW)","Триггер-предупреждение","Предупреждение о темах, которые могут вызвать сильный эмоциональный отклик у части аудитории.","A warning about topics that may cause a strong emotional response for some viewers."]
   ,["Blocklist","Список блокировки","Список аккаунтов или тем, которые пользователь предпочитает скрывать.","A list of accounts or topics a user chooses to hide."]
-  ,["Alt text","Альтернативный текст","Текстовое описание изображения для доступности, в том числе для пользователей экранных дикторов.","A text description of an image for accessibility, including screen-reader users."]
+  ,["Alt text","Альтернативный текст","Текстовое описание изображения для доступности, в том числе для пользователей экранных дикторов.","A text description of an image for accessibility, including screen-reader users."],
  ["Original species","Авторский вид","Вымышленный вид, созданный автором с собственными признаками и правилами.","A fictional species created by an artist with its own traits and rules."],
  ["Semi-open species","Полуоткрытый вид","Вид, использование которого разрешено с определёнными ограничениями.","A species that can be used under certain restrictions."],
  ["Mythical creature","Мифическое существо","Персонаж, основанный на мифах, легендах или фольклоре.","A character based on myth, legend or folklore."],
