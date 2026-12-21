@@ -152,30 +152,34 @@
     grid.innerHTML=data.map(item=>{
       const tags=(item.tags||[]).slice(0,20).map(escapeHtml).join(", ");
       const pending=item.status==="pending";
+      const imageState=item.storage_path?'<p class="success">Изображение загружено в закрытое хранилище.</p>':'<label class="wide adult-upload-label">Изображение (JPG, PNG, WebP до 5 МБ)<input type="file" accept="image/jpeg,image/png,image/webp" data-adult-file="'+item.id+'" '+(pending?'':'disabled')+'></label><button class="secondary" data-adult-upload="'+item.id+'" '+(pending?'':'disabled')+'>Загрузить изображение</button>';
       const actions=pending
-        ? '<div class="actions"><button class="primary" data-adult-approve="'+item.id+'">Проверить и опубликовать</button><button class="secondary" data-adult-reject="'+item.id+'">Отклонить</button></div>'
+        ? '<div class="actions">'+(item.storage_path?'<button class="primary" data-adult-approve="'+item.id+'">Проверить и опубликовать</button>':'<span class="muted small">Сначала загрузи изображение</span>')+'<button class="secondary" data-adult-reject="'+item.id+'">Отклонить</button></div>'
         : '<p class="meta">Статус: '+escapeHtml(item.status)+'</p>';
-      return '<article class="draft-card"><div class="draft-meta">'+(item.origin==="auto"?"Автопоиск":"Добавлено вручную")+' · '+new Date(item.created_at).toLocaleString("ru-RU")+'</div><h3>'+escapeHtml(item.title)+'</h3><p>Автор: '+escapeHtml(item.artist||"не указан")+'</p><p>Теги: '+tags+'</p><p>Лицензия: '+escapeHtml(item.license||"не проверена")+'</p><p><a href="'+escapeHtml(item.source_url)+'" target="_blank" rel="noopener noreferrer">Открыть оригинал ↗</a></p><p class="muted">'+escapeHtml(item.editorial_note||"")+'</p>'+actions+'</article>';
+      return '<article class="draft-card"><div class="draft-meta">'+(item.origin==="auto"?"Автопоиск":"Добавлено вручную")+' · '+new Date(item.created_at).toLocaleString("ru-RU")+'</div><h3>'+escapeHtml(item.title)+'</h3><p>Автор: '+escapeHtml(item.artist||"не указан")+'</p><p>Теги: '+tags+'</p><p>Лицензия: '+escapeHtml(item.license||"не проверена")+'</p><p><a href="'+escapeHtml(item.source_url)+'" target="_blank" rel="noopener noreferrer">Открыть оригинал ↗</a></p><p class="muted">'+escapeHtml(item.editorial_note||"")+'</p>'+imageState+actions+'</article>';
     }).join("");
+    grid.querySelectorAll("[data-adult-upload]").forEach(b=>b.addEventListener("click",()=>uploadAdultImage(b.dataset.adultUpload,b)));
     grid.querySelectorAll("[data-adult-approve]").forEach(b=>b.addEventListener("click",()=>reviewAdultItem(b.dataset.adultApprove,"approved")));
     grid.querySelectorAll("[data-adult-reject]").forEach(b=>b.addEventListener("click",()=>reviewAdultItem(b.dataset.adultReject,"rejected")));
   }
-  async function reviewAdultItem(id,status) {
-    const {data:item,error:readError}=await db.from("fw_adult_content").select("*").eq("id",id).maybeSingle();
-    if(readError||!item){alert(errorText(readError)||"Материал не найден.");return}
-    if(status==="approved"){
-      if(!confirm("Подтверждаешь, что материал законен, персонажи однозначно взрослые, согласие и права/разрешение автора проверены? Публикуется только ссылка на оригинал."))return;
-      let license=item.license||"";
-      if(!license||license.startsWith("Not verified")) license=prompt("Укажи подтверждённую лицензию или разрешение автора:","")||"";
-      if(!license.trim()) { alert("Без подтверждения прав материал останется в очереди."); return; }
-      const {error}=await db.from("fw_adult_content").update({status:"approved",license:license.trim(),reviewed_at:new Date().toISOString(),reviewed_by:currentUser.id}).eq("id",id).eq("status","pending");
-      if(error){alert(errorText(error));return}
-    } else {
-      if(!confirm("Отклонить этот материал?"))return;
-      const {error}=await db.from("fw_adult_content").update({status:"rejected",reviewed_at:new Date().toISOString(),reviewed_by:currentUser.id}).eq("id",id).eq("status","pending");
-      if(error){alert(errorText(error));return}
-    }
-    await loadAdultQueue();
+  async function uploadAdultImage(id,button) {
+    const input=$("adultQueue").querySelector('[data-adult-file="'+id+'"]'), file=input?.files?.[0];
+    if(!file){alert("Сначала выбери изображение.");return}
+    if(!["image/jpeg","image/png","image/webp"].includes(file.type)||file.size>5242880){alert("Разрешены только JPG, PNG или WebP до 5 МБ.");return}
+    if(!(await hasValidImageSignature(file))){alert("Файл не прошёл проверку формата.");return}
+    const {data:{session}}=await db.auth.getSession();
+    if(!session?.access_token){alert("Сессия истекла. Войди снова.");return}
+    button.disabled=true;button.textContent="Загружаю…";
+    try{
+      const {data:ticket,error:ticketError}=await db.functions.invoke("fw-adult-content",{body:{action:"create-upload",rowId:id,contentType:file.type,size:file.size},headers:{Authorization:"Bearer "+session.access_token}});
+      if(ticketError)throw ticketError;
+      const {error:uploadError}=await db.storage.from("fw-adult-gallery").uploadToSignedUrl(ticket.path,ticket.token,file,{contentType:file.type});
+      if(uploadError)throw uploadError;
+      const {error:attachError}=await db.functions.invoke("fw-adult-content",{body:{action:"attach-image",rowId:id,path:ticket.path},headers:{Authorization:"Bearer "+session.access_token}});
+      if(attachError)throw attachError;
+      alert("Изображение загружено в закрытое хранилище. Теперь материал можно проверить и опубликовать.");
+      await loadAdultQueue();
+    }catch(error){alert("Не удалось загрузить изображение: "+errorText(error));button.disabled=false;button.textContent="Загрузить изображение";}
   }
   $("adultAddForm").addEventListener("submit",async e=>{
     e.preventDefault();
