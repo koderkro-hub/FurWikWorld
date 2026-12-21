@@ -194,7 +194,9 @@
   });
   $("adultSearchBtn").addEventListener("click",async()=>{
     $("adultSearchBtn").disabled=true;message("adultSearchMessage","Ищу открытые записи с рейтингом Explicit…");
-    const {data,error}=await db.functions.invoke("fw-adult-content",{body:{action:"search"}});
+    const {data:{session}}=await db.auth.getSession();
+    if(!session?.access_token){$("adultSearchBtn").disabled=false;message("adultSearchMessage","Сессия входа истекла. Выйди из панели и войди снова.","error");return}
+    const {data,error}=await db.functions.invoke("fw-adult-content",{body:{action:"search"},headers:{Authorization:"Bearer "+session.access_token}});
     $("adultSearchBtn").disabled=false;
     if(error){
       let detail=errorText(error);
