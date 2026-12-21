@@ -46,7 +46,7 @@ assert.ok(patternMatch, "Generator article-index pattern is missing");
 const pattern = vm.runInNewContext(patternMatch[1]);
 const matches = [...dataSource.matchAll(pattern)];
 assert.equal(matches.length, data.articles.length, "Generator cannot parse every static article");
-assert.deepEqual(matches.map((item) => item[1]).sort(), data.articles.map((item) => item.id).sort(), "Generator article index differs from FW_DATA");
+assert.equal(matches.map((item) => item[1]).sort().join("|"), Array.from(data.articles, (item) => item.id).sort().join("|"), "Generator article index differs from FW_DATA");
 
 function readBodyArray(field, from) {
   const key = new RegExp('(?:' + field + '|"'+field+'")\\s*:\\s*', "g");
@@ -58,13 +58,13 @@ function readBodyArray(field, from) {
     const char = dataSource[i];
     if (quoted) {
       if (escaped) escaped = false;
-      else if (char === "\\\\") escaped = true;
+      else if (char === "\\") escaped = true;
       else if (char === '"') quoted = false;
       continue;
     }
     if (char === '"') quoted = true;
     else if (char === "[") depth++;
-    else if (char === "]" && --depth === 0) return JSON.parse(dataSource.slice(start, i + 1));
+    else if (char === "]" && --depth === 0) return { value: JSON.parse(dataSource.slice(start, i + 1)), end: i + 1 };
   }
   throw new Error("Unclosed " + field + " body");
 }
@@ -73,8 +73,8 @@ for (const match of matches) {
   const bodyB = dataSource.indexOf('"body":', match.index);
   const bodyStart = Math.min(...[bodyA, bodyB].filter((value) => value >= 0));
   const ru = readBodyArray("ru", bodyStart);
-  const en = readBodyArray("en", dataSource.indexOf("]", bodyStart) + 1);
-  assert.ok(ru.length && en.length, "Generator could not parse bilingual body: " + match[1]);
+  const en = readBodyArray("en", ru.end);
+  assert.ok(ru.value.length && en.value.length, "Generator could not parse bilingual body: " + match[1]);
 }
 
 console.log("FurWikWorld validation passed:", {
