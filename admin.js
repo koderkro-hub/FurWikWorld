@@ -62,6 +62,13 @@
     if (!files.length) return message("uploadMessage", "Сначала выбери изображения.", "error");
     const allowed = ["image/jpeg","image/png","image/webp","image/gif","image/avif"];
     if (files.some(f => !allowed.includes(f.type) || f.size > 15 * 1024 * 1024)) return message("uploadMessage", "Проверь файлы: только JPG, PNG, WebP, GIF, AVIF до 15 МБ каждый.", "error");
+    for (const file of files) {
+      try {
+        if (!(await hasValidImageSignature(file))) return message("uploadMessage", "Файл «" + file.name + "» не похож на настоящее изображение указанного формата.", "error");
+      } catch {
+        return message("uploadMessage", "Не удалось проверить файл «" + file.name + "». Попробуй другое изображение.", "error");
+      }
+    }
     $("uploadBtn").disabled = true;
     let done = 0;
     for (const file of files) {
@@ -92,6 +99,17 @@
     await loadMedia();
     if (done) message("uploadMessage", "Готово! Добавлено изображений: " + done, "success");
   });
+
+  async function hasValidImageSignature(file) {
+    const bytes = new Uint8Array(await file.slice(0, 16).arrayBuffer());
+    const ascii = (start, end) => String.fromCharCode(...bytes.slice(start, end));
+    if (file.type === "image/jpeg") return bytes[0] === 0xff && bytes[1] === 0xd8 && bytes[2] === 0xff;
+    if (file.type === "image/png") return bytes.slice(0, 8).join(",") === "137,80,78,71,13,10,26,10";
+    if (file.type === "image/gif") return ["GIF87a", "GIF89a"].includes(ascii(0, 6));
+    if (file.type === "image/webp") return ascii(0, 4) === "RIFF" && ascii(8, 12) === "WEBP";
+    if (file.type === "image/avif") return ascii(4, 8) === "ftyp" && ["avif", "avis"].includes(ascii(8, 12));
+    return false;
+  }
 
   async function loadMedia() {
     const grid = $("mediaGrid");
