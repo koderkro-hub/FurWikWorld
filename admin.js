@@ -196,7 +196,18 @@
     $("adultSearchBtn").disabled=true;message("adultSearchMessage","Ищу открытые записи с рейтингом Explicit…");
     const {data,error}=await db.functions.invoke("fw-adult-content",{body:{action:"search"}});
     $("adultSearchBtn").disabled=false;
-    if(error){message("adultSearchMessage","Ошибка поиска: "+errorText(error),"error");return}
+    if(error){
+      let detail=errorText(error);
+      if(error.context){
+        try{
+          const body=await error.context.clone().json();
+          detail+=" (HTTP "+error.context.status+"): "+(body?.error||body?.message||JSON.stringify(body));
+        }catch{
+          try{detail+=" (HTTP "+error.context.status+"): "+(await error.context.clone().text()).slice(0,400)}catch{}
+        }
+      }
+      message("adultSearchMessage","Ошибка поиска: "+detail,"error");return
+    }
     message("adultSearchMessage","Найдено: "+(data?.found||0)+", добавлено в очередь: "+(data?.queued||0)+". Ничего не опубликовано автоматически.",data?.queued?"success":"");
     await loadAdultQueue();
   });
