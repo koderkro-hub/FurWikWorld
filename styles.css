@@ -130,3 +130,6 @@ body::before{
 .adult-admin-thumb-placeholder{display:grid;place-items:center;color:#aaa;font-weight:700;font-size:15px}
 .adult-admin-heading-text{min-width:0}
 .adult-admin-heading-text h3{margin:4px 0 0}
+
+/* Numbering for Yiff moderation results */
+.adult-admin-number{display:inline-block;font-weight:800;color:var(--accent,#c5a3ff);font-variant-numeric:tabular-nums;margin-right:2px}
