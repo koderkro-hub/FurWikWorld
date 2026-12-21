@@ -157,9 +157,10 @@
     grid.innerHTML=data.map((item,index)=>{
       const tags=(item.tags||[]).slice(0,20).map(escapeHtml).join(", ");
       const pending=item.status==="pending";
-      const actions=pending
+      const actions=(pending
         ? '<div class="actions"><button class="primary" data-adult-approve="'+item.id+'">Получить изображение с e621 и опубликовать</button><button class="secondary" data-adult-reject="'+item.id+'">Отклонить</button></div>'
-        : '<p class="meta">Статус: '+escapeHtml(item.status)+'</p>'+(item.storage_path?'<p class="success">Изображение в закрытом хранилище.</p>':'');
+        : '<p class="meta">Статус: '+escapeHtml(item.status)+'</p>'+(item.storage_path?'<p class="success">Изображение в закрытом хранилище.</p>':''))+
+        '<div class="actions"><button class="secondary" data-adult-delete="'+item.id+'">Удалить из Yiff</button></div>';
       const thumbnail=signed[index]
         ? '<img class="adult-admin-thumb" src="'+escapeHtml(signed[index])+'" alt="" loading="lazy" title="Изображение в галерее">'
         : '<span class="adult-admin-thumb-placeholder" title="Изображение появится после импорта">18+</span>';
@@ -167,6 +168,7 @@
     }).join("");
     grid.querySelectorAll("[data-adult-approve]").forEach(b=>b.addEventListener("click",()=>publishAdultItem(b.dataset.adultApprove,b)));
     grid.querySelectorAll("[data-adult-reject]").forEach(b=>b.addEventListener("click",()=>reviewAdultItem(b.dataset.adultReject,"rejected")));
+    grid.querySelectorAll("[data-adult-delete]").forEach(b=>b.addEventListener("click",()=>deleteAdultItem(b.dataset.adultDelete,b)));
   }
   async function publishAdultItem(id,button){
     const license=prompt("Укажи подтверждённую лицензию или документированное разрешение автора на копирование и публикацию (например, CC BY 4.0 или ссылка/описание письменного разрешения). Если права не проверены — нажми «Отмена».","");
@@ -183,6 +185,19 @@
       alert("Готово: изображение сохранено в закрытой галерее ("+data.format+", "+Math.round(data.size/1024)+" КБ), материал опубликован.");
       await loadAdultQueue();
     }catch(error){alert("Не удалось опубликовать: "+errorText(error));button.disabled=false;button.textContent=original;}
+  }
+  async function deleteAdultItem(id,button){
+    if(!confirm("Удалить этот материал из Yiff без возможности восстановления? Если у него есть сохранённое изображение, оно тоже будет удалено из закрытого хранилища."))return;
+    const {data:{session}}=await db.auth.getSession();
+    if(!session?.access_token){alert("Сессия истекла. Войди снова.");return}
+    button.disabled=true;const original=button.textContent;button.textContent="Удаляю…";
+    try{
+      const {data,error}=await db.functions.invoke("fw-adult-content",{body:{action:"delete",rowId:id},headers:{Authorization:"Bearer "+session.access_token}});
+      if(error)throw error;
+      if(!data?.ok)throw new Error(data?.error||"Не удалось удалить материал.");
+      if(data.storageWarning)alert(data.storageWarning);
+      await loadAdultQueue();
+    }catch(error){alert("Не удалось удалить: "+errorText(error));button.disabled=false;button.textContent=original;}
   }
   async function reviewAdultItem(id,status){
     if(status!=="rejected"||!confirm("Отклонить этот материал?"))return;
