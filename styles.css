@@ -132,4 +132,4 @@ body::before{
 .adult-admin-heading-text h3{margin:4px 0 0}
 
 /* Numbering for Yiff moderation results */
-.adult-admin-number{display:inline-block;font-weight:800;color:var(--accent,#c5a3ff);font-variant-numeric:tabular-nums;margin-right:2px}
+.adult-admin-number{display:inline-block;font-size:1.2rem;line-height:1.2;font-weight:900;color:var(--accent,#c5a3ff);font-variant-numeric:tabular-nums;margin-right:4px;vertical-align:-1px}
