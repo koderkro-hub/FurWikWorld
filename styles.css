@@ -19,8 +19,6 @@ footer{border-top:1px solid var(--line);padding:24px max(calc((100vw - var(--max
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
 
 /* Separate age-gated section */
-.desktop-nav .adult-nav{color:#ffad83;border:1px solid #ff874d45;padding:6px 9px;border-radius:7px}.adult-gate,.adult-content{max-width:760px;margin:34px auto 0;padding:34px;border:1px solid #ff874d45;border-radius:16px;background:linear-gradient(145deg,#2b202a,#191822)}.adult-mark{font-size:58px;font-weight:800;letter-spacing:-4px;color:#ff874d}.adult-mark span{font-size:30px;color:#b99af4}.adult-gate h2,.adult-content h2{font-size:25px;letter-spacing:-.8px;margin:8px 0 12px}.adult-gate p,.adult-content p,.adult-content li{color:#b5aebd;font-size:13px;line-height:1.8}.adult-actions{display:flex;gap:15px;align-items:center;flex-wrap:wrap;margin:22px 0}.adult-yes,.adult-exit{border:0;border-radius:9px;background:var(--orange);color:#211820;font-weight:800;padding:12px 17px;cursor:pointer}.adult-no{color:#aaa1b4;font-size:12px}.adult-gate small{display:block;border-top:1px solid var(--line);padding-top:17px;color:#81798d;font-size:11px;line-height:1.8}.adult-content-head{display:flex;gap:12px;align-items:center}.adult-pill{background:#ff874d20;border:1px solid #ff874d60;color:#ffad83;border-radius:6px;padding:4px 8px;font-size:10px;font-weight:800;letter-spacing:1px}.adult-content ul{padding-left:20px;margin-bottom:25px}
-@media(max-width:520px){.adult-gate,.adult-content{padding:23px;margin-top:25px}.adult-gate h2,.adult-content h2{font-size:21px}.adult-yes{width:100%}}
 
 /* FurWikWorld visual archive and article imagery */
 .hero-art{background:linear-gradient(180deg,#17132020,#17132055),url("assets/furwikworld-hero.png") center/cover no-repeat;border:1px solid #ffffff18;border-radius:22px;overflow:hidden;box-shadow:0 24px 70px #0006;min-height:390px}
@@ -58,12 +56,6 @@ footer{border-top:1px solid var(--line);padding:24px max(calc((100vw - var(--max
 
 
 /* Age entry and subtle pointer-reactive details */
-.adult-age-form{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:end;margin:22px 0 12px}
-.adult-age-form label{grid-column:1/-1;color:#e8e1ee;font-size:12px;font-weight:700}
-.adult-age-form input{min-width:0;width:100%;padding:13px 14px;border:1px solid #ffffff25;border-radius:9px;background:#111019;color:#fff;font:inherit;outline:none}
-.adult-age-form input:focus{border-color:var(--orange);box-shadow:0 0 0 3px #ff874d20}
-.adult-age-form .adult-yes{white-space:nowrap}
-.adult-age-error{grid-column:1/-1;min-height:18px;margin:0;color:#ff9b91;font-size:12px}
 .hero-art{position:relative;--mouse-x:50%;--mouse-y:50%;transition:transform .35s ease,box-shadow .35s ease}
 .hero-art:after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(260px circle at var(--mouse-x) var(--mouse-y),#ffffff16,transparent 70%);opacity:.85;transition:opacity .25s}
 .hero-art:hover{box-shadow:0 28px 80px #0008,0 0 34px #a77be51a}
@@ -72,7 +64,6 @@ footer{border-top:1px solid var(--line);padding:24px max(calc((100vw - var(--max
 .photo-card:hover{transform:translateY(-3px)}
 a,button,[role="button"]{cursor:pointer}
 input,select,textarea{cursor:text}
-@media(max-width:520px){.adult-age-form{grid-template-columns:1fr}.adult-age-form .adult-yes{width:100%}}
 @media(prefers-reduced-motion:reduce){.hero-art,.feature-card,.category-card,.result-card,.photo-card{transition:none!important}.hero-art:hover,.feature-card:hover,.category-card:hover,.result-card:hover,.photo-card:hover{transform:none}}
 
 
@@ -115,24 +106,10 @@ body::before{
  body::before{animation:none}
 }
 
-.adult-entry{margin:14px 0;padding:16px;border:1px solid #ffffff20;border-radius:12px;background:#111019}
-.adult-entry h3{margin:0 0 8px;font-size:17px}
-.adult-entry p{margin:5px 0;color:#b5aebd;font-size:12px;line-height:1.7;overflow-wrap:anywhere}
-.adult-entry a{display:inline-block;margin-top:8px;color:#ffad83;font-weight:700;font-size:12px}
-
-/* Private 18+ gallery */
-.adult-gallery-image{display:block;width:100%;max-height:520px;object-fit:contain;background:#090910;border-radius:14px;margin:0 0 14px}.adult-entry{overflow:hidden}.adult-upload-label{display:block;margin:12px 0}.adult-upload-label input{display:block;margin-top:8px;max-width:100%}
 
 
-/* Compact previews in the 18+ moderation queue */
-.adult-admin-heading{display:flex;align-items:center;gap:12px;margin-bottom:12px;min-width:0}
-.adult-admin-thumb,.adult-admin-thumb-placeholder{display:block;flex:0 0 64px;width:64px;height:64px;object-fit:cover;object-position:center;border-radius:10px;background:#090910;border:1px solid rgba(255,255,255,.12)}
-.adult-admin-thumb-placeholder{display:grid;place-items:center;color:#aaa;font-weight:700;font-size:15px}
-.adult-admin-heading-text{min-width:0}
-.adult-admin-heading-text h3{margin:4px 0 0}
 
-/* Numbering for Yiff moderation results */
-.adult-admin-number{display:inline-block;font-size:1.2rem;line-height:1.2;font-weight:900;color:var(--accent,#c5a3ff);font-variant-numeric:tabular-nums;margin-right:4px;vertical-align:-1px}
+
 
 
 /* Neon night theme — soft cyan, violet and rose glow */
@@ -149,21 +126,16 @@ body::before{
   text-shadow:0 0 12px #70e7ff88;
 }
 .lang-switch:focus-visible,.hero-search:focus-within,
-.adult-age-form input:focus-visible{
-  outline:0;
-  border-color:var(--neon-cyan);
-  box-shadow:0 0 0 2px #70e7ff28,0 0 20px #70e7ff30;
-}
 .hero-search{
   box-shadow:0 12px 35px #0003,0 0 22px #a879ff16;
   transition:border-color .25s,box-shadow .25s;
 }
 .hero-search:focus-within{border-color:#70e7ff88}
-.hero-search button,.adult-yes{
+.hero-search button{
   box-shadow:0 0 12px #ff874d40,0 0 25px #ff874d20;
   transition:transform .2s,box-shadow .2s,filter .2s;
 }
-.hero-search button:hover,.adult-yes:hover{
+.hero-search button:hover{
   transform:translateY(-2px);
   filter:brightness(1.08);
   box-shadow:0 0 16px #ff874d88,0 0 34px #ff874d40;
@@ -192,12 +164,6 @@ h1 em{
 .hero-art:hover{
   box-shadow:0 28px 80px #0008,0 0 38px #70e7ff35,0 0 75px #bd91ff20;
 }
-.adult-gate,.adult-content{
-  box-shadow:0 0 24px #ff874d12,inset 0 0 24px #bd91ff0a;
-}
-.adult-pill,.desktop-nav .adult-nav{
-  box-shadow:0 0 14px #ff874d20;
-}
 a:focus-visible,button:focus-visible,[role="button"]:focus-visible{
   outline:2px solid var(--neon-cyan);
   outline-offset:3px;
@@ -225,29 +191,4 @@ a:focus-visible,button:focus-visible,[role="button"]:focus-visible{
 @media(max-width:850px){.glossary-visual-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){.glossary-visual-grid{grid-template-columns:1fr 1fr;gap:9px}.glossary-visual img{height:115px}.glossary-visual figcaption{padding:9px}.glossary-visual figcaption strong{font-size:11px}.glossary-visual figcaption span{font-size:10px}}
 
-/* Yiff information and responsive image grid */
-.adult-content{max-width:1120px}
-.adult-info,.adult-gallery-section{margin-top:30px;padding-top:24px;border-top:1px solid #ffffff18}
-.adult-subhead{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:10px}
-.adult-subhead h2{margin:0}
-.adult-species-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:20px 0}
-.adult-species-card{padding:18px;border:1px solid #a98be633;border-radius:13px;background:linear-gradient(145deg,#211e2c,#191822)}
-.adult-species-card h3{margin:0 0 8px;color:#e6d9ff;font-size:16px}
-.adult-species-card p{margin:0}
-.adult-note{padding:12px 15px;border-left:3px solid #b99af4;background:#b99af410;border-radius:0 8px 8px 0}
-.adult-gallery-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px;margin-top:18px;align-items:start}
-.adult-entry{min-width:0;border:1px solid #ffffff18;border-radius:13px;background:#171620;overflow:hidden}
-.adult-gallery-image{width:100%;height:230px;max-height:none;object-fit:cover;border-radius:0;margin:0;background:#090910}
-.adult-entry-copy{padding:14px}
-.adult-entry-copy h3{margin:0 0 8px;font-size:15px;overflow-wrap:anywhere}
-.adult-entry-copy p{margin:5px 0;font-size:12px;overflow-wrap:anywhere}
-@media(max-width:640px){.adult-species-grid{grid-template-columns:1fr}.adult-gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.adult-gallery-image{height:170px}.adult-entry-copy{padding:10px}}
-@media(max-width:380px){.adult-gallery-grid{grid-template-columns:1fr}.adult-gallery-image{height:220px}}
 
-/* Yiff terminology and role reference */
-.adult-term-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:18px 0}
-.adult-term-card{padding:15px 17px;border:1px solid #a98be633;border-radius:12px;background:linear-gradient(145deg,#211e2c,#191822);min-width:0}
-.adult-term-card h3{margin:0 0 7px;color:#e6d9ff;font-size:15px;overflow-wrap:anywhere}
-.adult-term-card p{margin:0;font-size:13px}
-.adult-roles,.adult-terms{scroll-margin-top:90px}
-@media(max-width:640px){.adult-term-grid{grid-template-columns:1fr}}
