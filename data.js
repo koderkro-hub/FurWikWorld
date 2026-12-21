@@ -47,7 +47,7 @@ window.FW_DATA = {
  {"id":"fursona-creation","cat":"characters","date":"2026-12-21","title":{"ru":"Как создать фурсону с нуля","en":"Creating a fursona from scratch"},"summary":{"ru":"От первой идеи до цельного персонажа и референс-листа.","en":"From the first idea to a coherent character and reference sheet."},"body":{"ru":[["h2","Назначение"],["p","Решите, будет ли фурсона аватаром, творческим альтер эго, героем истории или основой будущего фурсьюта. Назначение влияет на нужную детализацию."],["h2","Вид и характер"],["p","Выберите вид по личным ассоциациям и интересам. Характер персонажа не обязан соответствовать стереотипам о животном."],["h2","Визуальная система"],["p","Продумайте силуэт, пропорции, основные цвета, отметины, глаза, уши, морду, лапы и хвост. Ограниченная палитра часто повышает узнаваемость."],["h2","Референс-лист"],["p","Добавьте виды спереди, сбоку и сзади, крупный план лица, палитру и подписи важных деталей. Укажите обязательные элементы и допустимые вариации."],["h2","Развитие"],["p","Фурсону можно менять и переосмысливать. Сохраняйте старые версии, если хотите видеть развитие персонажа."]],"en":[["h2","Purpose"],["p","Decide whether the fursona is an avatar, creative alter ego, story character or the basis for a future fursuit. Its purpose affects the level of detail."],["h2","Species and personality"],["p","Choose a species based on your interests and associations. The character's personality does not have to follow animal stereotypes."],["h2","Visual system"],["p","Plan the silhouette, proportions, main colors, markings, eyes, ears, muzzle, paws and tail. A limited palette often improves recognizability."],["h2","Reference sheet"],["p","Include front, side and back views, a face close-up, palette and labels for important details. Mark essential features and allowed variations."],["h2","Evolution"],["p","A fursona can change and evolve. Keep older versions if you want to track the character's development."]]},"reviewed":"2026-12-21"},
  {"id":"reference-sheet-guide","cat":"characters","date":"2026-12-21","title":{"ru":"Полный референс персонажа: чек-лист","en":"Complete character reference sheet checklist"},"summary":{"ru":"Что включить в ref sheet для художников, мейкеров и других авторов.","en":"What to include in a ref sheet for artists, makers and other creators."},"body":{"ru":[["h2","Основная информация"],["p","Укажите имя, вид, примерный рост или масштаб, основные цвета и ключевые особенности. Необязательно публиковать личные данные владельца."],["h2","Виды и детали"],["p","Полезны фронтальный, боковой и задний виды, крупный план морды, лап, стоп, рисунка отметин и необычных элементов."],["h2","Цвета"],["p","Добавьте цветовые образцы и HEX-коды, если точное совпадение важно. Помните, что экран, печать и ткань могут передавать цвет по-разному."],["h2","Правила"],["p","Отметьте детали, которые нельзя менять, элементы для упрощения, допустимую одежду и способы изображения персонажа в разных стилях."],["h2","Авторство"],["p","Укажите автора дизайна и условия использования. Покупка дизайна не всегда означает передачу авторских прав."]],"en":[["h2","Basic information"],["p","Include the name, species, approximate height or scale, main colors and defining features. The owner's personal information is not necessary."],["h2","Views and details"],["p","Useful views include front, side and back, plus close-ups of the muzzle, paws, feet, markings and unusual features."],["h2","Colors"],["p","Add color swatches and HEX codes when precision matters. Screens, print and fabric can reproduce colors differently."],["h2","Guidelines"],["p","Mark features that must not change, details that may be simplified, permitted clothing and acceptable stylistic interpretations."],["h2","Credits and rights"],["p","Credit the design creator and state usage terms. Buying a design does not always transfer copyright."]]},"reviewed":"2026-12-21"},
  {"id":"commissioning-fursuit","cat":"fursuits","date":"2026-12-21","title":{"ru":"Как заказать фурсьют","en":"How to commission a fursuit"},"summary":{"ru":"Выбор мейкера, референсы, цена, сроки, договорённости и приёмка.","en":"Choosing a maker, references, pricing, timelines, agreements and delivery."},"body":{"ru":[["h2","Подготовка"],["p","Соберите актуальный референс, измерения, примеры желаемого стиля и список обязательных деталей. Заранее определите бюджет и желаемые сроки."],["h2","Выбор мейкера"],["p","Изучите портфолио, отзывы из разных источников, качество отделки и опыт с нужным типом костюма. Не оценивайте мастера по одной фотографии."],["h2","Договорённости"],["p","Уточните комплектацию, цену, график платежей, сроки, доставку, примерки и количество правок. Зафиксируйте договорённости письменно."],["h2","Права и отмена"],["p","Прочитайте условия возврата, отмены, публикации фотографий, коммерческого использования и ремонта до оплаты. Сохраняйте подтверждения платежей."],["h2","Приёмка"],["p","Проверьте комплектность, посадку, швы, крепления, обзор и отсутствие повреждений. Сразу сообщите мастеру о проблемах."]],"en":[["h2","Preparation"],["p","Prepare an up-to-date reference, measurements, style examples and a list of essential details. Set a budget and desired timeline."],["h2","Choosing a maker"],["p","Review the portfolio, feedback from multiple sources, finishing quality and experience with your type of suit. Do not judge a maker by one photo."],["h2","Agreement"],["p","Clarify included parts, price, payment schedule, deadlines, shipping, fittings and revisions. Put the agreement in writing."],["h2","Rights and cancellation"],["p","Read refund, cancellation, photo publication, commercial-use and repair terms before paying. Keep payment records."],["h2","Delivery inspection"],["p","Check completeness, fit, seams, attachments, visibility and damage. Tell the maker about problems promptly."]]},"reviewed":"2026-12-21"},
- {"id":"fursuit-care","cat":"fursuits","date":"2026-12-21","title":{"ru":"Чистка и хранение фурсьюта","en":"Fursuit cleaning and storage"},"summary":{"ru":"Уход за искусственным мехом, подкладкой, головой и аксессуарами.","en":"Caring for faux fur, lining, the head and accessories."},"body":{"ru":[["h2","Инструкция мейкера"],["p","Материалы и конструкции различаются. В первую очередь следуйте инструкции конкретного мейкера: универсальная чистка может повредить клей, пену, электронику или окраску."],["h2","После ношения"],["p","Дайте деталям проветриться и полностью высохнуть. Не оставляйте влажный костюм надолго в закрытой сумке."],["h2","Стирка"],["p","Некоторые элементы можно стирать вручную, другие требуют локальной чистки. Голову, электронику и клеевые детали нельзя автоматически считать пригодными для машинной стирки."],["h2","Сушка"],["p","Сушите детали в проветриваемом месте вдали от сильного нагрева. Высокая температура может деформировать синтетические материалы и клей."],["h2","Хранение"],["p","Храните костюм чистым и сухим, не сдавливайте мех и регулярно проверяйте швы и крепления."]],"en":[["h2","Maker instructions"],["p","Materials and construction vary. Follow the specific maker's instructions first: generic cleaning can damage glue, foam, electronics or paint."],["h2","After wearing"],["p","Air out the parts and let them dry completely. Do not leave a damp suit in a closed bag for long."],["h2","Washing"],["p","Some parts can be hand-washed while others need spot cleaning. Do not assume the head, electronics or glued parts are machine washable."],["h2","Drying"],["p","Dry parts in a ventilated area away from high heat. High temperatures can deform synthetic materials and adhesives."],["h2","Storage"],["p","Store the suit clean and dry, avoid crushing the fur and regularly inspect seams and attachments."]]},"reviewed":"2026-12-21"},
+ {"id":"fursuit-cleaning-storage","cat":"fursuits","date":"2026-12-21","title":{"ru":"Чистка и хранение фурсьюта","en":"Fursuit cleaning and storage"},"summary":{"ru":"Уход за искусственным мехом, подкладкой, головой и аксессуарами.","en":"Caring for faux fur, lining, the head and accessories."},"body":{"ru":[["h2","Инструкция мейкера"],["p","Материалы и конструкции различаются. В первую очередь следуйте инструкции конкретного мейкера: универсальная чистка может повредить клей, пену, электронику или окраску."],["h2","После ношения"],["p","Дайте деталям проветриться и полностью высохнуть. Не оставляйте влажный костюм надолго в закрытой сумке."],["h2","Стирка"],["p","Некоторые элементы можно стирать вручную, другие требуют локальной чистки. Голову, электронику и клеевые детали нельзя автоматически считать пригодными для машинной стирки."],["h2","Сушка"],["p","Сушите детали в проветриваемом месте вдали от сильного нагрева. Высокая температура может деформировать синтетические материалы и клей."],["h2","Хранение"],["p","Храните костюм чистым и сухим, не сдавливайте мех и регулярно проверяйте швы и крепления."]],"en":[["h2","Maker instructions"],["p","Materials and construction vary. Follow the specific maker's instructions first: generic cleaning can damage glue, foam, electronics or paint."],["h2","After wearing"],["p","Air out the parts and let them dry completely. Do not leave a damp suit in a closed bag for long."],["h2","Washing"],["p","Some parts can be hand-washed while others need spot cleaning. Do not assume the head, electronics or glued parts are machine washable."],["h2","Drying"],["p","Dry parts in a ventilated area away from high heat. High temperatures can deform synthetic materials and adhesives."],["h2","Storage"],["p","Store the suit clean and dry, avoid crushing the fur and regularly inspect seams and attachments."]]},"reviewed":"2026-12-21"},
  {"id":"fursuit-safety","cat":"safety","date":"2026-12-21","title":{"ru":"Безопасность при ношении фурсьюта","en":"Fursuit wearing safety"},"summary":{"ru":"Тепловая нагрузка, обзор, вода, сопровождение и признаки опасности.","en":"Heat stress, visibility, hydration, handlers and warning signs."},"body":{"ru":[["h2","Тепловая нагрузка"],["p","Костюм может затруднять охлаждение тела. Делайте регулярные перерывы, особенно в жаре, высокой влажности или при активных танцах."],["h2","Тревожные симптомы"],["p","Головокружение, тошнота, необычная слабость, спутанность сознания и потеря координации требуют немедленно прекратить активность и обратиться за помощью. При тяжёлых симптомах нужна экстренная помощь."],["h2","Хендлер"],["p","Сопровождающий помогает ориентироваться, предупреждает о препятствиях и помогает найти место отдыха. Заранее договоритесь о сигналах и действиях в экстренной ситуации."],["h2","Обзор и движение"],["p","Учитывайте слепые зоны, ступени, двери и плотность толпы. Не бегайте и соблюдайте инструкции организаторов."],["h2","Планирование"],["p","Заранее найдите воду, зону отдыха и медицинский пункт. Не используйте охлаждающие устройства вопреки инструкции производителя."]],"en":[["h2","Heat stress"],["p","A costume can make cooling difficult. Take regular breaks, especially in heat, humidity or during energetic dancing."],["h2","Warning signs"],["p","Dizziness, nausea, unusual weakness, confusion and loss of coordination mean you should stop immediately and seek help. Severe symptoms require emergency care."],["h2","Handler"],["p","A handler helps with navigation, warns about obstacles and finds rest areas. Agree on signals and emergency actions in advance."],["h2","Visibility and movement"],["p","Be aware of blind spots, stairs, doors and crowds. Do not run and follow organizer instructions."],["h2","Planning"],["p","Locate water, rest areas and medical support in advance. Use cooling equipment only as directed by its manufacturer."]]},"reviewed":"2026-12-21"},
  {"id":"art-commission-guide","cat":"art","date":"2026-12-21","title":{"ru":"Как заказать арт у художника","en":"How to commission artwork"},"summary":{"ru":"Бриф, бюджет, сроки, правки, лицензии и уважительное взаимодействие.","en":"Briefs, budgets, deadlines, revisions, licenses and respectful collaboration."},"body":{"ru":[["h2","Бриф"],["p","Опишите персонажа, сцену, формат, настроение, фон, позу и важные детали. Приложите референсы, которыми вы вправе делиться."],["h2","Бюджет и сроки"],["p","Уточните валюту, способ оплаты, этапы работы, примерную дату завершения и возможные доплаты за сложный фон или срочность."],["h2","Правки"],["p","Согласуйте этапы, на которых возможны изменения, и различайте исправление ошибки относительно брифа и новую идею."],["h2","Использование"],["p","Обсудите личное и коммерческое использование, печать, мерч, редактирование, публикацию исходников и указание авторства. Оплата не всегда передаёт исключительные права."],["h2","Завершение"],["p","Сохраните финальный файл, условия заказа и подтверждение оплаты. Укажите автора при публикации и не удаляйте водяные знаки без разрешения."]],"en":[["h2","The brief"],["p","Describe the character, scene, format, mood, background, pose and important details. Attach references you are allowed to share."],["h2","Budget and timeline"],["p","Clarify currency, payment method, work stages, estimated completion date and possible extra fees for complex backgrounds or rush work."],["h2","Revisions"],["p","Agree on revision stages and distinguish correcting a brief-related mistake from introducing a new idea."],["h2","Usage rights"],["p","Discuss personal and commercial use, printing, merchandise, edits, source-file publication and credit. Payment does not always transfer exclusive rights."],["h2","Completion"],["p","Keep the final file, commission terms and payment confirmation. Credit the artist and do not remove watermarks without permission."]]},"reviewed":"2026-12-21"},
  {"id":"copyright-and-art","cat":"art","date":"2026-12-21","title":{"ru":"Авторское право и лицензии на арт","en":"Copyright and art licenses"},"summary":{"ru":"Как уважать права художников, использовать референсы и публиковать изображения.","en":"Respecting artists' rights, using references and sharing images."},"body":{"ru":[["h2","Авторство"],["p","Авторские права обычно возникают у создателя автоматически, но детали зависят от законодательства страны. Для коммерческих проектов проверяйте применимые правила."],["h2","Разрешение"],["p","Перед репостом, печатью, редактированием или рекламным использованием проверьте лицензию и получите разрешение, если оно требуется. Указание автора само по себе не заменяет разрешение."],["h2","Creative Commons"],["p","Лицензии CC различаются: некоторые допускают коммерческое использование, другие запрещают его или требуют распространять адаптации на совместимых условиях."],["h2","Референсы"],["p","Изучайте по референсам анатомию и форму, но не выдавайте чужую работу за свою и не копируйте её без разрешения."],["h2","Нарушение прав"],["p","Соберите ссылки и доказательства, обратитесь к автору или используйте официальную процедуру жалобы площадки. Не публикуйте личные данные и не призывайте к травле."]],"en":[["h2","Authorship"],["p","Copyright generally arises automatically for a creator, but details depend on local law. Check applicable rules for commercial projects."],["h2","Permission"],["p","Before reposting, printing, editing or using art in advertising, check the license and obtain permission where required. Credit alone does not replace permission."],["h2","Creative Commons"],["p","CC licenses differ: some allow commercial use, others prohibit it or require adaptations to use compatible terms."],["h2","References"],["p","Study anatomy and form from references, but do not claim someone else's work as your own or copy it without permission."],["h2","Infringement"],["p","Collect links and evidence, contact the creator or use the platform's official reporting process. Do not publish private information or encourage harassment."]]},"reviewed":"2026-12-21"},
@@ -71,270 +71,1548 @@ window.FW_DATA = {
  {"id":"furry-research-methods","cat":"history","date":"2026-12-21","title":{"ru":"Как изучают furry fandom: исследования и методы","en":"Studying the furry fandom: research and methods"},"summary":{"ru":"Опросы, выборки, этика, ограничения данных и корректные выводы.","en":"Surveys, sampling, ethics, data limitations and sound conclusions."},"body":{"ru":[["h2","Исследовательские вопросы"],["p","Исследования могут изучать идентичность, творчество, социальные связи, участие в событиях и восприятие сообщества. Важно формулировать конкретный вопрос."],["h2","Выборка"],["p","Опрос участников конкретной площадки или конвента не обязательно представляет весь международный фэндом. Учитывайте самоотбор и языковые ограничения."],["h2","Этика"],["p","Участники должны понимать цель исследования, добровольность участия и то, как будут использоваться данные. Не публикуйте идентифицирующую информацию без основания и согласия."],["h2","Интерпретация"],["p","Различайте корреляцию и причинность, описательную статистику и выводы о популяции. Не превращайте результаты одной работы в универсальные утверждения."],["h2","Проверка источников"],["p","Читайте методологию, дату, размер и состав выборки, ограничения и конфликт интересов. По возможности сверяйте выводы с независимыми исследованиями."]],"en":[["h2","Research questions"],["p","Studies may examine identity, creativity, social connections, event participation and community perceptions. A clear question matters."],["h2","Sampling"],["p","A survey of one platform or convention does not necessarily represent the global fandom. Consider self-selection and language limitations."],["h2","Ethics"],["p","Participants should understand the study's purpose, voluntary nature and data use. Do not publish identifying information without a proper basis and consent."],["h2","Interpretation"],["p","Distinguish correlation from causation, descriptive statistics from population claims. Do not turn one study into a universal statement."],["h2","Source evaluation"],["p","Read the methods, date, sample size and composition, limitations and conflicts of interest. Compare findings with independent research when possible."]]},"reviewed":"2026-12-21"}
  ],
  terms: [
-  ["Furry","Фурри","Участник furry fandom или относящийся к фэндому; конкретный смысл зависит от контекста.","A participant in or something related to the furry fandom; context matters."],
-  ["Furry fandom","Фурри-фэндом","Сообщество людей, интересующихся антропоморфными животными и связанным творчеством.","A community interested in anthropomorphic animals and related creative work."],
-  ["Anthropomorphic","Антропоморфный","Обладающий человеческими чертами, например речью, жестами или поведением.","Having human-like traits such as speech, gestures or behavior."],
-  ["Fursona","Фурсона","Персональный или авторский антропоморфный персонаж, часто используемый как аватар.","A personal or original anthropomorphic character, often used as an avatar."],
-  ["Fursuit","Фурсьют","Костюм, изображающий антропоморфного персонажа.","A costume representing an anthropomorphic character."],
-  ["Partial suit","Частичный фурсьют","Комплект из отдельных частей, часто головы, лап и хвоста, без полного костюма тела.","A set of separate components, often head, paws and tail, without a full body suit."],
-  ["Fullsuit","Полный фурсьют","Костюм, закрывающий тело целиком или почти целиком.","A costume covering the whole or nearly whole body."],
-  ["Maker","Мейкер","Человек, который создаёт фурсьюты или другие предметы для фэндома.","A person who makes fursuits or other fandom items."],
-  ["Handler","Хендлер / сопровождающий","Помощник фурсьютера, который следит за безопасностью и помогает ориентироваться.","A helper who supports a fursuit wearer with safety and navigation."],
-  ["Fursuiter","Фурсьютер","Человек, который носит фурсьют.","A person who wears a fursuit."],
-  ["Ref sheet","Референс-лист","Изображение с основными видами и деталями дизайна персонажа.","A reference image showing a character's main views and design details."],
-  ["OC (Original Character)","Авторский персонаж","Персонаж, придуманный автором, а не заимствованный из существующего произведения.","A character created by an individual rather than taken from an existing work."],
-  ["Species","Вид","Биологический или вымышленный вид, к которому отнесён персонаж.","The real or fictional species assigned to a character."],
-  ["Anthro","Антро","Разговорное сокращение от anthropomorphic; также обозначение персонажа или искусства.","Informal shortening of anthropomorphic; can refer to a character or art."],
-  ["Kemono","Кэмоно","Японский термин, связанный с изображением животных с человеческими чертами; имеет собственные художественные стили и контексты.","A Japanese term associated with animal characters with human traits and distinct artistic contexts."],
-  ["Convention","Конвент","Организованное тематическое мероприятие для участников сообщества.","An organized themed gathering for a community."],
-  ["Dealer's Den","Торговая зона","Зона конвента, где художники и продавцы предлагают товары и работы.","A convention area where artists and vendors offer goods and work."],
-  ["Sona","Сона","Сокращённая разговорная форма слова fursona.","Informal shortened form of fursona."],
-  ["YCH (Your Character Here)","Твой персонаж здесь","Формат заказа арта, где покупатель предоставляет персонажа для готовой композиции или шаблона.","An art commission format where a buyer provides a character for a prepared composition or template."],
-  ["SFW","Безопасно для работы / общедоступно","Маркировка контента, который обычно подходит для просмотра в публичной или рабочей обстановке; нормы площадок различаются.","A label for content generally suitable for public or workplace viewing; platform standards vary."],
-  ["NSFW","Не для публичного просмотра","Предупреждающая маркировка контента, который может быть неподходящим для работы или публичного пространства.","A warning label for content that may be unsuitable for work or public spaces."]
-
-  ,["Con badge","Бейдж конвента","Именной или регистрационный бейдж участника мероприятия.","An attendee's name or registration badge at an event."]
-  ,["Fursuit head","Голова фурсьюта","Головная часть костюма персонажа; конструкция влияет на обзор, вентиляцию и посадку.","The head component of a fursuit; its design affects visibility, ventilation and fit."]
-  ,["Paws","Лапы","Элементы костюма, изображающие передние или задние лапы персонажа.","Fursuit components representing a character's front or hind paws."]
-  ,["Digitigrade","Пальцеходящий тип","Положение конечности, при котором животное опирается преимущественно на пальцы; в фурсьютах так называют соответствующий силуэт ног.","A limb posture in which the animal primarily bears weight on its digits; in fursuits, the term describes a related leg silhouette."]
-  ,["Plantigrade","Стопоходящий тип","Положение конечности, при котором опора приходится на всю стопу; в фурсьютах — распространённый тип конструкции ног.","A limb posture in which the whole sole contacts the ground; in fursuits, a common leg construction style."]
-  ,["Greymuzzle","Греймаузл","Разговорное обозначение опытного или давно участвующего в фэндоме человека; употребление зависит от сообщества.","An informal term for an experienced or long-time fandom participant; usage varies by community."]
-  ,["Adoptable","Адопт","Дизайн персонажа, который автор предлагает приобрести или получить на оговорённых условиях.","A character design offered by its creator for purchase or transfer under stated terms."]
-  ,["Commission","Коммишн / заказ","Заказная творческая работа, выполненная художником по запросу клиента.","A commissioned creative work made by an artist at a client's request."]
-  ,["Conbook","Конбук","Печатный или цифровой сборник программы, информации и материалов конвента.","A printed or digital convention book containing schedules, information and other event material."]
-  ,["Furmeet","Фурмит","Неформальная встреча участников furry-сообщества, обычно меньшая по масштабу, чем конвент.","An informal meetup of furry community members, usually smaller than a convention."]
-  ,["Anthro","Антро","Сокращение от anthropomorphic; может обозначать антропоморфного персонажа, стиль или направление искусства.","Short for anthropomorphic; may describe a character, style or kind of art."]
-  ,["Anthropomorphism","Антропоморфизм","Приём или идея наделения животных и других существ человеческими чертами.","The attribution of human traits to animals or other beings."]
-  ,["Sergal","Сергал","Популярный в фэндоме вымышленный вид с характерной клиновидной головой и другими узнаваемыми чертами; дизайн варьируется.","A fictional species popular in the fandom, often recognized by a distinctive wedge-shaped head; designs vary."]
-  ,["Protogen","Протоген","Фантастический техно-органический вид персонажей; обычно изображается с цифровым визором и меховыми элементами.","A fictional techno-organic character species, often depicted with a digital visor and furry features."]
-  ,["Primagen","Примаген","Вымышленный технологичный вид, связанный с дизайнами Protogen; у него собственные правила и варианты изображения.","A fictional technological species related to Protogen designs, with its own design conventions."]
-  ,["Dutch Angel Dragon","Датч-энджел-драгон","Фантастический вид персонажей, известный в сообществе благодаря характерному дизайну и истории происхождения.","A fictional character species known in the community for its distinctive design and lore."]
-  ,["Hybrid","Гибрид","Персонаж, сочетающий признаки двух или более видов.","A character combining traits from two or more species."]
-  ,["Closed species","Закрытый вид","Авторский вид с установленными создателем правилами использования, дизайна или получения персонажей.","A creator-defined species with rules for using, designing or obtaining characters."]
-  ,["Open species","Открытый вид","Авторский вид, персонажей которого можно создавать по опубликованным правилам; условия зависят от автора.","A creator-defined species that others may use under published guidelines; terms vary by creator."]
-  ,["Crossover","Кроссовер","Сочетание персонажей, миров или мотивов из разных произведений или творческих вселенных.","A combination of characters, settings or themes from different fictional works or creative universes."]
-  ,["Anthro animal","Антропоморфное животное","Животный персонаж с человеческими особенностями — например, речью, одеждой или прямохождением.","An animal character with human-like traits such as speech, clothing or upright posture."]
-  ,["Ferality","Ферал","Изображение животного персонажа с преимущественно животной анатомией и способом передвижения.","An animal character depicted with mostly animal anatomy and movement."]
-  ,["Feral","Феральный персонаж","Персонаж, который сохраняет четвероногую или иную естественную для вида форму тела.","A character that retains a quadrupedal or otherwise species-natural body form."]
-  ,["Anthro form","Антро-форма","Версия персонажа с более выраженными человеческими пропорциями и движениями.","A version of a character with more human-like proportions and movement."]
-  ,["Character design","Дизайн персонажа","Разработка внешности, силуэта, палитры, деталей и визуальной идентичности героя.","The development of a character's appearance, silhouette, palette, details and visual identity."]
-  ,["Color palette","Цветовая палитра","Набор основных и дополнительных цветов, используемых в дизайне персонажа или иллюстрации.","A set of primary and supporting colors used in a character design or illustration."]
-  ,["Markings","Отметины","Узоры окраса персонажа: полосы, пятна, маски, градиенты и другие элементы.","Patterns on a character's coat, such as stripes, spots, masks, gradients and other details."]
-  ,["Silhouette","Силуэт","Внешний контур персонажа; помогает узнавать его даже без цвета и мелких деталей.","The outer shape of a character, helping it remain recognizable without color or small details."]
-  ,["Turnaround","Оборотка персонажа","Набор видов персонажа с разных сторон, часто спереди, сбоку и сзади.","A set of character views from different angles, commonly front, side and back."]
-  ,["Expression sheet","Лист эмоций","Подборка выражений морды или лица персонажа для демонстрации эмоций.","A collection of a character's facial expressions showing different emotions."]
-  ,["Pose sheet","Лист поз","Набор поз, показывающий движения, жесты и характер персонажа.","A collection of poses showing a character's movement, gestures and personality."]
-  ,["Badge art","Арт для бейджа","Небольшая иллюстрация персонажа, предназначенная для бейджа конвента или профиля.","A small character illustration made for a convention badge or profile."]
-  ,["Headshot","Портрет головы","Иллюстрация головы и плеч или крупный портрет персонажа.","An illustration focused on a character's head, sometimes including the shoulders."]
-  ,["Full body","В полный рост","Иллюстрация, на которой персонаж показан целиком.","An illustration showing the entire character."]
-  ,["Lineart","Лайнарт","Чистовая контурная линия рисунка перед цветом или поверх чернового эскиза.","Clean outline work in a drawing, before or alongside coloring."]
-  ,["Sketch","Скетч","Черновой рисунок для поиска позы, композиции или идеи.","A rough drawing used to explore a pose, composition or idea."]
-  ,["Render","Рендер","Этап или результат проработки света, тени, объёма и фактуры в иллюстрации.","The stage or result of refining light, shadow, volume and texture in an illustration."]
-  ,["Art trade","Арт-трейд","Обмен творческими работами между авторами по взаимной договорённости.","An exchange of artwork between creators by mutual agreement."]
-  ,["Gift art","Подарочный арт","Иллюстрация, созданная и подаренная другому человеку без обычной оплаты.","Artwork created and given to someone as a gift, rather than as a regular paid commission."]
-  ,["Adopt","Адоптить","Приобрести или получить дизайн персонажа у автора на оговорённых условиях.","To acquire a character design from its creator under stated terms."]
-  ,["OTA (Offer to Adopt)","Предложение за адопт","Формат передачи дизайна, при котором автор принимает предложения разных типов — например, деньги или арт.","An adoptable format where the creator considers different offers, such as money or artwork."]
-  ,["DTA (Draw to Adopt)","Нарисуй, чтобы получить","Формат конкурса или передачи дизайна, где участники создают рисунок по условиям автора.","An adoptable format in which participants create artwork according to the creator's prompt."]
-  ,["WTA (Write to Adopt)","Напиши, чтобы получить","Формат передачи дизайна, где участники предлагают текст, историю или описание персонажа.","An adoptable format where participants submit writing, a story or character description."]
-  ,["YCH (Your Character Here)","Твой персонаж здесь","Композиция или шаблон, в который художник помещает персонажа заказчика.","A composition or template into which an artist places a client's character."]
-  ,["Trade","Обмен","Передача арта, дизайна или услуги в обмен на равноценную работу или договорённость.","An exchange of art, a design or a service for another work or agreed value."]
-  ,["Commission sheet","Прайс-лист художника","Страница с примерами, ценами, условиями и типами заказных работ.","A page listing examples, prices, terms and types of commissioned work."]
-  ,["TOS (Terms of Service)","Условия заказа","Правила автора или мейкера: оплата, сроки, разрешённое использование, правки и отмена.","A creator's rules covering payment, deadlines, permitted use, revisions and cancellations."]
-  ,["Credit","Указание авторства","Упоминание автора исходной работы при использовании или публикации в соответствии с условиями.","Acknowledging the original creator when using or sharing a work, according to its terms."]
-  ,["Watermark","Водяной знак","Видимая или встроенная отметка, помогающая обозначить автора или источник изображения.","A visible or embedded mark that helps identify an image's creator or source."]
-  ,["WIP (Work in Progress)","Работа в процессе","Незавершённая работа, которой автор делится до финальной версии.","An unfinished work shared by its creator before the final version."]
-  ,["Species ref","Референс вида","Описание или набор изображений, показывающих характерные признаки конкретного вымышленного вида.","A description or set of images showing the defining traits of a fictional species."]
-  ,["Fursuit partial","Частичный фурсьют","Комплект из головы и отдельных аксессуаров — например, лап и хвоста — без полного костюма тела.","A set with a head and selected accessories, such as paws and a tail, without a full body suit."]
-  ,["Mini partial","Мини-частичный фурсьют","Облегчённый комплект, часто состоящий из головы и небольшого числа аксессуаров.","A lightweight partial set, often consisting of a head and a few accessories."]
-  ,["Quadsuit","Квадсьют","Костюм, создающий иллюзию четвероногого животного; конструкция и способ ношения зависят от проекта.","A costume designed to create the illusion of a quadrupedal animal; construction varies by project."]
-  ,["Paw pads","Подушечки лап","Мягкие накладки на ладонях или подошвах лап фурсьюта.","Soft pads on the palms or soles of fursuit paws."]
-  ,["Tail attachment","Крепление хвоста","Способ фиксации хвоста к костюму или одежде; должен быть надёжным и комфортным.","The method used to attach a tail to a suit or clothing; it should be secure and comfortable."]
-  ,["Cooling vest","Охлаждающий жилет","Специальный жилет, помогающий снизить тепловую нагрузку при ношении костюма; требует правильного использования.","A vest designed to help reduce heat load while wearing a costume; it must be used correctly."]
-  ,["Fursuit lounge","Зона отдыха фурсьютеров","Выделенное на мероприятии место, где участники в костюмах могут отдохнуть и охладиться.","A designated event space where fursuit wearers can rest and cool down."]
-  ,["Suit-up","Переодевание в костюм","Процесс надевания фурсьюта, обычно в подходящем приватном или специально отведённом помещении.","The process of putting on a fursuit, usually in a suitable private or designated room."]
-  ,["Suit-off","Снятие костюма","Процесс безопасного снятия фурсьюта после выступления или активности.","The process of safely removing a fursuit after a performance or activity."]
-  ,["Dealer's Den","Торговая зона","Зона конвента, где художники и продавцы предлагают товары и работы.","A convention area where artists and vendors offer goods and artwork."]
-  ,["Artist Alley","Аллея художников","Пространство на мероприятии, где авторы показывают и продают собственные работы.","An event area where creators display and sell their own work."]
-  ,["Fursuit parade","Парад фурсьютов","Организованное шествие участников в костюмах на конвенте.","An organized procession of fursuit wearers at a convention."]
-  ,["Panel","Панель / тематическая встреча","Запланированная дискуссия, лекция или презентация в программе мероприятия.","A scheduled discussion, talk or presentation in an event program."]
-  ,["Meetup","Встреча сообщества","Неформальная встреча участников по интересам или месту проживания.","An informal gathering of community members based on shared interests or location."]
-  ,["Telegram group","Группа в Telegram","Чат для общения и координации участников; правила и безопасность зависят от администраторов.","A chat for communication and coordination; rules and safety depend on its administrators."]
-  ,["Online community","Онлайн-сообщество","Группа людей, которые общаются и делятся творчеством через интернет-платформы.","A group of people who communicate and share creative work through online platforms."]
-  ,["Roleplay (RP)","Ролевое взаимодействие","Совместное разыгрывание сцен и историй от лица персонажей по согласованным правилам.","Collaborative storytelling in which participants act as characters under agreed rules."]
-  ,["In-character (IC)","От лица персонажа","Общение или действие, происходящее внутри вымышленной роли или истории.","Communication or action performed within a fictional role or story."]
-  ,["Out-of-character (OOC)","Вне роли","Общение участников как самих себя, а не от лица персонажей.","Communication between participants as themselves, rather than as their characters."]
-  ,["Headcanon","Хедканон","Личное представление поклонника о деталях персонажа или мира, которые не установлены официальным каноном.","A fan's personal idea about a character or setting detail not established by official canon."]
-  ,["Canon","Канон","Официально установленная информация о персонаже или вымышленном мире.","Information officially established about a character or fictional setting."]
-  ,["Lore","Лор","История, устройство мира и связанные с ним сведения о персонажах и событиях.","The history, structure and background information of a fictional world."]
-  ,["Worldbuilding","Построение мира","Создание правил, географии, истории, культур и других элементов вымышленной вселенной.","The creation of rules, geography, history, cultures and other elements of a fictional universe."]
-  ,["Handler","Хендлер / сопровождающий","Помощник фурсьютера, который следит за безопасностью и помогает ориентироваться.","A helper who supports a fursuit wearer with safety and navigation."]
-  ,["Consent","Согласие","Добровольное и понятное разрешение на действие; его можно отозвать, а молчание не означает согласия.","Voluntary and clear permission for an action; it can be withdrawn, and silence is not consent."]
-  ,["Personal space","Личное пространство","Физическая и социальная дистанция, которую человек хочет сохранять; перед прикосновением стоит спросить.","The physical and social distance someone wants to maintain; ask before touching."]
-  ,["Ask before touching","Сначала спроси","Правило этикета: не трогать костюм, хвост, уши или человека без разрешения.","An etiquette rule: do not touch a suit, tail, ears or person without permission."]
-  ,["SFW","Общедоступный контент","Маркировка контента, который обычно подходит для публичной или рабочей обстановки; стандарты площадок различаются.","A label for content generally suitable for public or workplace settings; platform standards vary."]
-  ,["NSFW","Контент не для публичного просмотра","Предупреждающая маркировка материалов, которые могут быть неподходящими для работы или публичных мест.","A warning label for material that may be unsuitable for work or public spaces."]
-  ,["Content warning (CW)","Предупреждение о содержании","Краткая пометка о потенциально тяжёлых или чувствительных темах до просмотра материала.","A brief notice about potentially distressing or sensitive topics before viewing material."]
-  ,["Trigger warning (TW)","Триггер-предупреждение","Предупреждение о темах, которые могут вызвать сильный эмоциональный отклик у части аудитории.","A warning about topics that may cause a strong emotional response for some viewers."]
-  ,["Blocklist","Список блокировки","Список аккаунтов или тем, которые пользователь предпочитает скрывать.","A list of accounts or topics a user chooses to hide."]
-  ,["Alt text","Альтернативный текст","Текстовое описание изображения для доступности, в том числе для пользователей экранных дикторов.","A text description of an image for accessibility, including screen-reader users."],
- ["Original species","Авторский вид","Вымышленный вид, созданный автором с собственными признаками и правилами.","A fictional species created by an artist with its own traits and rules."],
- ["Semi-open species","Полуоткрытый вид","Вид, использование которого разрешено с определёнными ограничениями.","A species that can be used under certain restrictions."],
- ["Mythical creature","Мифическое существо","Персонаж, основанный на мифах, легендах или фольклоре.","A character based on myth, legend or folklore."],
- ["Toony","Мультяшный стиль","Стилистика с упрощёнными формами и выразительной мимикой.","A style using simplified shapes and expressive features."],
- ["Semi-realistic","Полуреализм","Стиль, сочетающий реалистичные формы с художественной стилизацией.","A style combining realistic forms with artistic stylization."],
- ["Species guide","Гайд по виду","Описание внешности, анатомии и правил вымышленного вида.","A description of a fictional species' appearance, anatomy and rules."],
- ["OC","Оригинальный персонаж","Персонаж, самостоятельно созданный автором.","A character independently created by an author."],
- ["AU","Альтернативная вселенная","Версия персонажа или истории в другом мире или обстоятельствах.","A version of a character or story in a different setting."],
- ["Avatar","Аватар","Изображение или персонаж, представляющий пользователя в сети.","An image or character representing a user online."],
- ["Moodboard","Мудборд","Подборка изображений и цветов для передачи атмосферы и направления дизайна.","A collection of images and colors expressing a design direction or mood."],
- ["Thumbnail","Миниатюра","Маленький предварительный эскиз для проверки композиции.","A small preliminary sketch used to test composition."],
- ["Gesture drawing","Жестовый рисунок","Быстрый рисунок, передающий движение и общую позу.","A quick drawing capturing movement and overall pose."],
- ["Personal use","Личное использование","Использование работы для себя в пределах разрешения автора или лицензии.","Using a work personally within the creator's permission or license."],
- ["Commercial use","Коммерческое использование","Использование работы для получения дохода или продвижения товаров и услуг.","Using a work to generate revenue or promote goods and services."],
- ["Derivative work","Производное произведение","Новая работа, созданная на основе существующего произведения.","A new work based on an existing work."],
- ["Attribution","Атрибуция","Указание автора и источника в соответствии с лицензией или договорённостью.","Crediting the creator and source as required by a license or agreement."],
- ["Faux fur","Искусственный мех","Синтетический материал, имитирующий мех животных.","A synthetic material designed to imitate animal fur."],
- ["Lining","Подкладка","Внутренний слой ткани костюма.","An inner fabric layer of a costume."],
- ["Ventilation","Вентиляция","Обмен воздуха внутри костюма, влияющий на комфорт и теплоотвод.","Air exchange inside a costume, affecting comfort and heat dissipation."],
- ["Follow-me eyes","Следящие глаза","Конструкция глаз, создающая впечатление направленного на зрителя взгляда.","An eye construction that appears to look toward the viewer."],
- ["Muzzle","Морда","Выступающая передняя часть головы животного персонажа.","The projecting front part of an animal character's head."],
- ["Pattern","Выкройка","Шаблон деталей для раскроя и сборки материала.","A template for cutting and assembling material."],
- ["Seam allowance","Припуск на шов","Дополнительная ширина материала за линией будущего шва.","Extra material beyond the intended seam line."],
- ["Pile direction","Направление ворса","Направление, в котором лежит ворс искусственного меха.","The direction in which faux-fur fibers lie."],
- ["Cooling break","Перерыв на охлаждение","Пауза для восстановления и снижения тепловой нагрузки.","A pause to recover and reduce heat stress."],
- ["Headless lounge","Зона отдыха без головы","Место, где фурсьютеры могут безопасно снять голову костюма.","A place where fursuiters can safely remove their costume head."],
- ["Badge","Бейдж","Идентификатор участника мероприятия, иногда с изображением персонажа.","An event identifier, sometimes featuring a character."],
- ["Registration","Регистрация","Оформление участия в мероприятии и получение допуска.","Signing up for an event and receiving admission."],
- ["Volunteer","Волонтёр","Человек, помогающий организаторам проводить мероприятие.","A person who helps organizers run an event."],
- ["Afterparty","Афтепати","Дополнительная встреча после основной программы мероприятия.","An additional gathering after the main event program."],
- ["Canon divergence","Отклонение от канона","История, намеренно меняющая события официального сюжета.","A story that intentionally changes events in the official storyline."],
- ["Doxxing","Доксинг","Раскрытие личных данных человека без его согласия.","Publishing someone's private information without consent."],
- ["Two-factor authentication","Двухфакторная аутентификация","Дополнительная защита аккаунта с подтверждением входа вторым способом.","Extra account security requiring a second form of sign-in verification."],
- ["Mute","Скрытие","Функция, позволяющая не видеть публикации аккаунта без блокировки.","A feature that hides an account's posts without blocking it."],
- ["Report","Жалоба","Сообщение администрации о нарушении правил площадки или события.","A notice to administrators about a platform or event rule violation."],
- ["Parasocial relationship","Парасоциальные отношения","Одностороннее чувство близости к публичному человеку или автору.","A one-sided sense of closeness to a public figure or creator."],
- ["Burnout","Выгорание","Состояние истощения после длительной нагрузки и недостатка восстановления.","Exhaustion after prolonged demands and insufficient recovery."],
- ["Art theft","Кража арта","Использование или присвоение чужой работы без разрешения.","Using or claiming someone else's artwork without permission."],
- ["Trace","Обводка","Создание изображения путём обведения другого изображения.","Creating an image by tracing another image."],
- ["Base","База для арта","Шаблон, который автор разрешает использовать по определённым правилам.","A template its creator allows others to use under stated rules."],
- ["Flat colors","Плоские цвета","Базовая заливка без сложных теней и световых эффектов.","Base color fills without complex shading or lighting."],
- ["Shading","Затенение","Добавление теней для передачи объёма и освещения.","Adding shadows to communicate volume and lighting."],
- ["Commission queue","Очередь заказов","Список заказов, которые автор планирует или уже выполняет.","A list of commissions an artist plans or is completing."],
- ["Refund","Возврат средств","Возмещение оплаты полностью или частично согласно условиям и закону.","Returning all or part of a payment under the terms and applicable law."],
- ["Photo consent","Согласие на фотографию","Разрешение человека на съёмку; публикацию лучше согласовать отдельно.","A person's permission to be photographed; publication should be agreed separately."],
- ["Block","Блокировка","Функция, ограничивающая взаимодействие с выбранным аккаунтом.","A feature that limits interaction with a selected account."],
- ["Moderator","Модератор","Человек, следящий за соблюдением правил сообщества.","A person who helps enforce community rules."],
- ["Administrator","Администратор","Человек, управляющий настройками и организацией сообщества.","A person who manages a community's settings and operations."]
- ["Canine","Псовый","Обобщённая группа персонажей, вдохновлённых собаками, волками, лисами и другими псовыми.","A broad group of characters inspired by dogs, wolves, foxes and other canids."],
- ["Feline","Кошачий","Персонаж, основанный на кошках и других представителях семейства кошачьих.","A character based on cats and other felids."],
- ["Avian","Птичий персонаж","Антропоморфный или фантастический персонаж с чертами птицы.","An anthropomorphic or fantasy character with bird traits."],
- ["Scalie","Скейли","Разговорное обозначение поклонника или персонажа с чешуйчатой внешностью, например дракона или рептилии.","Informal term for a fan or character with a scaly appearance, such as a dragon or reptile."],
- ["Aquatic","Водный вид","Персонаж, чьи особенности связаны с жизнью в воде.","A character with traits adapted to aquatic life."],
- ["Amphibian","Амфибийный персонаж","Персонаж, основанный на земноводных или сочетающий водные и наземные черты.","A character based on amphibians or combining aquatic and terrestrial traits."],
- ["Insectoid","Насекомоподобный","Фантастический персонаж с чертами насекомых: сегментами тела, усиками или хитиновым покровом.","A fantasy character with insect traits such as segmented body, antennae or chitin."],
- ["Mammalian","Млекопитающий","Персонаж, основанный на млекопитающем животном.","A character based on a mammal."],
- ["Anthro proportions","Антро-пропорции","Пропорции, сочетающие человеческую и животную анатомию.","Proportions combining human and animal anatomy."],
- ["Digitigrade legs","Пальцеходящие ноги","Конструкция ног, визуально напоминающая опору на пальцы и приподнятую пятку.","Leg construction suggesting toe-based support and an elevated heel."],
- ["Plantigrade legs","Стопоходящие ноги","Конструкция ног с опорой на всю стопу.","Leg construction with the whole foot on the ground."],
- ["Hock","Скакательный сустав","Сустав задней конечности четвероногого животного, важный для правильного изображения ног.","A joint in a quadruped's hind limb, important for depicting legs accurately."],
- ["Claws","Когти","Заострённые элементы лап; в костюмах обычно декоративные и должны быть безопасными.","Pointed paw features; in costumes they are usually decorative and should be safe."],
- ["Whiskers","Вибриссы","Чувствительные специализированные волоски вокруг морды некоторых животных.","Specialized sensitive hairs around the muzzle of some animals."],
- ["Mane","Грива","Длинная шерсть вокруг шеи или головы персонажа.","Long fur around a character's neck or head."],
- ["Tuft","Хохолок / пучок шерсти","Небольшой выступающий участок шерсти, перьев или волос.","A small projecting tuft of fur, feathers or hair."],
- ["Gradient","Градиент","Плавный переход между цветами или оттенками.","A smooth transition between colors or values."],
- ["Value","Светлота","Относительная яркость цвета независимо от его оттенка.","The relative lightness or darkness of a color, independent of hue."],
- ["Hue","Цветовой тон","Характеристика цвета, например красный, синий или зелёный.","The color family, such as red, blue or green."],
- ["Saturation","Насыщенность","Интенсивность или чистота цвета.","The intensity or purity of a color."],
- ["Negative space","Негативное пространство","Пустые области вокруг и между объектами композиции.","The empty areas around and between elements in a composition."],
- ["Composition","Композиция","Организация объектов и визуальных акцентов внутри изображения.","The arrangement of elements and visual emphasis within an image."],
- ["Perspective","Перспектива","Способ передачи глубины и пространственных отношений на плоскости.","A method for representing depth and spatial relationships on a flat surface."],
- ["Foreshortening","Ракурсное сокращение","Визуальное укорочение формы, направленной в глубину изображения.","The visual shortening of a form extending into the picture plane."],
- ["Overpainting","Перерисовка поверх","Метод уточнения изображения поверх предыдущего слоя или наброска.","A method of refining an image over an earlier layer or sketch."],
- ["Layer","Слой","Отдельный уровень изображения, позволяющий редактировать элементы независимо.","A separate image level that allows elements to be edited independently."],
- ["Alpha channel","Альфа-канал","Данные о прозрачности пикселей изображения.","Image data describing pixel transparency."],
- ["Raster","Растровая графика","Изображение, состоящее из сетки пикселей.","An image made of a grid of pixels."],
- ["Vector","Векторная графика","Изображение, описываемое математическими контурами и формами.","An image described by mathematical paths and shapes."],
- ["DPI","Точек на дюйм","Показатель плотности точек печати; требования зависят от процесса и размера.","Print dot density; requirements depend on process and output size."],
- ["Resolution","Разрешение","Количество пикселей изображения по ширине и высоте.","The number of pixels in an image's width and height."],
- ["Color profile","Цветовой профиль","Набор правил, описывающий цветовое пространство файла или устройства.","A set of rules describing the color space of a file or device."],
- ["PNG","Формат PNG","Растровый формат с поддержкой прозрачности и сжатия без потерь.","A raster format supporting transparency and lossless compression."],
- ["JPEG","Формат JPEG","Популярный формат с потерями, часто используемый для фотографий.","A common lossy format often used for photographs."],
- ["GIF","Формат GIF","Формат изображений, поддерживающий простую анимацию и ограниченную палитру.","An image format supporting simple animation and a limited palette."],
- ["WIP","Работа в процессе","Промежуточная версия произведения, ещё не завершённая автором.","A work-in-progress version that the creator has not finished."],
- ["Commission slot","Место в очереди заказов","Доступное место для нового заказа у художника или мейкера.","An available opening for a new commission with an artist or maker."],
- ["Rush fee","Доплата за срочность","Дополнительная плата за выполнение заказа быстрее обычного графика.","An extra fee for completing a commission faster than the normal schedule."],
- ["Sketch commission","Заказ скетча","Коммишен, в котором итогом является эскиз или черновой рисунок.","A commission whose deliverable is a sketch or rough drawing."],
- ["Adopt auction","Аукцион адопта","Передача дизайна персонажа через ставки по правилам автора.","A character-design transfer through bids under the creator's rules."],
- ["Minimum bid","Минимальная ставка","Наименьшая допустимая сумма, с которой начинается аукцион.","The lowest permitted amount to start an auction."],
- ["Auto-buy","Мгновенный выкуп","Заранее установленная сумма, при достижении которой аукцион завершается.","A preset amount that immediately ends an auction when reached."],
- ["Commercial license","Коммерческая лицензия","Разрешение использовать произведение в коммерческих целях в пределах указанных условий.","Permission to use a work commercially within stated terms."],
- ["Exclusive rights","Исключительные права","Права, позволяющие правообладателю контролировать определённые способы использования произведения.","Rights allowing the holder to control specified uses of a work."],
- ["Public domain","Общественное достояние","Статус произведения, не охраняемого исключительным авторским правом в соответствующей юрисдикции.","A work not protected by exclusive copyright in the relevant jurisdiction."],
- ["CC BY","Лицензия CC BY","Лицензия Creative Commons, разрешающая использование при соблюдении условий атрибуции.","A Creative Commons license allowing use with required attribution."],
- ["CC BY-SA","Лицензия CC BY-SA","Лицензия, требующая атрибуции и распространения адаптаций на совместимых условиях.","A license requiring attribution and compatible share-alike terms for adaptations."],
- ["CC BY-NC","Лицензия CC BY-NC","Лицензия, ограничивающая коммерческое использование произведения.","A license that restricts commercial use of the work."],
- ["CC BY-ND","Лицензия CC BY-ND","Лицензия, запрещающая распространение производных материалов.","A license that prohibits sharing adapted material."],
- ["Model release","Согласие модели на публикацию","Разрешение изображённого человека на определённые виды использования фотографии.","A photographed person's permission for specified uses of an image."],
- ["Convention staff","Персонал конвента","Организаторы и сотрудники, отвечающие за проведение и безопасность события.","Organizers and staff responsible for running and safeguarding an event."],
- ["Code of conduct","Кодекс поведения","Правила допустимого поведения на мероприятии или в сообществе.","Rules describing expected behavior at an event or in a community."],
- ["Accessibility","Доступность","Проектирование среды и контента так, чтобы ими могли пользоваться люди с разными потребностями.","Designing spaces and content so people with different needs can use them."],
- ["Quiet room","Тихая комната","Пространство на мероприятии для отдыха от шума и сенсорной нагрузки.","An event space for resting away from noise and sensory overload."],
- ["Sensory overload","Сенсорная перегрузка","Состояние, при котором интенсивность звуков, света или других стимулов становится чрезмерной.","A state in which sound, light or other stimuli become overwhelming."],
- ["Buddy system","Система напарников","Договорённость посещать мероприятие или перемещаться вместе для взаимной поддержки.","An arrangement to attend or move around an event together for mutual support."],
- ["Lost and found","Бюро находок","Место или служба, куда передают найденные вещи на мероприятии.","A place or service where found items are turned in during an event."],
- ["Badge pickup","Получение бейджа","Выдача регистрационного бейджа участнику мероприятия.","The process of collecting an attendee registration badge."],
- ["Dealer table","Стол продавца","Место в торговой зоне, где автор или продавец представляет товары.","A table in a dealers' area where a creator or vendor presents goods."],
- ["Charity auction","Благотворительный аукцион","Аукцион, выручка которого направляется на благотворительную цель.","An auction whose proceeds support a charitable cause."],
- ["Fursuit dance","Танец во фурсьюте","Танцевальное выступление в костюме персонажа с учётом ограничений обзора и подвижности.","A dance performance in costume, accounting for limited visibility and mobility."],
- ["Photo line","Очередь на фото","Организованная очередь для фотографирования с участниками или персонажами.","An organized queue for photos with attendees or characters."],
- ["Meet-and-greet","Встреча с автором","Организованная возможность пообщаться с художником, мейкером или гостем.","An organized opportunity to meet an artist, maker or guest."],
- ["Workshop","Мастер-класс","Практическое занятие, на котором участники осваивают навык.","A practical session where participants learn a skill."],
- ["Fandom wiki","Фэндомная вики","Совместно редактируемая энциклопедия о сообществе или вымышленной вселенной.","A collaboratively edited encyclopedia about a community or fictional universe."],
- ["Citation","Ссылка на источник","Указание на материал, подтверждающий конкретное утверждение.","A reference to material supporting a specific claim."],
- ["Primary source","Первичный источник","Оригинальный документ, запись, интервью или свидетельство участника события.","An original document, record, interview or firsthand account."],
- ["Secondary source","Вторичный источник","Материал, анализирующий или пересказывающий первичные источники.","A work that analyzes or summarizes primary sources."],
- ["Fact-checking","Проверка фактов","Сверка утверждений с надёжными и независимыми источниками.","Checking claims against reliable and independent sources."],
- ["Sampling bias","Смещение выборки","Систематическое отличие участников выборки от группы, о которой хотят сделать вывод.","A systematic difference between a sample and the population being studied."],
- ["Self-selection","Самоотбор","Ситуация, когда люди сами решают участвовать в опросе, что может влиять на результаты.","A situation where people choose to participate in a survey, potentially affecting results."],
- ["Correlation","Корреляция","Статистическая связь между переменными, которая сама по себе не доказывает причинность.","A statistical relationship between variables that does not by itself prove causation."],
- ["Moderation policy","Политика модерации","Опубликованные правила обработки жалоб, нарушений и конфликтов.","Published rules for handling reports, violations and conflicts."],
- ["Appeal","Апелляция","Запрос на пересмотр решения модерации или администрации.","A request to review a moderation or administrative decision."],
- ["Impersonation","Выдача себя за другого","Создание аккаунта или сообщений, вводящих людей в заблуждение относительно личности автора.","Creating an account or messages that mislead people about the author's identity."],
- ["Phishing","Фишинг","Попытка получить пароли или личные данные через поддельные сообщения и сайты.","An attempt to steal passwords or personal data through fake messages and websites."],
- ["Password manager","Менеджер паролей","Программа для безопасного хранения и создания уникальных паролей.","A tool for securely storing and generating unique passwords."],
- ["Backup code","Резервный код","Одноразовый код для восстановления доступа при проблемах со вторым фактором входа.","A one-time code used to recover access when a second factor is unavailable."],
- ["Digital footprint","Цифровой след","Данные и публикации, которые остаются после активности человека в интернете.","Data and posts left behind by a person's online activity."],
- ["Privacy settings","Настройки приватности","Параметры, определяющие, кто может видеть профиль, публикации и личные сведения.","Settings that control who can see a profile, posts and personal information."],
- ["Boundary","Личная граница","Предел взаимодействия, который человек обозначает для собственного комфорта и безопасности.","A limit someone sets for their comfort and safety in an interaction."],
- ["De-escalation","Снижение напряжения","Приёмы, помогающие уменьшить накал конфликта и предотвратить дальнейшую эскалацию.","Methods used to reduce conflict intensity and prevent escalation."],
- ["Harassment","Преследование","Повторяющееся нежелательное поведение, направленное на запугивание или причинение вреда.","Repeated unwanted behavior intended to intimidate or harm."],
- ["Dogpile","Коллективная травля","Ситуация, когда множество людей одновременно нападает на одного участника обсуждения.","A situation where many people simultaneously target one participant in a discussion."],
- ["Parasociality","Парасоциальность","Односторонняя эмоциональная связь аудитории с публичным автором или персонажем.","A one-sided emotional connection between an audience and a public creator or character."],
- ["Creative block","Творческий блок","Период, когда человеку трудно начинать или продолжать творческую работу.","A period when someone finds it difficult to start or continue creative work."],
- ["Art burnout","Выгорание художника","Истощение, связанное с длительной творческой нагрузкой, дедлайнами или давлением.","Exhaustion associated with prolonged creative demands, deadlines or pressure."],
- ["Collaborative project","Совместный проект","Работа нескольких авторов над общим произведением или инициативой.","A project created by multiple contributors."],
- ["Zine","Зин","Небольшое независимое печатное или цифровое издание, часто посвящённое творчеству или сообществу.","A small independent print or digital publication, often focused on art or community."],
- ["Anthology","Антология","Сборник отдельных историй, комиксов или иллюстраций разных авторов.","A collection of stories, comics or illustrations by different creators."],
- ["Webcomic","Веб-комикс","Комикс, публикуемый преимущественно в интернете.","A comic published primarily online."],
- ["Storyboard","Раскадровка","Последовательность кадров, планирующая сцены и движение в видео или анимации.","A sequence of panels planning scenes and movement in video or animation."],
- ["Keyframe","Ключевой кадр","Кадр, задающий важное положение или момент движения в анимации.","A frame defining an important pose or moment in animation."],
- ["In-between","Промежуточный кадр","Кадр между ключевыми, помогающий сделать движение плавным.","A frame between keyframes that helps make motion smooth."],
- ["Rigging","Риггинг","Создание цифровой системы костей и контроллеров для управления моделью.","Creating a digital system of bones and controls to animate a model."],
- ["Blend shapes","Блендшейпы","Параметры модели, позволяющие менять выражение лица или форму объекта.","Model parameters that change facial expressions or object shapes."],
- ["Texture","Текстура","Изображение или материал, задающий поверхности цвет и визуальные свойства.","An image or material defining a surface's color and visual properties."],
- ["UV mapping","UV-развёртка","Процесс размещения двумерной текстуры на поверхности трёхмерной модели.","The process of placing a 2D texture onto a 3D model surface."],
- ["3D model","3D-модель","Цифровой объект, описывающий форму персонажа или предмета в трёх измерениях.","A digital object describing a character or item's shape in three dimensions."],
- ["VRChat avatar","Аватар VRChat","Цифровая модель персонажа для использования в социальной VR-платформе VRChat.","A digital character model used on the VRChat social platform."],
- ["Tracking","Трекинг","Отслеживание движений головы, рук или тела для управления цифровым аватаром.","Tracking head, hand or body movement to control a digital avatar."],
- ["Motion capture","Захват движения","Запись движений человека или объекта для переноса на цифровую модель.","Recording human or object movement for transfer to a digital model."],
- ["Fursuit repair","Ремонт фурсьюта","Восстановление швов, меха, креплений и других частей костюма.","Repairing seams, fur, attachments and other costume components."],
- ["Spot cleaning","Локальная чистка","Очистка отдельного загрязнённого участка без полной стирки изделия.","Cleaning a specific dirty area without washing the entire item."],
- ["Air drying","Естественная сушка","Сушка на воздухе без интенсивного нагрева.","Drying in air without intense heat."],
- ["Storage bag","Чехол для хранения","Сумка или чехол для защиты костюма при хранении и перевозке.","A bag or case protecting a costume during storage and transport."],
- ["Handler signal","Сигнал хендлера","Заранее согласованный жест или знак для общения с фурсьютером.","A pre-agreed gesture or cue used to communicate with a fursuiter."],
- ["Heat stress","Тепловой стресс","Нагрузка на организм, возникающая при затруднённом отводе тепла.","Strain on the body when heat dissipation is impaired."],
- ["Hydration","Гидратация","Поддержание достаточного поступления жидкости в организм.","Maintaining adequate fluid intake."],
- ["Emergency plan","План на экстренный случай","Заранее согласованные действия и контакты на случай опасной ситуации.","Pre-agreed actions and contacts for an emergency."]
+   [
+     "Furry",
+     "Фурри",
+     "Участник furry fandom или относящийся к фэндому; конкретный смысл зависит от контекста.",
+     "A participant in or something related to the furry fandom; context matters."
+   ],
+   [
+     "Furry fandom",
+     "Фурри-фэндом",
+     "Сообщество людей, интересующихся антропоморфными животными и связанным творчеством.",
+     "A community interested in anthropomorphic animals and related creative work."
+   ],
+   [
+     "Anthropomorphic",
+     "Антропоморфный",
+     "Обладающий человеческими чертами, например речью, жестами или поведением.",
+     "Having human-like traits such as speech, gestures or behavior."
+   ],
+   [
+     "Fursona",
+     "Фурсона",
+     "Персональный или авторский антропоморфный персонаж, часто используемый как аватар.",
+     "A personal or original anthropomorphic character, often used as an avatar."
+   ],
+   [
+     "Fursuit",
+     "Фурсьют",
+     "Костюм, изображающий антропоморфного персонажа.",
+     "A costume representing an anthropomorphic character."
+   ],
+   [
+     "Partial suit",
+     "Частичный фурсьют",
+     "Комплект из отдельных частей, часто головы, лап и хвоста, без полного костюма тела.",
+     "A set of separate components, often head, paws and tail, without a full body suit."
+   ],
+   [
+     "Fullsuit",
+     "Полный фурсьют",
+     "Костюм, закрывающий тело целиком или почти целиком.",
+     "A costume covering the whole or nearly whole body."
+   ],
+   [
+     "Maker",
+     "Мейкер",
+     "Человек, который создаёт фурсьюты или другие предметы для фэндома.",
+     "A person who makes fursuits or other fandom items."
+   ],
+   [
+     "Handler",
+     "Хендлер / сопровождающий",
+     "Помощник фурсьютера, который следит за безопасностью и помогает ориентироваться.",
+     "A helper who supports a fursuit wearer with safety and navigation."
+   ],
+   [
+     "Fursuiter",
+     "Фурсьютер",
+     "Человек, который носит фурсьют.",
+     "A person who wears a fursuit."
+   ],
+   [
+     "Ref sheet",
+     "Референс-лист",
+     "Изображение с основными видами и деталями дизайна персонажа.",
+     "A reference image showing a character's main views and design details."
+   ],
+   [
+     "OC (Original Character)",
+     "Авторский персонаж",
+     "Персонаж, придуманный автором, а не заимствованный из существующего произведения.",
+     "A character created by an individual rather than taken from an existing work."
+   ],
+   [
+     "Species",
+     "Вид",
+     "Биологический или вымышленный вид, к которому отнесён персонаж.",
+     "The real or fictional species assigned to a character."
+   ],
+   [
+     "Anthro",
+     "Антро",
+     "Сокращение от anthropomorphic; может обозначать антропоморфного персонажа, стиль или направление искусства.",
+     "Short for anthropomorphic; may describe a character, style or kind of art."
+   ],
+   [
+     "Kemono",
+     "Кэмоно",
+     "Японский термин, связанный с изображением животных с человеческими чертами; имеет собственные художественные стили и контексты.",
+     "A Japanese term associated with animal characters with human traits and distinct artistic contexts."
+   ],
+   [
+     "Convention",
+     "Конвент",
+     "Организованное тематическое мероприятие для участников сообщества.",
+     "An organized themed gathering for a community."
+   ],
+   [
+     "Dealer's Den",
+     "Торговая зона",
+     "Зона конвента, где художники и продавцы предлагают товары и работы.",
+     "A convention area where artists and vendors offer goods and artwork."
+   ],
+   [
+     "Sona",
+     "Сона",
+     "Сокращённая разговорная форма слова fursona.",
+     "Informal shortened form of fursona."
+   ],
+   [
+     "YCH (Your Character Here)",
+     "Твой персонаж здесь",
+     "Формат заказа арта, где покупатель предоставляет персонажа для готовой композиции или шаблона.",
+     "An art commission format where a buyer provides a character for a prepared composition or template."
+   ],
+   [
+     "SFW",
+     "Безопасно для работы / общедоступно",
+     "Маркировка контента, который обычно подходит для просмотра в публичной или рабочей обстановке; нормы площадок различаются.",
+     "A label for content generally suitable for public or workplace viewing; platform standards vary."
+   ],
+   [
+     "NSFW",
+     "Не для публичного просмотра",
+     "Предупреждающая маркировка контента, который может быть неподходящим для работы или публичного пространства.",
+     "A warning label for content that may be unsuitable for work or public spaces."
+   ],
+   [
+     "Con badge",
+     "Бейдж конвента",
+     "Именной или регистрационный бейдж участника мероприятия.",
+     "An attendee's name or registration badge at an event."
+   ],
+   [
+     "Fursuit head",
+     "Голова фурсьюта",
+     "Головная часть костюма персонажа; конструкция влияет на обзор, вентиляцию и посадку.",
+     "The head component of a fursuit; its design affects visibility, ventilation and fit."
+   ],
+   [
+     "Paws",
+     "Лапы",
+     "Элементы костюма, изображающие передние или задние лапы персонажа.",
+     "Fursuit components representing a character's front or hind paws."
+   ],
+   [
+     "Digitigrade",
+     "Пальцеходящий тип",
+     "Положение конечности, при котором животное опирается преимущественно на пальцы; в фурсьютах так называют соответствующий силуэт ног.",
+     "A limb posture in which the animal primarily bears weight on its digits; in fursuits, the term describes a related leg silhouette."
+   ],
+   [
+     "Plantigrade",
+     "Стопоходящий тип",
+     "Положение конечности, при котором опора приходится на всю стопу; в фурсьютах — распространённый тип конструкции ног.",
+     "A limb posture in which the whole sole contacts the ground; in fursuits, a common leg construction style."
+   ],
+   [
+     "Greymuzzle",
+     "Греймаузл",
+     "Разговорное обозначение опытного или давно участвующего в фэндоме человека; употребление зависит от сообщества.",
+     "An informal term for an experienced or long-time fandom participant; usage varies by community."
+   ],
+   [
+     "Adoptable",
+     "Адопт",
+     "Дизайн персонажа, который автор предлагает приобрести или получить на оговорённых условиях.",
+     "A character design offered by its creator for purchase or transfer under stated terms."
+   ],
+   [
+     "Commission",
+     "Коммишн / заказ",
+     "Заказная творческая работа, выполненная художником по запросу клиента.",
+     "A commissioned creative work made by an artist at a client's request."
+   ],
+   [
+     "Conbook",
+     "Конбук",
+     "Печатный или цифровой сборник программы, информации и материалов конвента.",
+     "A printed or digital convention book containing schedules, information and other event material."
+   ],
+   [
+     "Furmeet",
+     "Фурмит",
+     "Неформальная встреча участников furry-сообщества, обычно меньшая по масштабу, чем конвент.",
+     "An informal meetup of furry community members, usually smaller than a convention."
+   ],
+   [
+     "Anthropomorphism",
+     "Антропоморфизм",
+     "Приём или идея наделения животных и других существ человеческими чертами.",
+     "The attribution of human traits to animals or other beings."
+   ],
+   [
+     "Sergal",
+     "Сергал",
+     "Популярный в фэндоме вымышленный вид с характерной клиновидной головой и другими узнаваемыми чертами; дизайн варьируется.",
+     "A fictional species popular in the fandom, often recognized by a distinctive wedge-shaped head; designs vary."
+   ],
+   [
+     "Protogen",
+     "Протоген",
+     "Фантастический техно-органический вид персонажей; обычно изображается с цифровым визором и меховыми элементами.",
+     "A fictional techno-organic character species, often depicted with a digital visor and furry features."
+   ],
+   [
+     "Primagen",
+     "Примаген",
+     "Вымышленный технологичный вид, связанный с дизайнами Protogen; у него собственные правила и варианты изображения.",
+     "A fictional technological species related to Protogen designs, with its own design conventions."
+   ],
+   [
+     "Dutch Angel Dragon",
+     "Датч-энджел-драгон",
+     "Фантастический вид персонажей, известный в сообществе благодаря характерному дизайну и истории происхождения.",
+     "A fictional character species known in the community for its distinctive design and lore."
+   ],
+   [
+     "Hybrid",
+     "Гибрид",
+     "Персонаж, сочетающий признаки двух или более видов.",
+     "A character combining traits from two or more species."
+   ],
+   [
+     "Closed species",
+     "Закрытый вид",
+     "Авторский вид с установленными создателем правилами использования, дизайна или получения персонажей.",
+     "A creator-defined species with rules for using, designing or obtaining characters."
+   ],
+   [
+     "Open species",
+     "Открытый вид",
+     "Авторский вид, персонажей которого можно создавать по опубликованным правилам; условия зависят от автора.",
+     "A creator-defined species that others may use under published guidelines; terms vary by creator."
+   ],
+   [
+     "Crossover",
+     "Кроссовер",
+     "Сочетание персонажей, миров или мотивов из разных произведений или творческих вселенных.",
+     "A combination of characters, settings or themes from different fictional works or creative universes."
+   ],
+   [
+     "Anthro animal",
+     "Антропоморфное животное",
+     "Животный персонаж с человеческими особенностями — например, речью, одеждой или прямохождением.",
+     "An animal character with human-like traits such as speech, clothing or upright posture."
+   ],
+   [
+     "Ferality",
+     "Ферал",
+     "Изображение животного персонажа с преимущественно животной анатомией и способом передвижения.",
+     "An animal character depicted with mostly animal anatomy and movement."
+   ],
+   [
+     "Feral",
+     "Феральный персонаж",
+     "Персонаж, который сохраняет четвероногую или иную естественную для вида форму тела.",
+     "A character that retains a quadrupedal or otherwise species-natural body form."
+   ],
+   [
+     "Anthro form",
+     "Антро-форма",
+     "Версия персонажа с более выраженными человеческими пропорциями и движениями.",
+     "A version of a character with more human-like proportions and movement."
+   ],
+   [
+     "Character design",
+     "Дизайн персонажа",
+     "Разработка внешности, силуэта, палитры, деталей и визуальной идентичности героя.",
+     "The development of a character's appearance, silhouette, palette, details and visual identity."
+   ],
+   [
+     "Color palette",
+     "Цветовая палитра",
+     "Набор основных и дополнительных цветов, используемых в дизайне персонажа или иллюстрации.",
+     "A set of primary and supporting colors used in a character design or illustration."
+   ],
+   [
+     "Markings",
+     "Отметины",
+     "Узоры окраса персонажа: полосы, пятна, маски, градиенты и другие элементы.",
+     "Patterns on a character's coat, such as stripes, spots, masks, gradients and other details."
+   ],
+   [
+     "Silhouette",
+     "Силуэт",
+     "Внешний контур персонажа; помогает узнавать его даже без цвета и мелких деталей.",
+     "The outer shape of a character, helping it remain recognizable without color or small details."
+   ],
+   [
+     "Turnaround",
+     "Оборотка персонажа",
+     "Набор видов персонажа с разных сторон, часто спереди, сбоку и сзади.",
+     "A set of character views from different angles, commonly front, side and back."
+   ],
+   [
+     "Expression sheet",
+     "Лист эмоций",
+     "Подборка выражений морды или лица персонажа для демонстрации эмоций.",
+     "A collection of a character's facial expressions showing different emotions."
+   ],
+   [
+     "Pose sheet",
+     "Лист поз",
+     "Набор поз, показывающий движения, жесты и характер персонажа.",
+     "A collection of poses showing a character's movement, gestures and personality."
+   ],
+   [
+     "Badge art",
+     "Арт для бейджа",
+     "Небольшая иллюстрация персонажа, предназначенная для бейджа конвента или профиля.",
+     "A small character illustration made for a convention badge or profile."
+   ],
+   [
+     "Headshot",
+     "Портрет головы",
+     "Иллюстрация головы и плеч или крупный портрет персонажа.",
+     "An illustration focused on a character's head, sometimes including the shoulders."
+   ],
+   [
+     "Full body",
+     "В полный рост",
+     "Иллюстрация, на которой персонаж показан целиком.",
+     "An illustration showing the entire character."
+   ],
+   [
+     "Lineart",
+     "Лайнарт",
+     "Чистовая контурная линия рисунка перед цветом или поверх чернового эскиза.",
+     "Clean outline work in a drawing, before or alongside coloring."
+   ],
+   [
+     "Sketch",
+     "Скетч",
+     "Черновой рисунок для поиска позы, композиции или идеи.",
+     "A rough drawing used to explore a pose, composition or idea."
+   ],
+   [
+     "Render",
+     "Рендер",
+     "Этап или результат проработки света, тени, объёма и фактуры в иллюстрации.",
+     "The stage or result of refining light, shadow, volume and texture in an illustration."
+   ],
+   [
+     "Art trade",
+     "Арт-трейд",
+     "Обмен творческими работами между авторами по взаимной договорённости.",
+     "An exchange of artwork between creators by mutual agreement."
+   ],
+   [
+     "Gift art",
+     "Подарочный арт",
+     "Иллюстрация, созданная и подаренная другому человеку без обычной оплаты.",
+     "Artwork created and given to someone as a gift, rather than as a regular paid commission."
+   ],
+   [
+     "Adopt",
+     "Адоптить",
+     "Приобрести или получить дизайн персонажа у автора на оговорённых условиях.",
+     "To acquire a character design from its creator under stated terms."
+   ],
+   [
+     "OTA (Offer to Adopt)",
+     "Предложение за адопт",
+     "Формат передачи дизайна, при котором автор принимает предложения разных типов — например, деньги или арт.",
+     "An adoptable format where the creator considers different offers, such as money or artwork."
+   ],
+   [
+     "DTA (Draw to Adopt)",
+     "Нарисуй, чтобы получить",
+     "Формат конкурса или передачи дизайна, где участники создают рисунок по условиям автора.",
+     "An adoptable format in which participants create artwork according to the creator's prompt."
+   ],
+   [
+     "WTA (Write to Adopt)",
+     "Напиши, чтобы получить",
+     "Формат передачи дизайна, где участники предлагают текст, историю или описание персонажа.",
+     "An adoptable format where participants submit writing, a story or character description."
+   ],
+   [
+     "Trade",
+     "Обмен",
+     "Передача арта, дизайна или услуги в обмен на равноценную работу или договорённость.",
+     "An exchange of art, a design or a service for another work or agreed value."
+   ],
+   [
+     "Commission sheet",
+     "Прайс-лист художника",
+     "Страница с примерами, ценами, условиями и типами заказных работ.",
+     "A page listing examples, prices, terms and types of commissioned work."
+   ],
+   [
+     "TOS (Terms of Service)",
+     "Условия заказа",
+     "Правила автора или мейкера: оплата, сроки, разрешённое использование, правки и отмена.",
+     "A creator's rules covering payment, deadlines, permitted use, revisions and cancellations."
+   ],
+   [
+     "Credit",
+     "Указание авторства",
+     "Упоминание автора исходной работы при использовании или публикации в соответствии с условиями.",
+     "Acknowledging the original creator when using or sharing a work, according to its terms."
+   ],
+   [
+     "Watermark",
+     "Водяной знак",
+     "Видимая или встроенная отметка, помогающая обозначить автора или источник изображения.",
+     "A visible or embedded mark that helps identify an image's creator or source."
+   ],
+   [
+     "WIP (Work in Progress)",
+     "Работа в процессе",
+     "Незавершённая работа, которой автор делится до финальной версии.",
+     "An unfinished work shared by its creator before the final version."
+   ],
+   [
+     "Species ref",
+     "Референс вида",
+     "Описание или набор изображений, показывающих характерные признаки конкретного вымышленного вида.",
+     "A description or set of images showing the defining traits of a fictional species."
+   ],
+   [
+     "Fursuit partial",
+     "Частичный фурсьют",
+     "Комплект из головы и отдельных аксессуаров — например, лап и хвоста — без полного костюма тела.",
+     "A set with a head and selected accessories, such as paws and a tail, without a full body suit."
+   ],
+   [
+     "Mini partial",
+     "Мини-частичный фурсьют",
+     "Облегчённый комплект, часто состоящий из головы и небольшого числа аксессуаров.",
+     "A lightweight partial set, often consisting of a head and a few accessories."
+   ],
+   [
+     "Quadsuit",
+     "Квадсьют",
+     "Костюм, создающий иллюзию четвероногого животного; конструкция и способ ношения зависят от проекта.",
+     "A costume designed to create the illusion of a quadrupedal animal; construction varies by project."
+   ],
+   [
+     "Paw pads",
+     "Подушечки лап",
+     "Мягкие накладки на ладонях или подошвах лап фурсьюта.",
+     "Soft pads on the palms or soles of fursuit paws."
+   ],
+   [
+     "Tail attachment",
+     "Крепление хвоста",
+     "Способ фиксации хвоста к костюму или одежде; должен быть надёжным и комфортным.",
+     "The method used to attach a tail to a suit or clothing; it should be secure and comfortable."
+   ],
+   [
+     "Cooling vest",
+     "Охлаждающий жилет",
+     "Специальный жилет, помогающий снизить тепловую нагрузку при ношении костюма; требует правильного использования.",
+     "A vest designed to help reduce heat load while wearing a costume; it must be used correctly."
+   ],
+   [
+     "Fursuit lounge",
+     "Зона отдыха фурсьютеров",
+     "Выделенное на мероприятии место, где участники в костюмах могут отдохнуть и охладиться.",
+     "A designated event space where fursuit wearers can rest and cool down."
+   ],
+   [
+     "Suit-up",
+     "Переодевание в костюм",
+     "Процесс надевания фурсьюта, обычно в подходящем приватном или специально отведённом помещении.",
+     "The process of putting on a fursuit, usually in a suitable private or designated room."
+   ],
+   [
+     "Suit-off",
+     "Снятие костюма",
+     "Процесс безопасного снятия фурсьюта после выступления или активности.",
+     "The process of safely removing a fursuit after a performance or activity."
+   ],
+   [
+     "Artist Alley",
+     "Аллея художников",
+     "Пространство на мероприятии, где авторы показывают и продают собственные работы.",
+     "An event area where creators display and sell their own work."
+   ],
+   [
+     "Fursuit parade",
+     "Парад фурсьютов",
+     "Организованное шествие участников в костюмах на конвенте.",
+     "An organized procession of fursuit wearers at a convention."
+   ],
+   [
+     "Panel",
+     "Панель / тематическая встреча",
+     "Запланированная дискуссия, лекция или презентация в программе мероприятия.",
+     "A scheduled discussion, talk or presentation in an event program."
+   ],
+   [
+     "Meetup",
+     "Встреча сообщества",
+     "Неформальная встреча участников по интересам или месту проживания.",
+     "An informal gathering of community members based on shared interests or location."
+   ],
+   [
+     "Telegram group",
+     "Группа в Telegram",
+     "Чат для общения и координации участников; правила и безопасность зависят от администраторов.",
+     "A chat for communication and coordination; rules and safety depend on its administrators."
+   ],
+   [
+     "Online community",
+     "Онлайн-сообщество",
+     "Группа людей, которые общаются и делятся творчеством через интернет-платформы.",
+     "A group of people who communicate and share creative work through online platforms."
+   ],
+   [
+     "Roleplay (RP)",
+     "Ролевое взаимодействие",
+     "Совместное разыгрывание сцен и историй от лица персонажей по согласованным правилам.",
+     "Collaborative storytelling in which participants act as characters under agreed rules."
+   ],
+   [
+     "In-character (IC)",
+     "От лица персонажа",
+     "Общение или действие, происходящее внутри вымышленной роли или истории.",
+     "Communication or action performed within a fictional role or story."
+   ],
+   [
+     "Out-of-character (OOC)",
+     "Вне роли",
+     "Общение участников как самих себя, а не от лица персонажей.",
+     "Communication between participants as themselves, rather than as their characters."
+   ],
+   [
+     "Headcanon",
+     "Хедканон",
+     "Личное представление поклонника о деталях персонажа или мира, которые не установлены официальным каноном.",
+     "A fan's personal idea about a character or setting detail not established by official canon."
+   ],
+   [
+     "Canon",
+     "Канон",
+     "Официально установленная информация о персонаже или вымышленном мире.",
+     "Information officially established about a character or fictional setting."
+   ],
+   [
+     "Lore",
+     "Лор",
+     "История, устройство мира и связанные с ним сведения о персонажах и событиях.",
+     "The history, structure and background information of a fictional world."
+   ],
+   [
+     "Worldbuilding",
+     "Построение мира",
+     "Создание правил, географии, истории, культур и других элементов вымышленной вселенной.",
+     "The creation of rules, geography, history, cultures and other elements of a fictional universe."
+   ],
+   [
+     "Consent",
+     "Согласие",
+     "Добровольное и понятное разрешение на действие; его можно отозвать, а молчание не означает согласия.",
+     "Voluntary and clear permission for an action; it can be withdrawn, and silence is not consent."
+   ],
+   [
+     "Personal space",
+     "Личное пространство",
+     "Физическая и социальная дистанция, которую человек хочет сохранять; перед прикосновением стоит спросить.",
+     "The physical and social distance someone wants to maintain; ask before touching."
+   ],
+   [
+     "Ask before touching",
+     "Сначала спроси",
+     "Правило этикета: не трогать костюм, хвост, уши или человека без разрешения.",
+     "An etiquette rule: do not touch a suit, tail, ears or person without permission."
+   ],
+   [
+     "Content warning (CW)",
+     "Предупреждение о содержании",
+     "Краткая пометка о потенциально тяжёлых или чувствительных темах до просмотра материала.",
+     "A brief notice about potentially distressing or sensitive topics before viewing material."
+   ],
+   [
+     "Trigger warning (TW)",
+     "Триггер-предупреждение",
+     "Предупреждение о темах, которые могут вызвать сильный эмоциональный отклик у части аудитории.",
+     "A warning about topics that may cause a strong emotional response for some viewers."
+   ],
+   [
+     "Blocklist",
+     "Список блокировки",
+     "Список аккаунтов или тем, которые пользователь предпочитает скрывать.",
+     "A list of accounts or topics a user chooses to hide."
+   ],
+   [
+     "Alt text",
+     "Альтернативный текст",
+     "Текстовое описание изображения для доступности, в том числе для пользователей экранных дикторов.",
+     "A text description of an image for accessibility, including screen-reader users."
+   ],
+   [
+     "Original species",
+     "Авторский вид",
+     "Вымышленный вид, созданный автором с собственными признаками и правилами.",
+     "A fictional species created by an artist with its own traits and rules."
+   ],
+   [
+     "Semi-open species",
+     "Полуоткрытый вид",
+     "Вид, использование которого разрешено с определёнными ограничениями.",
+     "A species that can be used under certain restrictions."
+   ],
+   [
+     "Mythical creature",
+     "Мифическое существо",
+     "Персонаж, основанный на мифах, легендах или фольклоре.",
+     "A character based on myth, legend or folklore."
+   ],
+   [
+     "Toony",
+     "Мультяшный стиль",
+     "Стилистика с упрощёнными формами и выразительной мимикой.",
+     "A style using simplified shapes and expressive features."
+   ],
+   [
+     "Semi-realistic",
+     "Полуреализм",
+     "Стиль, сочетающий реалистичные формы с художественной стилизацией.",
+     "A style combining realistic forms with artistic stylization."
+   ],
+   [
+     "Species guide",
+     "Гайд по виду",
+     "Описание внешности, анатомии и правил вымышленного вида.",
+     "A description of a fictional species' appearance, anatomy and rules."
+   ],
+   [
+     "OC",
+     "Оригинальный персонаж",
+     "Персонаж, самостоятельно созданный автором.",
+     "A character independently created by an author."
+   ],
+   [
+     "AU",
+     "Альтернативная вселенная",
+     "Версия персонажа или истории в другом мире или обстоятельствах.",
+     "A version of a character or story in a different setting."
+   ],
+   [
+     "Avatar",
+     "Аватар",
+     "Изображение или персонаж, представляющий пользователя в сети.",
+     "An image or character representing a user online."
+   ],
+   [
+     "Moodboard",
+     "Мудборд",
+     "Подборка изображений и цветов для передачи атмосферы и направления дизайна.",
+     "A collection of images and colors expressing a design direction or mood."
+   ],
+   [
+     "Thumbnail",
+     "Миниатюра",
+     "Маленький предварительный эскиз для проверки композиции.",
+     "A small preliminary sketch used to test composition."
+   ],
+   [
+     "Gesture drawing",
+     "Жестовый рисунок",
+     "Быстрый рисунок, передающий движение и общую позу.",
+     "A quick drawing capturing movement and overall pose."
+   ],
+   [
+     "Personal use",
+     "Личное использование",
+     "Использование работы для себя в пределах разрешения автора или лицензии.",
+     "Using a work personally within the creator's permission or license."
+   ],
+   [
+     "Commercial use",
+     "Коммерческое использование",
+     "Использование работы для получения дохода или продвижения товаров и услуг.",
+     "Using a work to generate revenue or promote goods and services."
+   ],
+   [
+     "Derivative work",
+     "Производное произведение",
+     "Новая работа, созданная на основе существующего произведения.",
+     "A new work based on an existing work."
+   ],
+   [
+     "Attribution",
+     "Атрибуция",
+     "Указание автора и источника в соответствии с лицензией или договорённостью.",
+     "Crediting the creator and source as required by a license or agreement."
+   ],
+   [
+     "Faux fur",
+     "Искусственный мех",
+     "Синтетический материал, имитирующий мех животных.",
+     "A synthetic material designed to imitate animal fur."
+   ],
+   [
+     "Lining",
+     "Подкладка",
+     "Внутренний слой ткани костюма.",
+     "An inner fabric layer of a costume."
+   ],
+   [
+     "Ventilation",
+     "Вентиляция",
+     "Обмен воздуха внутри костюма, влияющий на комфорт и теплоотвод.",
+     "Air exchange inside a costume, affecting comfort and heat dissipation."
+   ],
+   [
+     "Follow-me eyes",
+     "Следящие глаза",
+     "Конструкция глаз, создающая впечатление направленного на зрителя взгляда.",
+     "An eye construction that appears to look toward the viewer."
+   ],
+   [
+     "Muzzle",
+     "Морда",
+     "Выступающая передняя часть головы животного персонажа.",
+     "The projecting front part of an animal character's head."
+   ],
+   [
+     "Pattern",
+     "Выкройка",
+     "Шаблон деталей для раскроя и сборки материала.",
+     "A template for cutting and assembling material."
+   ],
+   [
+     "Seam allowance",
+     "Припуск на шов",
+     "Дополнительная ширина материала за линией будущего шва.",
+     "Extra material beyond the intended seam line."
+   ],
+   [
+     "Pile direction",
+     "Направление ворса",
+     "Направление, в котором лежит ворс искусственного меха.",
+     "The direction in which faux-fur fibers lie."
+   ],
+   [
+     "Cooling break",
+     "Перерыв на охлаждение",
+     "Пауза для восстановления и снижения тепловой нагрузки.",
+     "A pause to recover and reduce heat stress."
+   ],
+   [
+     "Headless lounge",
+     "Зона отдыха без головы",
+     "Место, где фурсьютеры могут безопасно снять голову костюма.",
+     "A place where fursuiters can safely remove their costume head."
+   ],
+   [
+     "Badge",
+     "Бейдж",
+     "Идентификатор участника мероприятия, иногда с изображением персонажа.",
+     "An event identifier, sometimes featuring a character."
+   ],
+   [
+     "Registration",
+     "Регистрация",
+     "Оформление участия в мероприятии и получение допуска.",
+     "Signing up for an event and receiving admission."
+   ],
+   [
+     "Volunteer",
+     "Волонтёр",
+     "Человек, помогающий организаторам проводить мероприятие.",
+     "A person who helps organizers run an event."
+   ],
+   [
+     "Afterparty",
+     "Афтепати",
+     "Дополнительная встреча после основной программы мероприятия.",
+     "An additional gathering after the main event program."
+   ],
+   [
+     "Canon divergence",
+     "Отклонение от канона",
+     "История, намеренно меняющая события официального сюжета.",
+     "A story that intentionally changes events in the official storyline."
+   ],
+   [
+     "Doxxing",
+     "Доксинг",
+     "Раскрытие личных данных человека без его согласия.",
+     "Publishing someone's private information without consent."
+   ],
+   [
+     "Two-factor authentication",
+     "Двухфакторная аутентификация",
+     "Дополнительная защита аккаунта с подтверждением входа вторым способом.",
+     "Extra account security requiring a second form of sign-in verification."
+   ],
+   [
+     "Mute",
+     "Скрытие",
+     "Функция, позволяющая не видеть публикации аккаунта без блокировки.",
+     "A feature that hides an account's posts without blocking it."
+   ],
+   [
+     "Report",
+     "Жалоба",
+     "Сообщение администрации о нарушении правил площадки или события.",
+     "A notice to administrators about a platform or event rule violation."
+   ],
+   [
+     "Parasocial relationship",
+     "Парасоциальные отношения",
+     "Одностороннее чувство близости к публичному человеку или автору.",
+     "A one-sided sense of closeness to a public figure or creator."
+   ],
+   [
+     "Burnout",
+     "Выгорание",
+     "Состояние истощения после длительной нагрузки и недостатка восстановления.",
+     "Exhaustion after prolonged demands and insufficient recovery."
+   ],
+   [
+     "Art theft",
+     "Кража арта",
+     "Использование или присвоение чужой работы без разрешения.",
+     "Using or claiming someone else's artwork without permission."
+   ],
+   [
+     "Trace",
+     "Обводка",
+     "Создание изображения путём обведения другого изображения.",
+     "Creating an image by tracing another image."
+   ],
+   [
+     "Base",
+     "База для арта",
+     "Шаблон, который автор разрешает использовать по определённым правилам.",
+     "A template its creator allows others to use under stated rules."
+   ],
+   [
+     "Flat colors",
+     "Плоские цвета",
+     "Базовая заливка без сложных теней и световых эффектов.",
+     "Base color fills without complex shading or lighting."
+   ],
+   [
+     "Shading",
+     "Затенение",
+     "Добавление теней для передачи объёма и освещения.",
+     "Adding shadows to communicate volume and lighting."
+   ],
+   [
+     "Commission queue",
+     "Очередь заказов",
+     "Список заказов, которые автор планирует или уже выполняет.",
+     "A list of commissions an artist plans or is completing."
+   ],
+   [
+     "Refund",
+     "Возврат средств",
+     "Возмещение оплаты полностью или частично согласно условиям и закону.",
+     "Returning all or part of a payment under the terms and applicable law."
+   ],
+   [
+     "Photo consent",
+     "Согласие на фотографию",
+     "Разрешение человека на съёмку; публикацию лучше согласовать отдельно.",
+     "A person's permission to be photographed; publication should be agreed separately."
+   ],
+   [
+     "Block",
+     "Блокировка",
+     "Функция, ограничивающая взаимодействие с выбранным аккаунтом.",
+     "A feature that limits interaction with a selected account."
+   ],
+   [
+     "Moderator",
+     "Модератор",
+     "Человек, следящий за соблюдением правил сообщества.",
+     "A person who helps enforce community rules."
+   ],
+   [
+     "Administrator",
+     "Администратор",
+     "Человек, управляющий настройками и организацией сообщества.",
+     "A person who manages a community's settings and operations."
+   ],
+   [
+     "Canine",
+     "Псовый",
+     "Обобщённая группа персонажей, вдохновлённых собаками, волками, лисами и другими псовыми.",
+     "A broad group of characters inspired by dogs, wolves, foxes and other canids."
+   ],
+   [
+     "Feline",
+     "Кошачий",
+     "Персонаж, основанный на кошках и других представителях семейства кошачьих.",
+     "A character based on cats and other felids."
+   ],
+   [
+     "Avian",
+     "Птичий персонаж",
+     "Антропоморфный или фантастический персонаж с чертами птицы.",
+     "An anthropomorphic or fantasy character with bird traits."
+   ],
+   [
+     "Scalie",
+     "Скейли",
+     "Разговорное обозначение поклонника или персонажа с чешуйчатой внешностью, например дракона или рептилии.",
+     "Informal term for a fan or character with a scaly appearance, such as a dragon or reptile."
+   ],
+   [
+     "Aquatic",
+     "Водный вид",
+     "Персонаж, чьи особенности связаны с жизнью в воде.",
+     "A character with traits adapted to aquatic life."
+   ],
+   [
+     "Amphibian",
+     "Амфибийный персонаж",
+     "Персонаж, основанный на земноводных или сочетающий водные и наземные черты.",
+     "A character based on amphibians or combining aquatic and terrestrial traits."
+   ],
+   [
+     "Insectoid",
+     "Насекомоподобный",
+     "Фантастический персонаж с чертами насекомых: сегментами тела, усиками или хитиновым покровом.",
+     "A fantasy character with insect traits such as segmented body, antennae or chitin."
+   ],
+   [
+     "Mammalian",
+     "Млекопитающий",
+     "Персонаж, основанный на млекопитающем животном.",
+     "A character based on a mammal."
+   ],
+   [
+     "Anthro proportions",
+     "Антро-пропорции",
+     "Пропорции, сочетающие человеческую и животную анатомию.",
+     "Proportions combining human and animal anatomy."
+   ],
+   [
+     "Digitigrade legs",
+     "Пальцеходящие ноги",
+     "Конструкция ног, визуально напоминающая опору на пальцы и приподнятую пятку.",
+     "Leg construction suggesting toe-based support and an elevated heel."
+   ],
+   [
+     "Plantigrade legs",
+     "Стопоходящие ноги",
+     "Конструкция ног с опорой на всю стопу.",
+     "Leg construction with the whole foot on the ground."
+   ],
+   [
+     "Hock",
+     "Скакательный сустав",
+     "Сустав задней конечности четвероногого животного, важный для правильного изображения ног.",
+     "A joint in a quadruped's hind limb, important for depicting legs accurately."
+   ],
+   [
+     "Claws",
+     "Когти",
+     "Заострённые элементы лап; в костюмах обычно декоративные и должны быть безопасными.",
+     "Pointed paw features; in costumes they are usually decorative and should be safe."
+   ],
+   [
+     "Whiskers",
+     "Вибриссы",
+     "Чувствительные специализированные волоски вокруг морды некоторых животных.",
+     "Specialized sensitive hairs around the muzzle of some animals."
+   ],
+   [
+     "Mane",
+     "Грива",
+     "Длинная шерсть вокруг шеи или головы персонажа.",
+     "Long fur around a character's neck or head."
+   ],
+   [
+     "Tuft",
+     "Хохолок / пучок шерсти",
+     "Небольшой выступающий участок шерсти, перьев или волос.",
+     "A small projecting tuft of fur, feathers or hair."
+   ],
+   [
+     "Gradient",
+     "Градиент",
+     "Плавный переход между цветами или оттенками.",
+     "A smooth transition between colors or values."
+   ],
+   [
+     "Value",
+     "Светлота",
+     "Относительная яркость цвета независимо от его оттенка.",
+     "The relative lightness or darkness of a color, independent of hue."
+   ],
+   [
+     "Hue",
+     "Цветовой тон",
+     "Характеристика цвета, например красный, синий или зелёный.",
+     "The color family, such as red, blue or green."
+   ],
+   [
+     "Saturation",
+     "Насыщенность",
+     "Интенсивность или чистота цвета.",
+     "The intensity or purity of a color."
+   ],
+   [
+     "Negative space",
+     "Негативное пространство",
+     "Пустые области вокруг и между объектами композиции.",
+     "The empty areas around and between elements in a composition."
+   ],
+   [
+     "Composition",
+     "Композиция",
+     "Организация объектов и визуальных акцентов внутри изображения.",
+     "The arrangement of elements and visual emphasis within an image."
+   ],
+   [
+     "Perspective",
+     "Перспектива",
+     "Способ передачи глубины и пространственных отношений на плоскости.",
+     "A method for representing depth and spatial relationships on a flat surface."
+   ],
+   [
+     "Foreshortening",
+     "Ракурсное сокращение",
+     "Визуальное укорочение формы, направленной в глубину изображения.",
+     "The visual shortening of a form extending into the picture plane."
+   ],
+   [
+     "Overpainting",
+     "Перерисовка поверх",
+     "Метод уточнения изображения поверх предыдущего слоя или наброска.",
+     "A method of refining an image over an earlier layer or sketch."
+   ],
+   [
+     "Layer",
+     "Слой",
+     "Отдельный уровень изображения, позволяющий редактировать элементы независимо.",
+     "A separate image level that allows elements to be edited independently."
+   ],
+   [
+     "Alpha channel",
+     "Альфа-канал",
+     "Данные о прозрачности пикселей изображения.",
+     "Image data describing pixel transparency."
+   ],
+   [
+     "Raster",
+     "Растровая графика",
+     "Изображение, состоящее из сетки пикселей.",
+     "An image made of a grid of pixels."
+   ],
+   [
+     "Vector",
+     "Векторная графика",
+     "Изображение, описываемое математическими контурами и формами.",
+     "An image described by mathematical paths and shapes."
+   ],
+   [
+     "DPI",
+     "Точек на дюйм",
+     "Показатель плотности точек печати; требования зависят от процесса и размера.",
+     "Print dot density; requirements depend on process and output size."
+   ],
+   [
+     "Resolution",
+     "Разрешение",
+     "Количество пикселей изображения по ширине и высоте.",
+     "The number of pixels in an image's width and height."
+   ],
+   [
+     "Color profile",
+     "Цветовой профиль",
+     "Набор правил, описывающий цветовое пространство файла или устройства.",
+     "A set of rules describing the color space of a file or device."
+   ],
+   [
+     "PNG",
+     "Формат PNG",
+     "Растровый формат с поддержкой прозрачности и сжатия без потерь.",
+     "A raster format supporting transparency and lossless compression."
+   ],
+   [
+     "JPEG",
+     "Формат JPEG",
+     "Популярный формат с потерями, часто используемый для фотографий.",
+     "A common lossy format often used for photographs."
+   ],
+   [
+     "GIF",
+     "Формат GIF",
+     "Формат изображений, поддерживающий простую анимацию и ограниченную палитру.",
+     "An image format supporting simple animation and a limited palette."
+   ],
+   [
+     "WIP",
+     "Работа в процессе",
+     "Промежуточная версия произведения, ещё не завершённая автором.",
+     "A work-in-progress version that the creator has not finished."
+   ],
+   [
+     "Commission slot",
+     "Место в очереди заказов",
+     "Доступное место для нового заказа у художника или мейкера.",
+     "An available opening for a new commission with an artist or maker."
+   ],
+   [
+     "Rush fee",
+     "Доплата за срочность",
+     "Дополнительная плата за выполнение заказа быстрее обычного графика.",
+     "An extra fee for completing a commission faster than the normal schedule."
+   ],
+   [
+     "Sketch commission",
+     "Заказ скетча",
+     "Коммишен, в котором итогом является эскиз или черновой рисунок.",
+     "A commission whose deliverable is a sketch or rough drawing."
+   ],
+   [
+     "Adopt auction",
+     "Аукцион адопта",
+     "Передача дизайна персонажа через ставки по правилам автора.",
+     "A character-design transfer through bids under the creator's rules."
+   ],
+   [
+     "Minimum bid",
+     "Минимальная ставка",
+     "Наименьшая допустимая сумма, с которой начинается аукцион.",
+     "The lowest permitted amount to start an auction."
+   ],
+   [
+     "Auto-buy",
+     "Мгновенный выкуп",
+     "Заранее установленная сумма, при достижении которой аукцион завершается.",
+     "A preset amount that immediately ends an auction when reached."
+   ],
+   [
+     "Commercial license",
+     "Коммерческая лицензия",
+     "Разрешение использовать произведение в коммерческих целях в пределах указанных условий.",
+     "Permission to use a work commercially within stated terms."
+   ],
+   [
+     "Exclusive rights",
+     "Исключительные права",
+     "Права, позволяющие правообладателю контролировать определённые способы использования произведения.",
+     "Rights allowing the holder to control specified uses of a work."
+   ],
+   [
+     "Public domain",
+     "Общественное достояние",
+     "Статус произведения, не охраняемого исключительным авторским правом в соответствующей юрисдикции.",
+     "A work not protected by exclusive copyright in the relevant jurisdiction."
+   ],
+   [
+     "CC BY",
+     "Лицензия CC BY",
+     "Лицензия Creative Commons, разрешающая использование при соблюдении условий атрибуции.",
+     "A Creative Commons license allowing use with required attribution."
+   ],
+   [
+     "CC BY-SA",
+     "Лицензия CC BY-SA",
+     "Лицензия, требующая атрибуции и распространения адаптаций на совместимых условиях.",
+     "A license requiring attribution and compatible share-alike terms for adaptations."
+   ],
+   [
+     "CC BY-NC",
+     "Лицензия CC BY-NC",
+     "Лицензия, ограничивающая коммерческое использование произведения.",
+     "A license that restricts commercial use of the work."
+   ],
+   [
+     "CC BY-ND",
+     "Лицензия CC BY-ND",
+     "Лицензия, запрещающая распространение производных материалов.",
+     "A license that prohibits sharing adapted material."
+   ],
+   [
+     "Model release",
+     "Согласие модели на публикацию",
+     "Разрешение изображённого человека на определённые виды использования фотографии.",
+     "A photographed person's permission for specified uses of an image."
+   ],
+   [
+     "Convention staff",
+     "Персонал конвента",
+     "Организаторы и сотрудники, отвечающие за проведение и безопасность события.",
+     "Organizers and staff responsible for running and safeguarding an event."
+   ],
+   [
+     "Code of conduct",
+     "Кодекс поведения",
+     "Правила допустимого поведения на мероприятии или в сообществе.",
+     "Rules describing expected behavior at an event or in a community."
+   ],
+   [
+     "Accessibility",
+     "Доступность",
+     "Проектирование среды и контента так, чтобы ими могли пользоваться люди с разными потребностями.",
+     "Designing spaces and content so people with different needs can use them."
+   ],
+   [
+     "Quiet room",
+     "Тихая комната",
+     "Пространство на мероприятии для отдыха от шума и сенсорной нагрузки.",
+     "An event space for resting away from noise and sensory overload."
+   ],
+   [
+     "Sensory overload",
+     "Сенсорная перегрузка",
+     "Состояние, при котором интенсивность звуков, света или других стимулов становится чрезмерной.",
+     "A state in which sound, light or other stimuli become overwhelming."
+   ],
+   [
+     "Buddy system",
+     "Система напарников",
+     "Договорённость посещать мероприятие или перемещаться вместе для взаимной поддержки.",
+     "An arrangement to attend or move around an event together for mutual support."
+   ],
+   [
+     "Lost and found",
+     "Бюро находок",
+     "Место или служба, куда передают найденные вещи на мероприятии.",
+     "A place or service where found items are turned in during an event."
+   ],
+   [
+     "Badge pickup",
+     "Получение бейджа",
+     "Выдача регистрационного бейджа участнику мероприятия.",
+     "The process of collecting an attendee registration badge."
+   ],
+   [
+     "Dealer table",
+     "Стол продавца",
+     "Место в торговой зоне, где автор или продавец представляет товары.",
+     "A table in a dealers' area where a creator or vendor presents goods."
+   ],
+   [
+     "Charity auction",
+     "Благотворительный аукцион",
+     "Аукцион, выручка которого направляется на благотворительную цель.",
+     "An auction whose proceeds support a charitable cause."
+   ],
+   [
+     "Fursuit dance",
+     "Танец во фурсьюте",
+     "Танцевальное выступление в костюме персонажа с учётом ограничений обзора и подвижности.",
+     "A dance performance in costume, accounting for limited visibility and mobility."
+   ],
+   [
+     "Photo line",
+     "Очередь на фото",
+     "Организованная очередь для фотографирования с участниками или персонажами.",
+     "An organized queue for photos with attendees or characters."
+   ],
+   [
+     "Meet-and-greet",
+     "Встреча с автором",
+     "Организованная возможность пообщаться с художником, мейкером или гостем.",
+     "An organized opportunity to meet an artist, maker or guest."
+   ],
+   [
+     "Workshop",
+     "Мастер-класс",
+     "Практическое занятие, на котором участники осваивают навык.",
+     "A practical session where participants learn a skill."
+   ],
+   [
+     "Fandom wiki",
+     "Фэндомная вики",
+     "Совместно редактируемая энциклопедия о сообществе или вымышленной вселенной.",
+     "A collaboratively edited encyclopedia about a community or fictional universe."
+   ],
+   [
+     "Citation",
+     "Ссылка на источник",
+     "Указание на материал, подтверждающий конкретное утверждение.",
+     "A reference to material supporting a specific claim."
+   ],
+   [
+     "Primary source",
+     "Первичный источник",
+     "Оригинальный документ, запись, интервью или свидетельство участника события.",
+     "An original document, record, interview or firsthand account."
+   ],
+   [
+     "Secondary source",
+     "Вторичный источник",
+     "Материал, анализирующий или пересказывающий первичные источники.",
+     "A work that analyzes or summarizes primary sources."
+   ],
+   [
+     "Fact-checking",
+     "Проверка фактов",
+     "Сверка утверждений с надёжными и независимыми источниками.",
+     "Checking claims against reliable and independent sources."
+   ],
+   [
+     "Sampling bias",
+     "Смещение выборки",
+     "Систематическое отличие участников выборки от группы, о которой хотят сделать вывод.",
+     "A systematic difference between a sample and the population being studied."
+   ],
+   [
+     "Self-selection",
+     "Самоотбор",
+     "Ситуация, когда люди сами решают участвовать в опросе, что может влиять на результаты.",
+     "A situation where people choose to participate in a survey, potentially affecting results."
+   ],
+   [
+     "Correlation",
+     "Корреляция",
+     "Статистическая связь между переменными, которая сама по себе не доказывает причинность.",
+     "A statistical relationship between variables that does not by itself prove causation."
+   ],
+   [
+     "Moderation policy",
+     "Политика модерации",
+     "Опубликованные правила обработки жалоб, нарушений и конфликтов.",
+     "Published rules for handling reports, violations and conflicts."
+   ],
+   [
+     "Appeal",
+     "Апелляция",
+     "Запрос на пересмотр решения модерации или администрации.",
+     "A request to review a moderation or administrative decision."
+   ],
+   [
+     "Impersonation",
+     "Выдача себя за другого",
+     "Создание аккаунта или сообщений, вводящих людей в заблуждение относительно личности автора.",
+     "Creating an account or messages that mislead people about the author's identity."
+   ],
+   [
+     "Phishing",
+     "Фишинг",
+     "Попытка получить пароли или личные данные через поддельные сообщения и сайты.",
+     "An attempt to steal passwords or personal data through fake messages and websites."
+   ],
+   [
+     "Password manager",
+     "Менеджер паролей",
+     "Программа для безопасного хранения и создания уникальных паролей.",
+     "A tool for securely storing and generating unique passwords."
+   ],
+   [
+     "Backup code",
+     "Резервный код",
+     "Одноразовый код для восстановления доступа при проблемах со вторым фактором входа.",
+     "A one-time code used to recover access when a second factor is unavailable."
+   ],
+   [
+     "Digital footprint",
+     "Цифровой след",
+     "Данные и публикации, которые остаются после активности человека в интернете.",
+     "Data and posts left behind by a person's online activity."
+   ],
+   [
+     "Privacy settings",
+     "Настройки приватности",
+     "Параметры, определяющие, кто может видеть профиль, публикации и личные сведения.",
+     "Settings that control who can see a profile, posts and personal information."
+   ],
+   [
+     "Boundary",
+     "Личная граница",
+     "Предел взаимодействия, который человек обозначает для собственного комфорта и безопасности.",
+     "A limit someone sets for their comfort and safety in an interaction."
+   ],
+   [
+     "De-escalation",
+     "Снижение напряжения",
+     "Приёмы, помогающие уменьшить накал конфликта и предотвратить дальнейшую эскалацию.",
+     "Methods used to reduce conflict intensity and prevent escalation."
+   ],
+   [
+     "Harassment",
+     "Преследование",
+     "Повторяющееся нежелательное поведение, направленное на запугивание или причинение вреда.",
+     "Repeated unwanted behavior intended to intimidate or harm."
+   ],
+   [
+     "Dogpile",
+     "Коллективная травля",
+     "Ситуация, когда множество людей одновременно нападает на одного участника обсуждения.",
+     "A situation where many people simultaneously target one participant in a discussion."
+   ],
+   [
+     "Parasociality",
+     "Парасоциальность",
+     "Односторонняя эмоциональная связь аудитории с публичным автором или персонажем.",
+     "A one-sided emotional connection between an audience and a public creator or character."
+   ],
+   [
+     "Creative block",
+     "Творческий блок",
+     "Период, когда человеку трудно начинать или продолжать творческую работу.",
+     "A period when someone finds it difficult to start or continue creative work."
+   ],
+   [
+     "Art burnout",
+     "Выгорание художника",
+     "Истощение, связанное с длительной творческой нагрузкой, дедлайнами или давлением.",
+     "Exhaustion associated with prolonged creative demands, deadlines or pressure."
+   ],
+   [
+     "Collaborative project",
+     "Совместный проект",
+     "Работа нескольких авторов над общим произведением или инициативой.",
+     "A project created by multiple contributors."
+   ],
+   [
+     "Zine",
+     "Зин",
+     "Небольшое независимое печатное или цифровое издание, часто посвящённое творчеству или сообществу.",
+     "A small independent print or digital publication, often focused on art or community."
+   ],
+   [
+     "Anthology",
+     "Антология",
+     "Сборник отдельных историй, комиксов или иллюстраций разных авторов.",
+     "A collection of stories, comics or illustrations by different creators."
+   ],
+   [
+     "Webcomic",
+     "Веб-комикс",
+     "Комикс, публикуемый преимущественно в интернете.",
+     "A comic published primarily online."
+   ],
+   [
+     "Storyboard",
+     "Раскадровка",
+     "Последовательность кадров, планирующая сцены и движение в видео или анимации.",
+     "A sequence of panels planning scenes and movement in video or animation."
+   ],
+   [
+     "Keyframe",
+     "Ключевой кадр",
+     "Кадр, задающий важное положение или момент движения в анимации.",
+     "A frame defining an important pose or moment in animation."
+   ],
+   [
+     "In-between",
+     "Промежуточный кадр",
+     "Кадр между ключевыми, помогающий сделать движение плавным.",
+     "A frame between keyframes that helps make motion smooth."
+   ],
+   [
+     "Rigging",
+     "Риггинг",
+     "Создание цифровой системы костей и контроллеров для управления моделью.",
+     "Creating a digital system of bones and controls to animate a model."
+   ],
+   [
+     "Blend shapes",
+     "Блендшейпы",
+     "Параметры модели, позволяющие менять выражение лица или форму объекта.",
+     "Model parameters that change facial expressions or object shapes."
+   ],
+   [
+     "Texture",
+     "Текстура",
+     "Изображение или материал, задающий поверхности цвет и визуальные свойства.",
+     "An image or material defining a surface's color and visual properties."
+   ],
+   [
+     "UV mapping",
+     "UV-развёртка",
+     "Процесс размещения двумерной текстуры на поверхности трёхмерной модели.",
+     "The process of placing a 2D texture onto a 3D model surface."
+   ],
+   [
+     "3D model",
+     "3D-модель",
+     "Цифровой объект, описывающий форму персонажа или предмета в трёх измерениях.",
+     "A digital object describing a character or item's shape in three dimensions."
+   ],
+   [
+     "VRChat avatar",
+     "Аватар VRChat",
+     "Цифровая модель персонажа для использования в социальной VR-платформе VRChat.",
+     "A digital character model used on the VRChat social platform."
+   ],
+   [
+     "Tracking",
+     "Трекинг",
+     "Отслеживание движений головы, рук или тела для управления цифровым аватаром.",
+     "Tracking head, hand or body movement to control a digital avatar."
+   ],
+   [
+     "Motion capture",
+     "Захват движения",
+     "Запись движений человека или объекта для переноса на цифровую модель.",
+     "Recording human or object movement for transfer to a digital model."
+   ],
+   [
+     "Fursuit repair",
+     "Ремонт фурсьюта",
+     "Восстановление швов, меха, креплений и других частей костюма.",
+     "Repairing seams, fur, attachments and other costume components."
+   ],
+   [
+     "Spot cleaning",
+     "Локальная чистка",
+     "Очистка отдельного загрязнённого участка без полной стирки изделия.",
+     "Cleaning a specific dirty area without washing the entire item."
+   ],
+   [
+     "Air drying",
+     "Естественная сушка",
+     "Сушка на воздухе без интенсивного нагрева.",
+     "Drying in air without intense heat."
+   ],
+   [
+     "Storage bag",
+     "Чехол для хранения",
+     "Сумка или чехол для защиты костюма при хранении и перевозке.",
+     "A bag or case protecting a costume during storage and transport."
+   ],
+   [
+     "Handler signal",
+     "Сигнал хендлера",
+     "Заранее согласованный жест или знак для общения с фурсьютером.",
+     "A pre-agreed gesture or cue used to communicate with a fursuiter."
+   ],
+   [
+     "Heat stress",
+     "Тепловой стресс",
+     "Нагрузка на организм, возникающая при затруднённом отводе тепла.",
+     "Strain on the body when heat dissipation is impaired."
+   ],
+   [
+     "Hydration",
+     "Гидратация",
+     "Поддержание достаточного поступления жидкости в организм.",
+     "Maintaining adequate fluid intake."
+   ],
+   [
+     "Emergency plan",
+     "План на экстренный случай",
+     "Заранее согласованные действия и контакты на случай опасной ситуации.",
+     "Pre-agreed actions and contacts for an emergency."
+   ]
  ],
  facts: [
   {ru:"Furry fandom объединяет множество форм творчества: от рисунков и комиксов до костюмов, музыки, игр и литературы.",en:"The furry fandom includes many forms of creativity, from drawings and comics to costumes, music, games and literature."},
