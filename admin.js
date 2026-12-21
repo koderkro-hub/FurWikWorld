@@ -152,35 +152,37 @@
     grid.innerHTML=data.map(item=>{
       const tags=(item.tags||[]).slice(0,20).map(escapeHtml).join(", ");
       const pending=item.status==="pending";
-      const imageState=item.storage_path?'<p class="success">Изображение загружено в закрытое хранилище.</p>':'<label class="wide adult-upload-label">Изображение (JPG, PNG, WebP до 5 МБ)<input type="file" accept="image/jpeg,image/png,image/webp" data-adult-file="'+item.id+'" '+(pending?'':'disabled')+'></label><button class="secondary" data-adult-upload="'+item.id+'" '+(pending?'':'disabled')+'>Загрузить изображение</button>';
       const actions=pending
-        ? '<div class="actions">'+(item.storage_path?'<button class="primary" data-adult-approve="'+item.id+'">Проверить и опубликовать</button>':'<span class="muted small">Сначала загрузи изображение</span>')+'<button class="secondary" data-adult-reject="'+item.id+'">Отклонить</button></div>'
-        : '<p class="meta">Статус: '+escapeHtml(item.status)+'</p>';
-      return '<article class="draft-card"><div class="draft-meta">'+(item.origin==="auto"?"Автопоиск":"Добавлено вручную")+' · '+new Date(item.created_at).toLocaleString("ru-RU")+'</div><h3>'+escapeHtml(item.title)+'</h3><p>Автор: '+escapeHtml(item.artist||"не указан")+'</p><p>Теги: '+tags+'</p><p>Лицензия: '+escapeHtml(item.license||"не проверена")+'</p><p><a href="'+escapeHtml(item.source_url)+'" target="_blank" rel="noopener noreferrer">Открыть оригинал ↗</a></p><p class="muted">'+escapeHtml(item.editorial_note||"")+'</p>'+imageState+actions+'</article>';
+        ? '<div class="actions"><button class="primary" data-adult-approve="'+item.id+'">Получить изображение с e621 и опубликовать</button><button class="secondary" data-adult-reject="'+item.id+'">Отклонить</button></div>'
+        : '<p class="meta">Статус: '+escapeHtml(item.status)+'</p>'+(item.storage_path?'<p class="success">Изображение в закрытом хранилище.</p>':'');
+      return '<article class="draft-card"><div class="draft-meta">'+(item.origin==="auto"?"Автопоиск":"Добавлено вручную")+' · '+new Date(item.created_at).toLocaleString("ru-RU")+'</div><h3>'+escapeHtml(item.title)+'</h3><p>Автор: '+escapeHtml(item.artist||"не указан")+'</p><p>Теги: '+tags+'</p><p>Лицензия: '+escapeHtml(item.license||"не проверена")+'</p><p><a href="'+escapeHtml(item.source_url)+'" target="_blank" rel="noopener noreferrer">Открыть оригинал ↗</a></p><p class="muted">'+escapeHtml(item.editorial_note||"")+'</p>'+actions+'</article>';
     }).join("");
-    grid.querySelectorAll("[data-adult-upload]").forEach(b=>b.addEventListener("click",()=>uploadAdultImage(b.dataset.adultUpload,b)));
-    grid.querySelectorAll("[data-adult-approve]").forEach(b=>b.addEventListener("click",()=>reviewAdultItem(b.dataset.adultApprove,"approved")));
+    grid.querySelectorAll("[data-adult-approve]").forEach(b=>b.addEventListener("click",()=>publishAdultItem(b.dataset.adultApprove,b)));
     grid.querySelectorAll("[data-adult-reject]").forEach(b=>b.addEventListener("click",()=>reviewAdultItem(b.dataset.adultReject,"rejected")));
   }
-  async function uploadAdultImage(id,button) {
-    const input=$("adultQueue").querySelector('[data-adult-file="'+id+'"]'), file=input?.files?.[0];
-    if(!file){alert("Сначала выбери изображение.");return}
-    if(!["image/jpeg","image/png","image/webp"].includes(file.type)||file.size>5242880){alert("Разрешены только JPG, PNG или WebP до 5 МБ.");return}
-    if(!(await hasValidImageSignature(file))){alert("Файл не прошёл проверку формата.");return}
+  async function publishAdultItem(id,button){
+    const license=prompt("Укажи подтверждённую лицензию или документированное разрешение автора на копирование и публикацию (например, CC BY 4.0 или ссылка/описание письменного разрешения). Если права не проверены — нажми «Отмена».","");
+    if(license===null)return;
+    if(license.trim().length<3||/not verified|unknown|не провер/i.test(license)){alert("Без подтверждённой лицензии или разрешения публикация запрещена.");return}
+    if(!confirm("Подтверждаешь одновременно, что: персонажи однозначно взрослые; изображение законно; согласие соблюдено; у FurWikWorld есть проверенные права на копирование и публикацию; указанные лицензия/разрешение достоверны?\n\nПосле подтверждения изображение автоматически загрузится с e621 в закрытое хранилище и материал будет опубликован."))return;
     const {data:{session}}=await db.auth.getSession();
     if(!session?.access_token){alert("Сессия истекла. Войди снова.");return}
-    button.disabled=true;button.textContent="Загружаю…";
+    button.disabled=true;const original=button.textContent;button.textContent="Получаю изображение и публикую…";
     try{
-      const {data:ticket,error:ticketError}=await db.functions.invoke("fw-adult-content",{body:{action:"create-upload",rowId:id,contentType:file.type,size:file.size},headers:{Authorization:"Bearer "+session.access_token}});
-      if(ticketError)throw ticketError;
-      const {error:uploadError}=await db.storage.from("fw-adult-gallery").uploadToSignedUrl(ticket.path,ticket.token,file,{contentType:file.type});
-      if(uploadError)throw uploadError;
-      const {error:attachError}=await db.functions.invoke("fw-adult-content",{body:{action:"attach-image",rowId:id,path:ticket.path},headers:{Authorization:"Bearer "+session.access_token}});
-      if(attachError)throw attachError;
-      alert("Изображение загружено в закрытое хранилище. Теперь материал можно проверить и опубликовать.");
+      const {data,error}=await db.functions.invoke("fw-adult-content",{body:{action:"import-and-approve",rowId:id,license:license.trim(),rightsConfirmed:true},headers:{Authorization:"Bearer "+session.access_token}});
+      if(error)throw error;
+      if(!data?.ok)throw new Error(data?.error||"Не удалось импортировать изображение.");
+      alert("Готово: изображение сохранено в закрытой галерее ("+data.format+", "+Math.round(data.size/1024)+" КБ), материал опубликован.");
       await loadAdultQueue();
-    }catch(error){alert("Не удалось загрузить изображение: "+errorText(error));button.disabled=false;button.textContent="Загрузить изображение";}
+    }catch(error){alert("Не удалось опубликовать: "+errorText(error));button.disabled=false;button.textContent=original;}
   }
+  async function reviewAdultItem(id,status){
+    if(status!=="rejected"||!confirm("Отклонить этот материал?"))return;
+    const {error}=await db.from("fw_adult_content").update({status,reviewed_at:new Date().toISOString(),reviewed_by:currentUser.id}).eq("id",id).eq("status","pending");
+    if(error){alert(errorText(error));return}
+    await loadAdultQueue();
+  }
+
   $("adultAddForm").addEventListener("submit",async e=>{
     e.preventDefault();
     const source=$("adultSourceUrl").value.trim();
