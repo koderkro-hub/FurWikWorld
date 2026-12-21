@@ -26,7 +26,7 @@
     $("signedInAs").textContent = currentUser.email || currentUser.id;
     const { data, error } = await db.from("fw_admins").select("user_id").eq("user_id", currentUser.id).maybeSingle();
     if (error) { show("pendingPanel", true); $("userId").textContent = currentUser.id; $("promoteSql").textContent = sqlFor(currentUser.id); message("pendingMessage", "Не удалось проверить роль: " + errorText(error), "error"); return; }
-    if (data) { show("adminPanel", true); await Promise.all([loadMedia(), loadDrafts(), loadAdultQueue()]); }
+    if (data) { show("adminPanel", true); await Promise.all([loadMedia(), loadDrafts()]); }
     else { show("pendingPanel", true); $("userId").textContent = currentUser.id; $("promoteSql").textContent = sqlFor(currentUser.id); }
   }
   $("authForm").addEventListener("submit", async (e) => {
@@ -141,135 +141,6 @@
     if(error){message("generationMessage","Ошибка генерации: "+errorText(error),"error");return}
     message("generationMessage","Создано черновиков: "+(data?.created||0)+(data?.errors?.length?". "+data.errors.join("; "):""),data?.created?"success":"error");
     await loadDrafts();
-  });
-
-  async function loadAdultQueue() {
-    const publishedGrid=$("adultPublished"), unpublishedGrid=$("adultUnpublished");
-    if(!publishedGrid||!unpublishedGrid)return;
-    publishedGrid.innerHTML='<p class="muted">Загружаю опубликованные материалы…</p>';
-    unpublishedGrid.innerHTML='<p class="muted">Загружаю остальные материалы…</p>';
-    const [publishedResult,unpublishedResult]=await Promise.all([
-      db.from("fw_adult_content").select("*").eq("status","approved").order("created_at",{ascending:false}).limit(100),
-      db.from("fw_adult_content").select("*").neq("status","approved").order("created_at",{ascending:false}).limit(100)
-    ]);
-    if(publishedResult.error||unpublishedResult.error){
-      const detail=[publishedResult.error,unpublishedResult.error].filter(Boolean).map(errorText).join("; ");
-      const err='<p class="empty">Ошибка: '+escapeHtml(detail)+'</p>';
-      publishedGrid.innerHTML=err;unpublishedGrid.innerHTML=err;return;
-    }
-    const published=publishedResult.data||[];
-    const unpublished=unpublishedResult.data||[];
-    async function renderGroup(grid,items,emptyText,offset){
-      if(!items.length){grid.innerHTML='<p class="empty">'+emptyText+'</p>';return;}
-      const signed=await Promise.all(items.map(async item=>{
-        if(!item.storage_path)return null;
-        const {data:result}=await db.storage.from("fw-adult-gallery").createSignedUrl(item.storage_path,3600);
-        return result?.signedUrl||null;
-      }));
-      grid.innerHTML=items.map((item,index)=>{
-        const tags=(item.tags||[]).slice(0,20).map(escapeHtml).join(", ");
-        const pending=item.status==="pending";
-        const actions=(pending
-          ? '<div class="actions"><button class="primary" data-adult-approve="'+item.id+'">Получить изображение с e621 и опубликовать</button><button class="secondary" data-adult-reject="'+item.id+'">Отклонить</button></div>'
-          : '<p class="meta">Статус: '+escapeHtml(item.status)+'</p>'+(item.storage_path?'<p class="success">Изображение в закрытом хранилище.</p>':''))+
-          '<div class="actions"><button class="secondary" data-adult-delete="'+item.id+'">Удалить из Yiff</button></div>';
-        const thumbnail=signed[index]
-          ? '<img class="adult-admin-thumb" src="'+escapeHtml(signed[index])+'" alt="" loading="lazy" title="Изображение в галерее">'
-          : '<span class="adult-admin-thumb-placeholder" title="Изображение появится после импорта">18+</span>';
-        return '<article class="draft-card adult-admin-card"><div class="adult-admin-heading">'+thumbnail+'<div class="adult-admin-heading-text"><div class="draft-meta"><span class="adult-admin-number">№ '+(offset+index+1)+'</span> · '+(item.origin==="auto"?"Автопоиск":"Добавлено вручную")+' · '+new Date(item.created_at).toLocaleString("ru-RU")+'</div><h3>'+escapeHtml(item.title)+'</h3></div></div><p>Автор: '+escapeHtml(item.artist||"не указан")+'</p><p>Теги: '+tags+'</p><p>Лицензия: '+escapeHtml(item.license||"не проверена")+'</p><p><a href="'+escapeHtml(item.source_url)+'" target="_blank" rel="noopener noreferrer">Открыть оригинал ↗</a></p><p class="muted">'+escapeHtml(item.editorial_note||"")+'</p>'+actions+'</article>';
-      }).join("");
-      grid.querySelectorAll("[data-adult-approve]").forEach(b=>b.addEventListener("click",()=>publishAdultItem(b.dataset.adultApprove,b)));
-      grid.querySelectorAll("[data-adult-reject]").forEach(b=>b.addEventListener("click",()=>reviewAdultItem(b.dataset.adultReject,"rejected")));
-      grid.querySelectorAll("[data-adult-delete]").forEach(b=>b.addEventListener("click",()=>deleteAdultItem(b.dataset.adultDelete,b)));
-    }
-    await Promise.all([
-      renderGroup(publishedGrid,published,"Пока нет опубликованных материалов.",0),
-      renderGroup(unpublishedGrid,unpublished,"Неопубликованных материалов нет.",published.length)
-    ]);
-  }
-  async function publishAdultItem(id,button){
-    const license=prompt("Укажи подтверждённую лицензию или документированное разрешение автора на копирование и публикацию (например, CC BY 4.0 или ссылка/описание письменного разрешения). Если права не проверены — нажми «Отмена».","");
-    if(license===null)return;
-    if(license.trim().length<3||/not verified|unknown|не провер/i.test(license)){alert("Без подтверждённой лицензии или разрешения публикация запрещена.");return}
-    if(!confirm("Подтверждаешь одновременно, что: персонажи однозначно взрослые; изображение законно; согласие соблюдено; у FurWikWorld есть проверенные права на копирование и публикацию; указанные лицензия/разрешение достоверны?\n\nПосле подтверждения изображение автоматически загрузится с e621 в закрытое хранилище и материал будет опубликован."))return;
-    const {data:{session}}=await db.auth.getSession();
-    if(!session?.access_token){alert("Сессия истекла. Войди снова.");return}
-    button.disabled=true;const original=button.textContent;button.textContent="Получаю изображение и публикую…";
-    try{
-      const {data,error}=await db.functions.invoke("fw-adult-content",{body:{action:"import-and-approve",rowId:id,license:license.trim(),rightsConfirmed:true},headers:{Authorization:"Bearer "+session.access_token}});
-      if(error)throw error;
-      if(!data?.ok)throw new Error(data?.error||"Не удалось импортировать изображение.");
-      alert("Готово: изображение сохранено в закрытой галерее ("+data.format+", "+Math.round(data.size/1024)+" КБ), материал опубликован.");
-      await loadAdultQueue();
-    }catch(error){alert("Не удалось опубликовать: "+errorText(error));button.disabled=false;button.textContent=original;}
-  }
-  async function deleteAdultItem(id,button){
-    if(!confirm("Удалить этот материал из Yiff без возможности восстановления? Если у него есть сохранённое изображение, оно тоже будет удалено из закрытого хранилища."))return;
-    const {data:{session}}=await db.auth.getSession();
-    if(!session?.access_token){alert("Сессия истекла. Войди снова.");return}
-    button.disabled=true;const original=button.textContent;button.textContent="Удаляю…";
-    try{
-      const {data,error}=await db.functions.invoke("fw-adult-content",{body:{action:"delete",rowId:id},headers:{Authorization:"Bearer "+session.access_token}});
-      if(error)throw error;
-      if(!data?.ok)throw new Error(data?.error||"Не удалось удалить материал.");
-      if(data.storageWarning)alert(data.storageWarning);
-      await loadAdultQueue();
-    }catch(error){alert("Не удалось удалить: "+errorText(error));button.disabled=false;button.textContent=original;}
-  }
-  async function reviewAdultItem(id,status){
-    if(status!=="rejected"||!confirm("Отклонить этот материал?"))return;
-    const {error}=await db.from("fw_adult_content").update({status,reviewed_at:new Date().toISOString(),reviewed_by:currentUser.id}).eq("id",id).eq("status","pending");
-    if(error){alert(errorText(error));return}
-    await loadAdultQueue();
-  }
-
-  $("adultAddForm").addEventListener("submit",async e=>{
-    e.preventDefault();
-    const source=$("adultSourceUrl").value.trim();
-    if(!/^https:\/\//i.test(source)) return message("adultAddMessage","Нужна ссылка HTTPS.","error");
-    $("adultAddBtn").disabled=true;
-    const {error}=await db.from("fw_adult_content").insert({
-      title:$("adultTitle").value.trim(),artist:$("adultArtist").value.trim(),
-      source_url:source,tags:$("adultTags").value.split(",").map(x=>x.trim()).filter(Boolean).slice(0,40),
-      license:$("adultLicense").value.trim(),origin:"manual",status:"pending",
-      editorial_note:"Добавлено вручную; ожидает независимой проверки перед публикацией."
-    });
-    $("adultAddBtn").disabled=false;
-    if(error){message("adultAddMessage",errorText(error),"error");return}
-    $("adultAddForm").reset();message("adultAddMessage","Добавлено в очередь 18+.","success");await loadAdultQueue();
-  });
-  $("adultSearchBtn").addEventListener("click",async()=>{
-    $("adultSearchBtn").disabled=true;message("adultSearchMessage","Ищу открытые записи с рейтингом Explicit…");
-    const {data:{session}}=await db.auth.getSession();
-    if(!session?.access_token){$("adultSearchBtn").disabled=false;message("adultSearchMessage","Сессия входа истекла. Выйди из панели и войди снова.","error");return}
-    const {data,error}=await db.functions.invoke("fw-adult-content",{body:{action:"search"},headers:{Authorization:"Bearer "+session.access_token}});
-    $("adultSearchBtn").disabled=false;
-    if(error){
-      let detail=errorText(error);
-      if(error.context){
-        try{
-          const body=await error.context.clone().json();
-          detail+=" (HTTP "+error.context.status+"): "+(body?.error||body?.message||JSON.stringify(body));
-        }catch{
-          try{detail+=" (HTTP "+error.context.status+"): "+(await error.context.clone().text()).slice(0,400)}catch{}
-        }
-      }
-      message("adultSearchMessage","Ошибка поиска: "+detail,"error");return
-    }
-    const detail=Array.isArray(data?.breakdown)?" По запросам: "+data.breakdown.map(x=>x.query+" — "+x.received+" (Explicit: "+x.explicit+", отсеяно фильтром: "+x.blocked+")").join("; "):"";
-    const diag=data?.diagnostic?" Проверка аккаунта: HTTP "+data.diagnostic.accountCheck+", уровень "+(data.diagnostic.accountLevel||"не определён")+", записей blacklist: "+data.diagnostic.blacklistEntries+". Контрольный запрос rating:e: HTTP "+data.diagnostic.baselineExplicitStatus+", результатов: "+data.diagnostic.baselineExplicitCount+".":"";
-    message("adultSearchMessage","Найдено: "+(data?.found||0)+", добавлено в очередь: "+(data?.queued||0)+"."+detail+diag+" Ничего не опубликовано автоматически.",data?.queued?"success":"");
-    await loadAdultQueue();
-  });
-  $("adultRefreshBtn").addEventListener("click",loadAdultQueue);
-  $("adultClearBtn").addEventListener("click",async()=>{
-    if(!confirm("Удалить все найденные автоматически материалы, которые ещё ожидают проверки? Ручные добавления и опубликованные материалы останутся."))return;
-    $("adultClearBtn").disabled=true;
-    const {data,error}=await db.from("fw_adult_content").delete().eq("origin","auto").eq("status","pending").select("id");
-    $("adultClearBtn").disabled=false;
-    if(error){message("adultSearchMessage","Не удалось очистить найденное: "+errorText(error),"error");return}
-    message("adultSearchMessage","Удалено найденных материалов: "+(data?.length||0)+". Ручные и опубликованные записи сохранены.","success");
-    await loadAdultQueue();
   });
 
   async function loadMedia() {
