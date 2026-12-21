@@ -210,7 +210,8 @@
       }
       message("adultSearchMessage","Ошибка поиска: "+detail,"error");return
     }
-    message("adultSearchMessage","Найдено: "+(data?.found||0)+", добавлено в очередь: "+(data?.queued||0)+". Ничего не опубликовано автоматически.",data?.queued?"success":"");
+    const detail=Array.isArray(data?.breakdown)?" По запросам: "+data.breakdown.map(x=>x.query+" — "+x.received+" (Explicit: "+x.explicit+", отсеяно фильтром: "+x.blocked+")").join("; "):"";
+    message("adultSearchMessage","Найдено: "+(data?.found||0)+", добавлено в очередь: "+(data?.queued||0)+"."+detail+" Ничего не опубликовано автоматически.",data?.queued?"success":"");
     await loadAdultQueue();
   });
   $("adultRefreshBtn").addEventListener("click",loadAdultQueue);
