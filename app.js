@@ -79,7 +79,7 @@
  }
  async function loadApprovedArticles(){
   if(!window.supabase?.createClient)return;
-  const client=window.supabase.createClient("https://jbxisyyarxdbchxpgkgk.supabase.co","eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdWIiLCJyZWYiOiJqYnhpc3l5YXJ4ZGJjaHhwZ2drayIsInJvbGUiOiJhbm9uIiwiaWF0IjoxNzk3ODM4Njc5LCJleHAiOjIxMTM0MTQ2Nzl9.nReQ3rdt8uS7f9H4vrf9Ddu56xHXM70UYaU4SCjQATU");
+  const client=window.supabase.createClient("https://jbxisyyarxdbchxpgkgk.supabase.co","eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImpieGlzeXlhcnhkYmNoeHBna2drIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc4Mzg2NzksImV4cCI6MjExMzQxNDY3OX0.nReQ3rdt8uS7f9H4vrf9Ddu56xHXM70UYaU4SCjQATU");
   const {data,error}=await client.from("fw_content_drafts").select("slug,category_id,title_ru,title_en,summary_ru,summary_en,body_ru,body_en,sources,reviewed_at,created_at,published_at").eq("status","approved").order("published_at",{ascending:false}).limit(300);
   if(error){console.warn("Approved article feed unavailable",error.message);return}
   const toBlocks=arr=>(arr||[]).map(b=>b.type==="ul"?["ul",...(b.items||[])]:[b.type,b.text||""]);
