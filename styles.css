@@ -114,3 +114,8 @@ body::before{
 @media(prefers-reduced-motion:reduce){
  body::before{animation:none}
 }
+
+.adult-entry{margin:14px 0;padding:16px;border:1px solid #ffffff20;border-radius:12px;background:#111019}
+.adult-entry h3{margin:0 0 8px;font-size:17px}
+.adult-entry p{margin:5px 0;color:#b5aebd;font-size:12px;line-height:1.7;overflow-wrap:anywhere}
+.adult-entry a{display:inline-block;margin-top:8px;color:#ffad83;font-weight:700;font-size:12px}
