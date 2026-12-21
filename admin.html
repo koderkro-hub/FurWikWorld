@@ -58,7 +58,23 @@ select cron.schedule('fw-content-daily', '15 4 * * *', $
 $);</pre>
         <p class="muted small">Расписание: ежедневно в 04:15 UTC. До трёх черновиков за запуск; автоматической публикации нет.</p>
       </div>
-        <h2>Добавить изображения</h2>
+        
+      <div class="panel">
+        <div class="library-head"><div><h2>Защищённая категория Yiff / 18+</h2><p class="muted">Ручное добавление ссылок и автоматический поиск. Все найденные материалы попадают в закрытую очередь и требуют проверки.</p></div><button class="primary" id="adultSearchBtn">Автоматически найти материалы</button></div>
+        <p id="adultSearchMessage" class="message" aria-live="polite"></p>
+        <form id="adultAddForm" class="form-grid">
+          <label>Название / описание<input id="adultTitle" required maxlength="180"></label>
+          <label>Автор<input id="adultArtist" maxlength="180"></label>
+          <label class="wide">Ссылка на оригинал<input id="adultSourceUrl" type="url" placeholder="https://..." required></label>
+          <label>Теги (через запятую)<input id="adultTags" placeholder="anthro, character"></label>
+          <label>Лицензия / разрешение<input id="adultLicense" placeholder="Указать лицензию или разрешение автора" required></label>
+          <label class="check wide"><input id="adultRights" type="checkbox" required> Я проверил: персонажи однозначно взрослые, контент законен, согласие и права на публикацию подтверждены.</label>
+          <div class="actions wide"><button class="primary" type="submit" id="adultAddBtn">Добавить в очередь 18+</button><span id="adultAddMessage" class="message"></span></div>
+        </form>
+        <div class="library-head"><h3>Очередь и опубликованные материалы 18+</h3><button class="secondary" id="adultRefreshBtn">Обновить</button></div>
+        <div id="adultQueue" class="draft-grid"><p class="muted">Загрузка…</p></div>
+      </div>
+\n        <h2>Добавить изображения</h2>
         <p class="muted">Можно выбрать сразу несколько файлов. Форматы: JPG, PNG, WebP, GIF, AVIF. Максимум 15 МБ на файл.</p>
         <form id="uploadForm" class="form-grid">
           <label class="wide">Файлы изображений<input id="files" type="file" accept="image/jpeg,image/png,image/webp,image/gif,image/avif" multiple required></label>
