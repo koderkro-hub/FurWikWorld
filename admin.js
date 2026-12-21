@@ -26,7 +26,7 @@
     $("signedInAs").textContent = currentUser.email || currentUser.id;
     const { data, error } = await db.from("fw_admins").select("user_id").eq("user_id", currentUser.id).maybeSingle();
     if (error) { show("pendingPanel", true); $("userId").textContent = currentUser.id; $("promoteSql").textContent = sqlFor(currentUser.id); message("pendingMessage", "Не удалось проверить роль: " + errorText(error), "error"); return; }
-    if (data) { show("adminPanel", true); await loadMedia(); }
+    if (data) { show("adminPanel", true); await Promise.all([loadMedia(), loadDrafts()]); }
     else { show("pendingPanel", true); $("userId").textContent = currentUser.id; $("promoteSql").textContent = sqlFor(currentUser.id); }
   }
   $("authForm").addEventListener("submit", async (e) => {
@@ -111,6 +111,37 @@
     return false;
   }
 
+  async function loadDrafts() {
+    const grid=$("draftGrid"); grid.innerHTML='<p class="muted">Загружаю очередь…</p>';
+    const {data,error}=await db.from("fw_content_drafts").select("*").order("created_at",{ascending:false}).limit(100);
+    if(error){grid.innerHTML='<p class="empty">Ошибка: '+escapeHtml(errorText(error))+'</p>';return}
+    const {data:runs}=await db.from("fw_content_generation_runs").select("*").order("started_at",{ascending:false}).limit(5);
+    $("generationRuns").textContent=(runs||[]).map(r=>new Date(r.started_at).toLocaleString("ru-RU")+" · "+r.status+" · "+r.drafts_created+" черновиков"+(r.error_message?" · "+r.error_message:"")).join("\\n")||"Запусков пока нет.";
+    if(!data?.length){grid.innerHTML='<p class="empty">Очередь пуста.</p>';return}
+    const cats={basics:"Основы",characters:"Персонажи",fursuits:"Фурсьюты",art:"Искусство",history:"История",community:"Сообщества",people:"Личности",terms:"Термины",craft:"Рукоделие",safety:"Безопасность"};
+    const body=arr=>(arr||[]).map(b=>b.type==="ul"?'<ul>'+(b.items||[]).map(x=>'<li>'+escapeHtml(x)+'</li>').join("")+'</ul>':b.type==="h2"?'<h4>'+escapeHtml(b.text)+'</h4>':'<p>'+escapeHtml(b.text)+'</p>').join("");
+    grid.innerHTML=data.map(d=>{
+      const sources=(d.sources||[]).map(s=>'<li><a href="'+escapeHtml(s.url)+'" target="_blank" rel="noopener noreferrer">'+escapeHtml(s.title||s.publisher||s.url)+'</a> · '+escapeHtml(s.publisher||"Источник")+'</li>').join("");
+      const actions=d.status==="pending"?'<div class="actions"><button class="primary" data-approve="'+d.id+'">Одобрить и опубликовать</button><button class="secondary" data-reject="'+d.id+'">Отклонить</button></div>':'<p class="meta">Статус: '+escapeHtml(d.status)+'</p>';
+      return '<article class="draft-card"><div class="draft-meta">'+escapeHtml(cats[d.category_id]||d.category_id)+' · '+new Date(d.created_at).toLocaleString("ru-RU")+'</div><h3>'+escapeHtml(d.title_ru)+'</h3><p>'+escapeHtml(d.summary_ru)+'</p><details><summary>Текст на русском</summary>'+body(d.body_ru)+'</details><details><summary>English article</summary><h4>'+escapeHtml(d.title_en)+'</h4><p>'+escapeHtml(d.summary_en)+'</p>'+body(d.body_en)+'</details><details><summary>Источники ('+(d.sources||[]).length+')</summary><ul>'+sources+'</ul></details>'+actions+'</article>';
+    }).join("");
+    grid.querySelectorAll("[data-approve]").forEach(b=>b.addEventListener("click",()=>reviewDraft(b.dataset.approve,"approved")));
+    grid.querySelectorAll("[data-reject]").forEach(b=>b.addEventListener("click",()=>reviewDraft(b.dataset.reject,"rejected")));
+  }
+  async function reviewDraft(id,status){
+    if(!confirm(status==="approved"?"Опубликовать? Проверь текст и источники.":"Отклонить черновик?"))return;
+    const {error}=await db.from("fw_content_drafts").update({status,reviewed_at:new Date().toISOString(),reviewed_by:currentUser.id,published_at:status==="approved"?new Date().toISOString():null}).eq("id",id).eq("status","pending");
+    if(error){alert(errorText(error));return} await loadDrafts();
+  }
+  $("refreshDraftsBtn").addEventListener("click",loadDrafts);
+  $("generateBtn").addEventListener("click",async()=>{
+    $("generateBtn").disabled=true;message("generationMessage","Собираю источники и создаю черновики…");
+    const {data,error}=await db.functions.invoke("fw-content-generator",{body:{}});
+    $("generateBtn").disabled=false;
+    if(error){message("generationMessage","Ошибка генерации: "+errorText(error),"error");return}
+    message("generationMessage","Создано черновиков: "+(data?.created||0)+(data?.errors?.length?". "+data.errors.join("; "):""),data?.created?"success":"error");
+    await loadDrafts();
+  });
   async function loadMedia() {
     const grid = $("mediaGrid");
     grid.innerHTML = '<p class="muted">Загружаю медиатеку…</p>';
