@@ -33,21 +33,31 @@
     e.preventDefault();
     const email = $("email").value.trim(), password = $("password").value;
     $("loginBtn").disabled = true;
-    const { error } = await db.auth.signInWithPassword({ email, password });
-    $("loginBtn").disabled = false;
-    if (error) return message("authMessage", errorText(error), "error");
-    message("authMessage", "Вход выполнен.", "success");
-    await refreshSession();
+    try {
+      const { error } = await db.auth.signInWithPassword({ email, password });
+      if (error) return message("authMessage", errorText(error), "error");
+      message("authMessage", "Вход выполнен.", "success");
+      await refreshSession();
+    } catch (error) {
+      message("authMessage", errorText(error), "error");
+    } finally {
+      $("loginBtn").disabled = false;
+    }
   });
   $("signupBtn").addEventListener("click", async () => {
     const email = $("email").value.trim(), password = $("password").value;
     if (!email || password.length < 8) return message("authMessage", "Укажи почту и пароль не короче 8 символов.", "error");
     $("signupBtn").disabled = true;
-    const { data, error } = await db.auth.signUp({ email, password });
-    $("signupBtn").disabled = false;
-    if (error) return message("authMessage", errorText(error), "error");
-    if (data.session) { currentUser = data.user; await renderState(); }
-    else message("authMessage", "Аккаунт создан. Проверь почту, подтверди адрес, затем войди здесь.", "success");
+    try {
+      const { data, error } = await db.auth.signUp({ email, password });
+      if (error) return message("authMessage", errorText(error), "error");
+      if (data.session) { currentUser = data.user; await renderState(); }
+      else message("authMessage", "Аккаунт создан. Проверь почту, подтверди адрес, затем войди здесь.", "success");
+    } catch (error) {
+      message("authMessage", errorText(error), "error");
+    } finally {
+      $("signupBtn").disabled = false;
+    }
   });
   async function logout() { await db.auth.signOut(); currentUser = null; await renderState(); }
   $("logoutBtn").addEventListener("click", logout);
@@ -71,32 +81,39 @@
     }
     $("uploadBtn").disabled = true;
     let done = 0;
-    for (const file of files) {
-      const ext = (file.name.split(".").pop() || "img").toLowerCase().replace(/[^a-z0-9]/g,"") || "img";
-      const path = ( $("articleId").value.trim().replace(/[^a-zA-Z0-9_-]/g,"-") || "library") + "/" + crypto.randomUUID() + "." + ext;
-      const { error: uploadError } = await db.storage.from(BUCKET).upload(path, file, { contentType: file.type, upsert: false });
-      if (uploadError) { message("uploadMessage", "Ошибка загрузки " + file.name + ": " + errorText(uploadError), "error"); continue; }
-      const { error: rowError } = await db.from("fw_media").insert({
-        bucket_path: path,
-        article_id: $("articleId").value.trim() || null,
-        alt_text_ru: $("altRu").value.trim(),
-        alt_text_en: $("altEn").value.trim(),
-        caption_ru: $("captionRu").value.trim(),
-        caption_en: $("captionEn").value.trim(),
-        source_url: $("sourceUrl").value.trim() || null,
-        credit: $("credit").value.trim() || null,
-        license: $("license").value.trim() || null,
-        is_cover: $("isCover").checked,
-        sort_order: Number($("sortOrder").value) || 0,
-        created_by: currentUser.id
-      });
-      if (rowError) { await db.storage.from(BUCKET).remove([path]); message("uploadMessage", "Файл загружен, но запись не сохранилась: " + errorText(rowError), "error"); continue; }
-      done++;
-      message("uploadMessage", "Загружено: " + done + " из " + files.length, "success");
+    try {
+      for (const file of files) {
+        const ext = (file.name.split(".").pop() || "img").toLowerCase().replace(/[^a-z0-9]/g,"") || "img";
+        const path = ($("articleId").value.trim().replace(/[^a-zA-Z0-9_-]/g,"-") || "library") + "/" + crypto.randomUUID() + "." + ext;
+        try {
+          const { error: uploadError } = await db.storage.from(BUCKET).upload(path, file, { contentType: file.type, upsert: false });
+          if (uploadError) { message("uploadMessage", "Ошибка загрузки " + file.name + ": " + errorText(uploadError), "error"); continue; }
+          const { error: rowError } = await db.from("fw_media").insert({
+            bucket_path: path,
+            article_id: $("articleId").value.trim() || null,
+            alt_text_ru: $("altRu").value.trim(),
+            alt_text_en: $("altEn").value.trim(),
+            caption_ru: $("captionRu").value.trim(),
+            caption_en: $("captionEn").value.trim(),
+            source_url: $("sourceUrl").value.trim() || null,
+            credit: $("credit").value.trim() || null,
+            license: $("license").value.trim() || null,
+            is_cover: $("isCover").checked,
+            sort_order: Number($("sortOrder").value) || 0,
+            created_by: currentUser.id
+          });
+          if (rowError) { await db.storage.from(BUCKET).remove([path]); message("uploadMessage", "Файл загружен, но запись не сохранилась: " + errorText(rowError), "error"); continue; }
+          done++;
+          message("uploadMessage", "Загружено: " + done + " из " + files.length, "success");
+        } catch (error) {
+          message("uploadMessage", "Ошибка обработки " + file.name + ": " + errorText(error), "error");
+        }
+      }
+    } finally {
+      $("uploadBtn").disabled = false;
     }
-    $("uploadBtn").disabled = false;
     $("uploadForm").reset();
-    await loadMedia();
+    try { await loadMedia(); } catch (error) { message("uploadMessage", "Загрузка завершена, но медиатека не обновилась: " + errorText(error), "error"); }
     if (done) message("uploadMessage", "Готово! Добавлено изображений: " + done, "success");
   });
 
@@ -136,11 +153,16 @@
   $("refreshDraftsBtn").addEventListener("click",loadDrafts);
   $("generateBtn").addEventListener("click",async()=>{
     $("generateBtn").disabled=true;message("generationMessage","Собираю источники и создаю черновики…");
-    const {data,error}=await db.functions.invoke("fw-content-generator",{body:{}});
-    $("generateBtn").disabled=false;
-    if(error){message("generationMessage","Ошибка генерации: "+errorText(error),"error");return}
-    message("generationMessage","Создано черновиков: "+(data?.created||0)+(data?.errors?.length?". "+data.errors.join("; "):""),data?.created?"success":"error");
-    await loadDrafts();
+    try {
+      const {data,error}=await db.functions.invoke("fw-content-generator",{body:{}});
+      if(error){message("generationMessage","Ошибка генерации: "+errorText(error),"error");return}
+      message("generationMessage","Создано черновиков: "+(data?.created||0)+(data?.errors?.length?". "+data.errors.join("; "):""),data?.created?"success":"error");
+      await loadDrafts();
+    } catch(error) {
+      message("generationMessage","Ошибка генерации: "+errorText(error),"error");
+    } finally {
+      $("generateBtn").disabled=false;
+    }
   });
 
   async function loadMedia() {
