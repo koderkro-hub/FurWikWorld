@@ -1,5 +1,17 @@
 (() => {
  const D=window.FW_DATA; let lang=localStorage.getItem("fw-lang")||"ru"; let factIndex=0;
+ // Animated paw cursor for desktop pointers; native text selection remains available.
+ if(window.matchMedia("(pointer:fine) and (prefers-reduced-motion:no-preference)").matches){
+  const paw=document.createElement("div");paw.id="fww-paw-cursor";paw.setAttribute("aria-hidden","true");
+  paw.innerHTML='<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><g stroke="#382947" stroke-width="3.2" stroke-linejoin="round"><ellipse cx="15" cy="19" rx="7.2" ry="9.2" fill="#f5b4d0" transform="rotate(-24 15 19)"/><ellipse cx="29" cy="11" rx="7.2" ry="9.2" fill="#c9a0ed" transform="rotate(-8 29 11)"/><ellipse cx="44" cy="17" rx="7.2" ry="9.2" fill="#f5b4d0" transform="rotate(22 44 17)"/><ellipse cx="53" cy="30" rx="6.2" ry="8" fill="#c9a0ed" transform="rotate(48 53 30)"/><path d="M12 39c0-9 8-15 19-15s21 7 21 17c0 9-8 15-20 15S12 49 12 39Z" fill="#f5b4d0"/></g><path d="M22 39q9-7 18 0" fill="none" stroke="#fff0f7" stroke-width="3" stroke-linecap="round" opacity=".9"/></svg>';
+  document.body.appendChild(paw);
+  let cursorVisible=false;
+  document.addEventListener("pointermove",e=>{paw.style.left=e.clientX+"px";paw.style.top=e.clientY+"px";if(!cursorVisible){paw.classList.add("visible");cursorVisible=true}const target=e.target.closest("a,button,[role='button'],summary");paw.classList.toggle("is-link",!!target);paw.classList.toggle("is-text",!!e.target.closest("input,textarea,[contenteditable='true']"));});
+  document.addEventListener("pointerleave",()=>{paw.classList.remove("visible");cursorVisible=false});
+  document.addEventListener("pointerdown",()=>paw.classList.add("is-link"));
+  document.addEventListener("pointerup",()=>paw.classList.remove("is-link"));
+ }
+
  const $=s=>document.querySelector(s), app=$("#app"), homeMarkup=app.innerHTML;
  const t=(ru,en)=>lang==="ru"?ru:en, field=o=>o[lang]||o.ru;
  const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
