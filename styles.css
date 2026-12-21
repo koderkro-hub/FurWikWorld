@@ -243,3 +243,11 @@ a:focus-visible,button:focus-visible,[role="button"]:focus-visible{
 .adult-entry-copy p{margin:5px 0;font-size:12px;overflow-wrap:anywhere}
 @media(max-width:640px){.adult-species-grid{grid-template-columns:1fr}.adult-gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.adult-gallery-image{height:170px}.adult-entry-copy{padding:10px}}
 @media(max-width:380px){.adult-gallery-grid{grid-template-columns:1fr}.adult-gallery-image{height:220px}}
+
+/* Yiff terminology and role reference */
+.adult-term-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:18px 0}
+.adult-term-card{padding:15px 17px;border:1px solid #a98be633;border-radius:12px;background:linear-gradient(145deg,#211e2c,#191822);min-width:0}
+.adult-term-card h3{margin:0 0 7px;color:#e6d9ff;font-size:15px;overflow-wrap:anywhere}
+.adult-term-card p{margin:0;font-size:13px}
+.adult-roles,.adult-terms{scroll-margin-top:90px}
+@media(max-width:640px){.adult-term-grid{grid-template-columns:1fr}}
