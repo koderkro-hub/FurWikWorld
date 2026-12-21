@@ -74,3 +74,23 @@ a,button,[role="button"]{cursor:pointer}
 input,select,textarea{cursor:text}
 @media(max-width:520px){.adult-age-form{grid-template-columns:1fr}.adult-age-form .adult-yes{width:100%}}
 @media(prefers-reduced-motion:reduce){.hero-art,.feature-card,.category-card,.result-card,.photo-card{transition:none!important}.hero-art:hover,.feature-card:hover,.category-card:hover,.result-card:hover,.photo-card:hover{transform:none}}
+
+
+/* FurWikWorld animated furry pointer */
+@media (pointer:fine) and (prefers-reduced-motion:no-preference){
+  html,body{cursor:none}
+  a,button,[role="button"],summary{cursor:none!important}
+  input,textarea,[contenteditable="true"]{cursor:text!important}
+  select{cursor:default!important}
+  #fww-paw-cursor{position:fixed;left:0;top:0;width:34px;height:34px;z-index:99999;pointer-events:none;opacity:0;transform:translate(-5px,-5px) rotate(-18deg) scale(.9);transform-origin:30% 30%;transition:opacity .16s ease,filter .18s ease}
+  #fww-paw-cursor.visible{opacity:1}
+  #fww-paw-cursor svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 2px 4px #0009);animation:fww-paw-bob 1.35s ease-in-out infinite}
+  #fww-paw-cursor.is-link{filter:drop-shadow(0 0 7px #d9a8ff);transform:translate(-5px,-5px) rotate(12deg) scale(1.13)}
+  #fww-paw-cursor.is-link svg{animation:fww-paw-tap .62s ease-in-out infinite alternate}
+  #fww-paw-cursor.is-text{opacity:0}
+  @keyframes fww-paw-bob{0%,100%{translate:0 0;rotate:-4deg}50%{translate:0 -3px;rotate:5deg}}
+  @keyframes fww-paw-tap{from{scale:1}to{scale:.86}}
+}
+@media (pointer:coarse),(prefers-reduced-motion:reduce){
+  #fww-paw-cursor{display:none!important}
+}
