@@ -58,7 +58,7 @@
   const target=$("#adultCatalog"); if(!target)return;
   try{
    const response=await fetch("https://jbxisyyarxdbchxpgkgk.supabase.co/functions/v1/fw-adult-content",{
-    method:"POST",headers:{"Content-Type":"application/json","apikey":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJjbGllbnQiLCJyZWYiOiJqYnhpc3l5YXJ4ZGJjaHhwZ2siLCJyb2xlIjoiYW5vbiIsImlhdCI6MTc5NzgzODY3OSwiZXhwIjoyMTEzNDE0Njc5fQ.placeholder","x-fww-adult-confirmed":"yes"},body:JSON.stringify({action:"list"})
+    method:"POST",headers:{"Content-Type":"application/json","apikey":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImpieGlzeXlhcnhkYmNoeHBna2drIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc4Mzg2NzksImV4cCI6MjExMzQxNDY3OX0.nReQ3rdt8uS7f9H4vrf9Ddu56xHXM70UYaU4SCjQATU","x-fww-adult-confirmed":"yes"},body:JSON.stringify({action:"list"})
    });
    if(!response.ok)throw new Error("HTTP "+response.status);
    const payload=await response.json(), items=payload.items||[];
