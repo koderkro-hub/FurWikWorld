@@ -144,31 +144,44 @@
   });
 
   async function loadAdultQueue() {
-    const grid=$("adultQueue"); if(!grid)return;
-    grid.innerHTML='<p class="muted">Загружаю очередь 18+…</p>';
+    const publishedGrid=$("adultPublished"), unpublishedGrid=$("adultUnpublished");
+    if(!publishedGrid||!unpublishedGrid)return;
+    publishedGrid.innerHTML='<p class="muted">Загружаю опубликованные материалы…</p>';
+    unpublishedGrid.innerHTML='<p class="muted">Загружаю остальные материалы…</p>';
     const {data,error}=await db.from("fw_adult_content").select("*").order("created_at",{ascending:false}).limit(100);
-    if(error){grid.innerHTML='<p class="empty">Ошибка: '+escapeHtml(errorText(error))+'</p>';return}
-    if(!data?.length){grid.innerHTML='<p class="empty">Очередь 18+ пока пуста.</p>';return}
-    const signed=await Promise.all(data.map(async item=>{
-      if(!item.storage_path)return null;
-      const {data:result}=await db.storage.from("fw-adult-gallery").createSignedUrl(item.storage_path,3600);
-      return result?.signedUrl||null;
-    }));
-    grid.innerHTML=data.map((item,index)=>{
-      const tags=(item.tags||[]).slice(0,20).map(escapeHtml).join(", ");
-      const pending=item.status==="pending";
-      const actions=(pending
-        ? '<div class="actions"><button class="primary" data-adult-approve="'+item.id+'">Получить изображение с e621 и опубликовать</button><button class="secondary" data-adult-reject="'+item.id+'">Отклонить</button></div>'
-        : '<p class="meta">Статус: '+escapeHtml(item.status)+'</p>'+(item.storage_path?'<p class="success">Изображение в закрытом хранилище.</p>':''))+
-        '<div class="actions"><button class="secondary" data-adult-delete="'+item.id+'">Удалить из Yiff</button></div>';
-      const thumbnail=signed[index]
-        ? '<img class="adult-admin-thumb" src="'+escapeHtml(signed[index])+'" alt="" loading="lazy" title="Изображение в галерее">'
-        : '<span class="adult-admin-thumb-placeholder" title="Изображение появится после импорта">18+</span>';
-      return '<article class="draft-card adult-admin-card"><div class="adult-admin-heading">'+thumbnail+'<div class="adult-admin-heading-text"><div class="draft-meta"><span class="adult-admin-number">№ '+(index+1)+'</span> · '+(item.origin==="auto"?"Автопоиск":"Добавлено вручную")+' · '+new Date(item.created_at).toLocaleString("ru-RU")+'</div><h3>'+escapeHtml(item.title)+'</h3></div></div><p>Автор: '+escapeHtml(item.artist||"не указан")+'</p><p>Теги: '+tags+'</p><p>Лицензия: '+escapeHtml(item.license||"не проверена")+'</p><p><a href="'+escapeHtml(item.source_url)+'" target="_blank" rel="noopener noreferrer">Открыть оригинал ↗</a></p><p class="muted">'+escapeHtml(item.editorial_note||"")+'</p>'+actions+'</article>';
-    }).join("");
-    grid.querySelectorAll("[data-adult-approve]").forEach(b=>b.addEventListener("click",()=>publishAdultItem(b.dataset.adultApprove,b)));
-    grid.querySelectorAll("[data-adult-reject]").forEach(b=>b.addEventListener("click",()=>reviewAdultItem(b.dataset.adultReject,"rejected")));
-    grid.querySelectorAll("[data-adult-delete]").forEach(b=>b.addEventListener("click",()=>deleteAdultItem(b.dataset.adultDelete,b)));
+    if(error){
+      const err='<p class="empty">Ошибка: '+escapeHtml(errorText(error))+'</p>';
+      publishedGrid.innerHTML=err;unpublishedGrid.innerHTML=err;return;
+    }
+    const published=(data||[]).filter(item=>item.status==="approved");
+    const unpublished=(data||[]).filter(item=>item.status!=="approved");
+    async function renderGroup(grid,items,emptyText,offset){
+      if(!items.length){grid.innerHTML='<p class="empty">'+emptyText+'</p>';return;}
+      const signed=await Promise.all(items.map(async item=>{
+        if(!item.storage_path)return null;
+        const {data:result}=await db.storage.from("fw-adult-gallery").createSignedUrl(item.storage_path,3600);
+        return result?.signedUrl||null;
+      }));
+      grid.innerHTML=items.map((item,index)=>{
+        const tags=(item.tags||[]).slice(0,20).map(escapeHtml).join(", ");
+        const pending=item.status==="pending";
+        const actions=(pending
+          ? '<div class="actions"><button class="primary" data-adult-approve="'+item.id+'">Получить изображение с e621 и опубликовать</button><button class="secondary" data-adult-reject="'+item.id+'">Отклонить</button></div>'
+          : '<p class="meta">Статус: '+escapeHtml(item.status)+'</p>'+(item.storage_path?'<p class="success">Изображение в закрытом хранилище.</p>':''))+
+          '<div class="actions"><button class="secondary" data-adult-delete="'+item.id+'">Удалить из Yiff</button></div>';
+        const thumbnail=signed[index]
+          ? '<img class="adult-admin-thumb" src="'+escapeHtml(signed[index])+'" alt="" loading="lazy" title="Изображение в галерее">'
+          : '<span class="adult-admin-thumb-placeholder" title="Изображение появится после импорта">18+</span>';
+        return '<article class="draft-card adult-admin-card"><div class="adult-admin-heading">'+thumbnail+'<div class="adult-admin-heading-text"><div class="draft-meta"><span class="adult-admin-number">№ '+(offset+index+1)+'</span> · '+(item.origin==="auto"?"Автопоиск":"Добавлено вручную")+' · '+new Date(item.created_at).toLocaleString("ru-RU")+'</div><h3>'+escapeHtml(item.title)+'</h3></div></div><p>Автор: '+escapeHtml(item.artist||"не указан")+'</p><p>Теги: '+tags+'</p><p>Лицензия: '+escapeHtml(item.license||"не проверена")+'</p><p><a href="'+escapeHtml(item.source_url)+'" target="_blank" rel="noopener noreferrer">Открыть оригинал ↗</a></p><p class="muted">'+escapeHtml(item.editorial_note||"")+'</p>'+actions+'</article>';
+      }).join("");
+      grid.querySelectorAll("[data-adult-approve]").forEach(b=>b.addEventListener("click",()=>publishAdultItem(b.dataset.adultApprove,b)));
+      grid.querySelectorAll("[data-adult-reject]").forEach(b=>b.addEventListener("click",()=>reviewAdultItem(b.dataset.adultReject,"rejected")));
+      grid.querySelectorAll("[data-adult-delete]").forEach(b=>b.addEventListener("click",()=>deleteAdultItem(b.dataset.adultDelete,b)));
+    }
+    await Promise.all([
+      renderGroup(publishedGrid,published,"Пока нет опубликованных материалов.",0),
+      renderGroup(unpublishedGrid,unpublished,"Неопубликованных материалов нет.",published.length)
+    ]);
   }
   async function publishAdultItem(id,button){
     const license=prompt("Укажи подтверждённую лицензию или документированное разрешение автора на копирование и публикацию (например, CC BY 4.0 или ссылка/описание письменного разрешения). Если права не проверены — нажми «Отмена».","");
