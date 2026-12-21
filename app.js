@@ -57,13 +57,38 @@
  async function loadAdultCatalog(){
   const target=$("#adultCatalog"); if(!target)return;
   try{
+   const client=window.supabase?.createClient
+    ? window.supabase.createClient("https://jbxisyyarxdbchxpgkgk.supabase.co","eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJjb25uZWN0IiwicmVmIjoiamJ4aXN5eWFyeGRiY2h4cGdrZ2drIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc4Mzg2NzksImV4cCI6MjExMzQxNDY3OX0.nReQ3rdt8uS7f9H4vrf9Ddu56xHXM70UYaU4SCjQATU")
+    : null;
+   let adminSession=null,isAdmin=false;
+   if(client){
+    const {data:{session}}=await client.auth.getSession();
+    adminSession=session;
+    if(session?.user){
+     const {data:adminRow}=await client.from("fw_admins").select("user_id").eq("user_id",session.user.id).maybeSingle();
+     isAdmin=!!adminRow;
+    }
+   }
    const response=await fetch("https://jbxisyyarxdbchxpgkgk.supabase.co/functions/v1/fw-adult-content",{
-    method:"POST",headers:{"Content-Type":"application/json","apikey":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImpieGlzeXlhcnhkYmNoeHBna2drIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc4Mzg2NzksImV4cCI6MjExMzQxNDY3OX0.nReQ3rdt8uS7f9H4vrf9Ddu56xHXM70UYaU4SCjQATU","x-fww-adult-confirmed":"yes"},body:JSON.stringify({action:"list"})
+    method:"POST",headers:{"Content-Type":"application/json","apikey":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJjb25uZWN0IiwicmVmIjoiamJ4aXN5eWFyeGRiY2h4cGdrZ2drIiwicm9sZSI6ImFub24iLCJpYXQi:1797838679,"x-fww-adult-confirmed":"yes"},body:JSON.stringify({action:"list"})
    });
    if(!response.ok)throw new Error("HTTP "+response.status);
    const payload=await response.json(), items=payload.items||[];
    if(!items.length){target.innerHTML='<p class="muted">'+t("Пока нет проверенных публикаций. Новые материалы появятся после модерации.","There are no approved entries yet. New items will appear after moderation.")+'</p>';return}
-   target.innerHTML=items.map(item=>'<article class="adult-entry">'+(item.image_url?'<img class="adult-gallery-image" src="'+esc(item.image_url)+'" alt="'+esc(item.title)+'" loading="lazy" referrerpolicy="no-referrer">':'')+'<h3>'+esc(item.title)+'</h3><p>'+t("Автор: ","Artist: ")+esc(item.artist||t("не указан","not listed"))+'</p><p>'+esc((item.tags||[]).slice(0,12).join(", "))+'</p><p>'+t("Лицензия: ","License: ")+esc(item.license||t("не указана","not listed"))+'</p><a href="'+esc(item.source_url)+'" target="_blank" rel="noopener noreferrer">'+t("Открыть оригинал ↗","Open original ↗")+'</a></article>').join("");;
+   target.innerHTML=items.map(item=>'<article class="adult-entry" data-adult-entry="'+esc(item.id)+'">'+(item.image_url?'<img class="adult-gallery-image" src="'+esc(item.image_url)+'" alt="'+esc(item.title)+'" loading="lazy" referrerpolicy="no-referrer">':'')+'<h3>'+esc(item.title)+'</h3><p>'+t("Автор: ","Artist: ")+esc(item.artist||t("не указан","not listed"))+'</p><p>'+esc((item.tags||[]).slice(0,12).join(", "))+'</p><p>'+t("Лицензия: ","License: ")+esc(item.license||t("не указана","not listed"))+'</p><a href="'+esc(item.source_url)+'" target="_blank" rel="noopener noreferrer">'+t("Открыть оригинал ↗","Open original ↗")+'</a>'+(isAdmin?'<div class="adult-admin-inline"><button type="button" class="secondary" data-public-adult-delete="'+esc(item.id)+'">'+t("Удалить материал","Delete item")+'</button></div>':'')+'</article>').join("");
+   if(isAdmin)target.querySelectorAll("[data-public-adult-delete]").forEach(button=>button.addEventListener("click",async()=>{
+    const id=button.dataset.publicAdultDelete;
+    if(!confirm(t("Удалить этот материал из Yiff без возможности восстановления?","Permanently delete this item from Yiff?")))return;
+    const {data:{session}}=await client.auth.getSession();
+    if(!session?.access_token){alert(t("Сессия истекла. Войди снова через админ-панель.","Session expired. Sign in again through the admin panel."));return}
+    button.disabled=true;button.textContent=t("Удаляю…","Deleting…");
+    try{
+     const {data,error}=await client.functions.invoke("fw-adult-content",{body:{action:"delete",rowId:id},headers:{Authorization:"Bearer "+session.access_token}});
+     if(error)throw error;
+     if(!data?.ok)throw new Error(data?.error||"Delete failed");
+     await loadAdultCatalog();
+    }catch(error){alert(t("Не удалось удалить: ","Could not delete: ")+ (error?.message||"Unknown error"));button.disabled=false;button.textContent=t("Удалить материал","Delete item");}
+   }));
   }catch(error){target.innerHTML='<p class="muted">'+t("Не удалось загрузить публикации. Попробуй позже.","Could not load entries. Please try again later.")+'</p>';}
  }
  function renderAdult(){
