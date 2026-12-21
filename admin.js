@@ -211,7 +211,8 @@
       message("adultSearchMessage","Ошибка поиска: "+detail,"error");return
     }
     const detail=Array.isArray(data?.breakdown)?" По запросам: "+data.breakdown.map(x=>x.query+" — "+x.received+" (Explicit: "+x.explicit+", отсеяно фильтром: "+x.blocked+")").join("; "):"";
-    message("adultSearchMessage","Найдено: "+(data?.found||0)+", добавлено в очередь: "+(data?.queued||0)+"."+detail+" Ничего не опубликовано автоматически.",data?.queued?"success":"");
+    const diag=data?.diagnostic?" Проверка аккаунта: HTTP "+data.diagnostic.accountCheck+", уровень "+(data.diagnostic.accountLevel||"не определён")+", записей blacklist: "+data.diagnostic.blacklistEntries+". Контрольный запрос rating:e: HTTP "+data.diagnostic.baselineExplicitStatus+", результатов: "+data.diagnostic.baselineExplicitCount+".":"";
+    message("adultSearchMessage","Найдено: "+(data?.found||0)+", добавлено в очередь: "+(data?.queued||0)+"."+detail+diag+" Ничего не опубликовано автоматически.",data?.queued?"success":"");
     await loadAdultQueue();
   });
   $("adultRefreshBtn").addEventListener("click",loadAdultQueue);
