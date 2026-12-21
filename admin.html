@@ -36,6 +36,28 @@
     <section id="adminPanel" class="hidden">
       <div class="panel userbar"><div><strong>Режим администратора</strong><p id="signedInAs" class="muted"></p></div><button class="secondary" id="logoutBtn">Выйти</button></div>
       <div class="panel">
+      <div class="panel">
+        <div class="library-head"><div><h2>Автоматическое наполнение</h2><p class="muted">ИИ собирает источники и создаёт двуязычные черновики. Публикация — только после проверки.</p></div><button class="primary" id="generateBtn">Создать черновики сейчас</button></div>
+        <p id="generationMessage" class="message" aria-live="polite"></p><div id="generationRuns" class="muted small"></div>
+      </div>
+      <div class="panel">
+        <div class="library-head"><div><h2>Очередь редакционной проверки</h2><p class="muted">Проверь текст и источники. Одобрение публикует статью на сайте.</p></div><button class="secondary" id="refreshDraftsBtn">Обновить очередь</button></div>
+        <div id="draftGrid" class="draft-grid"><p class="muted">Загрузка черновиков…</p></div>
+      </div>
+      <div class="panel">
+        <h2>Настройка ежедневного запуска</h2>
+        <p class="muted">В Supabase → Edge Functions → Secrets добавь OPENAI_API_KEY и FW_CRON_SECRET (длинную случайную строку). Не помещай секреты в GitHub.</p>
+        <pre>select vault.create_secret('&lt;ТОТ_ЖЕ_FW_CRON_SECRET&gt;', 'fw_cron_secret');
+select cron.schedule('fw-content-daily', '15 4 * * *', $
+  select net.http_post(
+    url := 'https://jbxisyyarxdbchxpgkgk.supabase.co/functions/v1/fw-content-generator',
+    headers := jsonb_build_object('Content-Type','application/json','x-fww-cron-secret',
+      (select decrypted_secret from vault.decrypted_secrets where name='fw_cron_secret')),
+    body := '{}'::jsonb
+  );
+$);</pre>
+        <p class="muted small">Расписание: ежедневно в 04:15 UTC. До трёх черновиков за запуск; автоматической публикации нет.</p>
+      </div>
         <h2>Добавить изображения</h2>
         <p class="muted">Можно выбрать сразу несколько файлов. Форматы: JPG, PNG, WebP, GIF, AVIF. Максимум 15 МБ на файл.</p>
         <form id="uploadForm" class="form-grid">
