@@ -26,7 +26,7 @@
     $("signedInAs").textContent = currentUser.email || currentUser.id;
     const { data, error } = await db.from("fw_admins").select("user_id").eq("user_id", currentUser.id).maybeSingle();
     if (error) { show("pendingPanel", true); $("userId").textContent = currentUser.id; $("promoteSql").textContent = sqlFor(currentUser.id); message("pendingMessage", "Не удалось проверить роль: " + errorText(error), "error"); return; }
-    if (data) { show("adminPanel", true); await Promise.all([loadMedia(), loadDrafts()]); }
+    if (data) { show("adminPanel", true); await Promise.all([loadMedia(), loadDrafts(), loadAdultQueue()]); }
     else { show("pendingPanel", true); $("userId").textContent = currentUser.id; $("promoteSql").textContent = sqlFor(currentUser.id); }
   }
   $("authForm").addEventListener("submit", async (e) => {
@@ -142,7 +142,66 @@
     message("generationMessage","Создано черновиков: "+(data?.created||0)+(data?.errors?.length?". "+data.errors.join("; "):""),data?.created?"success":"error");
     await loadDrafts();
   });
-  async function loadMedia() {
+
+  async function loadAdultQueue() {
+    const grid=$("adultQueue"); if(!grid)return;
+    grid.innerHTML='<p class="muted">Загружаю очередь 18+…</p>';
+    const {data,error}=await db.from("fw_adult_content").select("*").order("created_at",{ascending:false}).limit(100);
+    if(error){grid.innerHTML='<p class="empty">Ошибка: '+escapeHtml(errorText(error))+'</p>';return}
+    if(!data?.length){grid.innerHTML='<p class="empty">Очередь 18+ пока пуста.</p>';return}
+    grid.innerHTML=data.map(item=>{
+      const tags=(item.tags||[]).slice(0,20).map(escapeHtml).join(", ");
+      const pending=item.status==="pending";
+      const actions=pending
+        ? '<div class="actions"><button class="primary" data-adult-approve="'+item.id+'">Проверить и опубликовать</button><button class="secondary" data-adult-reject="'+item.id+'">Отклонить</button></div>'
+        : '<p class="meta">Статус: '+escapeHtml(item.status)+'</p>';
+      return '<article class="draft-card"><div class="draft-meta">'+(item.origin==="auto"?"Автопоиск":"Добавлено вручную")+' · '+new Date(item.created_at).toLocaleString("ru-RU")+'</div><h3>'+escapeHtml(item.title)+'</h3><p>Автор: '+escapeHtml(item.artist||"не указан")+'</p><p>Теги: '+tags+'</p><p>Лицензия: '+escapeHtml(item.license||"не проверена")+'</p><p><a href="'+escapeHtml(item.source_url)+'" target="_blank" rel="noopener noreferrer">Открыть оригинал ↗</a></p><p class="muted">'+escapeHtml(item.editorial_note||"")+'</p>'+actions+'</article>';
+    }).join("");
+    grid.querySelectorAll("[data-adult-approve]").forEach(b=>b.addEventListener("click",()=>reviewAdultItem(b.dataset.adultApprove,"approved")));
+    grid.querySelectorAll("[data-adult-reject]").forEach(b=>b.addEventListener("click",()=>reviewAdultItem(b.dataset.adultReject,"rejected")));
+  }
+  async function reviewAdultItem(id,status) {
+    const {data:item,error:readError}=await db.from("fw_adult_content").select("*").eq("id",id).maybeSingle();
+    if(readError||!item){alert(errorText(readError)||"Материал не найден.");return}
+    if(status==="approved"){
+      if(!confirm("Подтверждаешь, что материал законен, персонажи однозначно взрослые, согласие и права/разрешение автора проверены? Публикуется только ссылка на оригинал."))return;
+      let license=item.license||"";
+      if(!license||license.startsWith("Not verified")) license=prompt("Укажи подтверждённую лицензию или разрешение автора:","")||"";
+      if(!license.trim()) { alert("Без подтверждения прав материал останется в очереди."); return; }
+      const {error}=await db.from("fw_adult_content").update({status:"approved",license:license.trim(),reviewed_at:new Date().toISOString(),reviewed_by:currentUser.id}).eq("id",id).eq("status","pending");
+      if(error){alert(errorText(error));return}
+    } else {
+      if(!confirm("Отклонить этот материал?"))return;
+      const {error}=await db.from("fw_adult_content").update({status:"rejected",reviewed_at:new Date().toISOString(),reviewed_by:currentUser.id}).eq("id",id).eq("status","pending");
+      if(error){alert(errorText(error));return}
+    }
+    await loadAdultQueue();
+  }
+  $("adultAddForm").addEventListener("submit",async e=>{
+    e.preventDefault();
+    const source=$("adultSourceUrl").value.trim();
+    if(!/^https:\/\//i.test(source)) return message("adultAddMessage","Нужна ссылка HTTPS.","error");
+    $("adultAddBtn").disabled=true;
+    const {error}=await db.from("fw_adult_content").insert({
+      title:$("adultTitle").value.trim(),artist:$("adultArtist").value.trim(),
+      source_url:source,tags:$("adultTags").value.split(",").map(x=>x.trim()).filter(Boolean).slice(0,40),
+      license:$("adultLicense").value.trim(),origin:"manual",status:"pending",
+      editorial_note:"Добавлено вручную; ожидает независимой проверки перед публикацией."
+    });
+    $("adultAddBtn").disabled=false;
+    if(error){message("adultAddMessage",errorText(error),"error");return}
+    $("adultAddForm").reset();message("adultAddMessage","Добавлено в очередь 18+.","success");await loadAdultQueue();
+  });
+  $("adultSearchBtn").addEventListener("click",async()=>{
+    $("adultSearchBtn").disabled=true;message("adultSearchMessage","Ищу открытые записи с рейтингом Explicit…");
+    const {data,error}=await db.functions.invoke("fw-adult-content",{body:{action:"search"}});
+    $("adultSearchBtn").disabled=false;
+    if(error){message("adultSearchMessage","Ошибка поиска: "+errorText(error),"error");return}
+    message("adultSearchMessage","Найдено: "+(data?.found||0)+", добавлено в очередь: "+(data?.queued||0)+". Ничего не опубликовано автоматически.",data?.queued?"success":"");
+    await loadAdultQueue();
+  });
+  $("adultRefreshBtn").addEventListener("click",loadAdultQueue);
+\n  async function loadMedia() {
     const grid = $("mediaGrid");
     grid.innerHTML = '<p class="muted">Загружаю медиатеку…</p>';
     const { data, error } = await db.from("fw_media").select("*").order("created_at", { ascending: false });
