@@ -133,3 +133,80 @@ body::before{
 
 /* Numbering for Yiff moderation results */
 .adult-admin-number{display:inline-block;font-size:1.2rem;line-height:1.2;font-weight:900;color:var(--accent,#c5a3ff);font-variant-numeric:tabular-nums;margin-right:4px;vertical-align:-1px}
+
+
+/* Neon night theme — soft cyan, violet and rose glow */
+:root{
+  --neon-cyan:#70e7ff;
+  --neon-violet:#bd91ff;
+  --neon-pink:#ff8fd8;
+}
+.brand-mark{
+  box-shadow:0 0 12px #bd91ff55,0 0 28px #bd91ff35,0 5px 25px #d96c6040;
+}
+.desktop-nav a:hover,.text-link:hover,.suggestion:hover{
+  color:var(--neon-cyan);
+  text-shadow:0 0 12px #70e7ff88;
+}
+.lang-switch:focus-visible,.hero-search:focus-within,
+.adult-age-form input:focus-visible{
+  outline:0;
+  border-color:var(--neon-cyan);
+  box-shadow:0 0 0 2px #70e7ff28,0 0 20px #70e7ff30;
+}
+.hero-search{
+  box-shadow:0 12px 35px #0003,0 0 22px #a879ff16;
+  transition:border-color .25s,box-shadow .25s;
+}
+.hero-search:focus-within{border-color:#70e7ff88}
+.hero-search button,.adult-yes{
+  box-shadow:0 0 12px #ff874d40,0 0 25px #ff874d20;
+  transition:transform .2s,box-shadow .2s,filter .2s;
+}
+.hero-search button:hover,.adult-yes:hover{
+  transform:translateY(-2px);
+  filter:brightness(1.08);
+  box-shadow:0 0 16px #ff874d88,0 0 34px #ff874d40;
+}
+.eyebrow,.timeline-list time{
+  text-shadow:0 0 14px #ff874d55;
+}
+h1 em{
+  filter:drop-shadow(0 0 16px #bd91ff55);
+}
+.feature-card,.category-card,.result-card,.photo-card{
+  border-color:#ffffff20;
+  box-shadow:inset 0 0 22px #a879ff08,0 8px 26px #0002;
+}
+.feature-card:hover,.category-card:hover,.result-card:hover,.photo-card:hover{
+  border-color:#bd91ff88;
+  box-shadow:inset 0 0 24px #bd91ff12,0 0 0 1px #bd91ff22,0 12px 38px #9a6cff25;
+}
+.section-heading h2,.about-section h2{
+  text-shadow:0 0 22px #bd91ff20;
+}
+.orbit{border-color:#bd91ff30;box-shadow:0 0 18px #bd91ff12}
+.hero-art{
+  box-shadow:0 24px 70px #0006,0 0 28px #bd91ff20;
+}
+.hero-art:hover{
+  box-shadow:0 28px 80px #0008,0 0 38px #70e7ff35,0 0 75px #bd91ff20;
+}
+.adult-gate,.adult-content{
+  box-shadow:0 0 24px #ff874d12,inset 0 0 24px #bd91ff0a;
+}
+.adult-pill,.desktop-nav .adult-nav{
+  box-shadow:0 0 14px #ff874d20;
+}
+a:focus-visible,button:focus-visible,[role="button"]:focus-visible{
+  outline:2px solid var(--neon-cyan);
+  outline-offset:3px;
+  box-shadow:0 0 14px #70e7ff55;
+}
+@media(prefers-reduced-motion:no-preference){
+  .brand-mark{animation:fww-neon-breathe 5s ease-in-out infinite}
+  @keyframes fww-neon-breathe{
+    0%,100%{filter:brightness(1)}
+    50%{filter:brightness(1.12)}
+  }
+}
