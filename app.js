@@ -33,13 +33,21 @@
   const approved=sessionStorage.getItem("fw-adult-confirmed")==="yes";
   const title=t("Yiff и материалы 18+","Yiff & 18+ content");
   if(!approved){
-   base(title,t("Отдельное пространство для материалов взрослой тематики. Доступ предназначен исключительно для совершеннолетних посетителей.","A separate space for adult-themed material. Access is intended exclusively for adults."),`<section class="adult-gate"><div class="adult-mark">18<span>+</span></div><h2>${t("Подтверди свой возраст","Confirm your age")}</h2><p>${t("Введи свой возраст в полных годах. Для входа необходимо быть не младше 18 лет. Это само подтверждение, а не документальная или юридическая проверка возраста.","Enter your age in whole years. You must be at least 18 to enter. This is self-attestation, not an identity or legal age verification.")}</p><form id="adultAgeForm" class="adult-age-form"><label for="adultAge">${t("Сколько тебе лет?","How old are you?")}</label><input id="adultAge" name="age" type="number" inputmode="numeric" min="1" max="120" step="1" placeholder="${t("Возраст","Age")}" required><button type="submit" class="adult-yes">${t("Проверить и войти","Check and enter")}</button><p id="adultAgeError" class="adult-age-error" role="alert" aria-live="polite"></p></form><a href="#home" class="adult-no">${t("Вернуться на главную","Return to homepage")}</a><small>${t("Ввод возраста не является надёжной проверкой личности: пользователь может указать неверные данные. В разделе допускается только законный контент с однозначно взрослыми вымышленными персонажами. Запрещены материалы с несовершеннолетними или персонажами неопределённого возраста, а также контент без согласия.","Age entry is not reliable identity verification: a visitor can enter false information. Only lawful content featuring unambiguously adult fictional characters is permitted. Content involving minors or age-ambiguous characters, as well as non-consensual content, is prohibited.")}</small></section>`);
+   base(title,t("Отдельное пространство для материалов взрослой тематики. Доступ предназначен исключительно для совершеннолетних посетителей.","A separate space for adult-themed material. Access is intended exclusively for adults."),`<section class="adult-gate"><div class="adult-mark">18<span>+</span></div><h2>${t("Подтверди свой возраст","Confirm your age")}</h2><p>${t("Введи свой возраст в полных годах. Для входа необходимо быть не младше 18 лет. Это само подтверждение, а не документальная или юридическая проверка возраста.","Enter your age in whole years. You must be at least 18 to enter. This is self-attestation, not an identity or legal age verification.")}</p><form id="adultAgeForm" class="adult-age-form"><label for="adultBirthDate">${t("Дата рождения","Date of birth")}</label><input id="adultBirthDate" name="birthdate" type="date" autocomplete="bday" required><button type="submit" class="adult-yes">${t("Проверить и войти","Verify and enter")}</button><p id="adultAgeError" class="adult-age-error" role="alert" aria-live="polite"></p></form><a href="#home" class="adult-no">${t("Вернуться на главную","Return to homepage")}</a><small>${t("Ввод возраста не является надёжной проверкой личности: пользователь может указать неверные данные. В разделе допускается только законный контент с однозначно взрослыми вымышленными персонажами. Запрещены материалы с несовершеннолетними или персонажами неопределённого возраста, а также контент без согласия.","Age entry is not reliable identity verification: a visitor can enter false information. Only lawful content featuring unambiguously adult fictional characters is permitted. Content involving minors or age-ambiguous characters, as well as non-consensual content, is prohibited.")}</small></section>`);
+   const birthInput=$("#adultBirthDate");
+   birthInput.max=new Date().toISOString().slice(0,10);
    $("#adultAgeForm").addEventListener("submit",e=>{
     e.preventDefault();
-    const raw=$("#adultAge").value.trim(), age=Number(raw), error=$("#adultAgeError");
-    if(!raw||!Number.isInteger(age)||age<1||age>120){error.textContent=t("Введи корректный возраст от 1 до 120 лет.","Enter a valid age from 1 to 120.");return}
+    const raw=birthInput.value, error=$("#adultAgeError");
+    if(!raw){error.textContent=t("Укажи дату рождения.","Enter your date of birth.");return}
+    const birth=new Date(raw+"T00:00:00"), today=new Date();
+    if(Number.isNaN(birth.getTime())||birth>today){error.textContent=t("Укажи корректную дату рождения в прошлом.","Enter a valid date in the past.");return}
+    let age=today.getFullYear()-birth.getFullYear();
+    const beforeBirthday=today.getMonth()<birth.getMonth()||(today.getMonth()===birth.getMonth()&&today.getDate()<birth.getDate());
+    if(beforeBirthday)age--;
     if(age<18){error.textContent=t("Доступ закрыт: раздел предназначен только для посетителей 18+.","Access denied: this section is for visitors aged 18 or older.");return}
-    sessionStorage.setItem("fw-adult-confirmed","yes");renderAdult();
+    sessionStorage.setItem("fw-adult-confirmed","yes");
+    renderAdult();
    });
    return;
   }
@@ -47,8 +55,44 @@
   $("#adultExit").addEventListener("click",()=>{sessionStorage.removeItem("fw-adult-confirmed");location.hash="home"});
  }
  function restoreHome(){if(!app.querySelector("#home"))app.innerHTML=homeMarkup;renderHome()}
- function route(){let hash;try{hash=decodeURIComponent(location.hash.slice(1))}catch{location.hash="home";return}if(!hash||hash==="home"){if(!app.querySelector("#home"))restoreHome();window.scrollTo(0,0);return}if(hash.startsWith("part-")){document.getElementById(hash)?.scrollIntoView({behavior:"smooth"});return}if(["categories","about","popular","gallery","timeline"].includes(hash)){if(!app.querySelector("#home"))restoreHome();document.getElementById(hash)?.scrollIntoView({behavior:"smooth"});return}const [type,arg]=hash.split("/");if(type==="category")renderCategory(arg);else if(type==="article")renderArticle(arg);else if(type==="search")renderSearch(arg||"");else if(type==="glossary")renderGlossary();else if(type==="adult")renderAdult();else if(type==="about"){if(!app.querySelector("#home"))restoreHome();document.querySelector("#about")?.scrollIntoView();}else restoreHome();window.scrollTo(0,0)}
- document.addEventListener("click",e=>{const open=e.target.closest("[data-open]");if(open){location.hash=`article/${open.dataset.open}`;return}const cat=e.target.closest("[data-category]");if(cat){location.hash=`category/${cat.dataset.category}`;return}const sug=e.target.closest(".suggestion");if(sug){location.hash="search/"+encodeURIComponent(sug.dataset.query)}});
+ function route(){
+  const raw=location.hash.slice(1);
+  if(!raw||raw==="home"){if(!app.querySelector("#home"))restoreHome();window.scrollTo(0,0);return}
+  const slash=raw.indexOf("/");
+  let type,arg;
+  try{type=decodeURIComponent(slash<0?raw:raw.slice(0,slash));arg=slash<0?"":decodeURIComponent(raw.slice(slash+1))}
+  catch{if(location.hash!=="#home")location.hash="#home";return}
+  if(type.startsWith("part-")){document.getElementById(type)?.scrollIntoView({behavior:"smooth"});return}
+  if(["categories","popular","gallery","timeline","about"].includes(type)){
+    if(!app.querySelector("#home"))restoreHome();
+    document.getElementById(type)?.scrollIntoView({behavior:"smooth",block:"start"});
+    return;
+  }
+  if(type==="category"&&arg)renderCategory(arg);
+  else if(type==="article"&&arg)renderArticle(arg);
+  else if(type==="search")renderSearch(arg);
+  else if(type==="glossary")renderGlossary();
+  else if(type==="adult")renderAdult();
+  else {if(!app.querySelector("#home"))restoreHome();window.scrollTo(0,0);return}
+  window.scrollTo(0,0);
+ }
+ document.addEventListener("click",e=>{
+  const open=e.target.closest("[data-open]");
+  if(open){location.hash="article/"+encodeURIComponent(open.dataset.open);return}
+  const cat=e.target.closest("[data-category]");
+  if(cat){location.hash="category/"+encodeURIComponent(cat.dataset.category);return}
+  const sug=e.target.closest(".suggestion");
+  if(sug){location.hash="search/"+encodeURIComponent(sug.dataset.query);return}
+  const link=e.target.closest('a[href^="#"]');
+  if(link){
+    const target=link.getAttribute("href").slice(1);
+    if(!target)return;
+    e.preventDefault();
+    if(location.hash==="#"+target)route();
+    else location.hash=target;
+    $(".desktop-nav")?.classList.remove("open");
+  }
+ });
  $("#searchForm").addEventListener("submit",e=>{e.preventDefault();location.hash="search/"+encodeURIComponent($("#heroSearchInput").value)});
  $("#langToggle").addEventListener("click",()=>setLang(lang==="ru"?"en":"ru"));$("#nextFact").addEventListener("click",()=>{factIndex++;renderHome()});$("#menuToggle").addEventListener("click",()=>$(".desktop-nav").classList.toggle("open"));document.querySelectorAll(".desktop-nav a").forEach(a=>a.addEventListener("click",()=>$(".desktop-nav").classList.remove("open")));
  const heroArt=$(".hero-art");if(heroArt&&window.matchMedia("(pointer:fine)").matches){heroArt.addEventListener("pointermove",e=>{const r=heroArt.getBoundingClientRect();heroArt.style.setProperty("--mouse-x",((e.clientX-r.left)/r.width*100)+"%");heroArt.style.setProperty("--mouse-y",((e.clientY-r.top)/r.height*100)+"%")});heroArt.addEventListener("pointerleave",()=>{heroArt.style.setProperty("--mouse-x","50%");heroArt.style.setProperty("--mouse-y","50%")})}\n const adultNav=document.querySelector(".adult-nav");if(adultNav)adultNav.addEventListener("click",e=>{e.preventDefault();if(location.hash!=="#adult")location.hash="#adult";else renderAdult();$(".desktop-nav")?.classList.remove("open")});
