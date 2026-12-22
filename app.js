@@ -134,6 +134,7 @@
   document.body.appendChild(launch);
   const modal=document.createElement("div");modal.id="fww-edit-modal";modal.className="fww-edit-modal";modal.innerHTML='<div class="fww-edit-dialog" role="dialog" aria-modal="true" aria-labelledby="fww-edit-title"><button class="fww-edit-close" type="button" aria-label="Закрыть">×</button><div class="eyebrow">FURWIKWORLD / IMAGE EDITOR</div><h2 id="fww-edit-title">Изменить изображение</h2><p class="fww-edit-help">Выбери новое фото. Оно заменит изображение в выбранном блоке главной страницы.</p><label>Новое изображение<input id="fww-edit-file" type="file" accept="image/jpeg,image/png,image/webp,image/avif"></label><label>Описание изображения<input id="fww-edit-alt" type="text" maxlength="240" placeholder="Например: фурсьютеры на конвенте"></label><p id="fww-edit-status" role="status"></p><button id="fww-edit-save" class="primary" type="button">Загрузить и заменить</button></div></div>';
   document.body.appendChild(modal);
+  fwwDb.auth.getSession().then(async({data})=>{const uid=data?.session?.user?.id;if(!uid)return;const {data:role}=await fwwDb.from("fw_admins").select("user_id").eq("user_id",uid).maybeSingle();if(role){fwwAdmin=true;launch.textContent="✓ Режим редактирования включён";document.body.classList.add("fww-editing");decorateHomeImages()}}).catch(()=>{});
   modal.querySelector(".fww-edit-close").onclick=()=>modal.classList.remove("open");
   launch.onclick=async()=>{
    if(!fwwAdmin){
