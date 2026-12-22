@@ -10,3 +10,49 @@
 .cw-conversation-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:9px}.cw-conversation{display:flex;align-items:center;gap:10px;padding:11px;border:1px solid #f0e8f2;background:#fffafd;border-radius:13px;text-align:left;color:var(--ink);cursor:pointer}.cw-conversation strong,.cw-conversation small{display:block}.cw-conversation strong{font-size:12px}.cw-conversation small{font-size:10px;color:#a397ae}.cw-chat{margin-top:16px;border:1px solid #f0e8f2;border-radius:15px;padding:13px;background:#fffcff}.cw-chat-title{font-weight:900;font-size:13px;margin-bottom:10px}.cw-message-list{display:flex;flex-direction:column;gap:8px;max-height:360px;overflow:auto;padding:8px;background:#fbf8ff;border-radius:12px}.cw-message{align-self:flex-start;max-width:82%;background:#f0eaff;border-radius:13px 13px 13px 4px;padding:9px 12px;font-size:12px;overflow-wrap:anywhere}.cw-message.mine{align-self:flex-end;background:#ffeaf3;border-radius:13px 13px 4px 13px}.cw-message small{display:block;font-size:9px;color:#9e91aa;margin-top:4px}.cw-message-form{display:flex;gap:8px;margin-top:10px}.cw-message-form input{flex:1;min-width:0}.cw-messages{margin-top:20px}
 
 .cw-post-image{cursor:zoom-in}.cw-lightbox{position:fixed;inset:0;z-index:1000;background:#171321ed;display:none;align-items:center;justify-content:center;padding:5vh 4vw}.cw-lightbox.open{display:flex}.cw-lightbox img{max-width:92vw;max-height:90vh;width:auto;height:auto;object-fit:contain;border-radius:10px;box-shadow:0 20px 70px #0008;cursor:zoom-out}.cw-lightbox button{position:absolute;right:22px;top:15px;width:44px;height:44px;border:0;border-radius:50%;background:#ffffff24;color:#fff;font-size:30px;cursor:pointer}
+/* Mobile polish */
+@media(max-width:600px){
+  html{scroll-padding-top:112px}
+  body{font-size:14px}
+  .cw-top{position:sticky;top:0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 10px;padding:9px 12px;min-height:0}
+  .cw-brand{font-size:17px;min-width:0}
+  .cw-account{gap:6px;max-width:48vw;justify-content:flex-end}
+  .cw-account span{max-width:28vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .cw-account .cw-btn{padding:9px 11px;font-size:11px}
+  .cw-top nav{grid-column:1/-1;order:initial;width:100%;display:flex;justify-content:flex-start;gap:7px;overflow-x:auto;overflow-y:hidden;white-space:nowrap;padding:3px 0 6px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .cw-top nav::-webkit-scrollbar{display:none}
+  .cw-top nav a{flex:0 0 auto;padding:7px 10px;border-radius:99px;background:#f8f1fa;font-size:11px}
+  .cw-top nav a.active{background:#eee3fb}
+  .cw-shell{width:100%;padding:14px 10px 28px}
+  .cw-hero{border-radius:20px;padding:22px 18px;gap:4px}
+  .cw-hero h1{font-size:clamp(29px,8vw,36px);letter-spacing:-1px}
+  .cw-hero p{font-size:13px;line-height:1.65}
+  .cw-hero-actions{gap:8px}
+  .cw-hero-art{min-height:145px}
+  .cw-blob{width:128px;height:128px;font-size:70px;border-width:6px}
+  .cw-panel{padding:14px;border-radius:17px}
+  .cw-section-head{gap:8px;margin-bottom:14px}
+  .cw-section-head h2,.cw-profile-panel h2{font-size:20px}
+  .cw-section-head p{font-size:11px;line-height:1.5}
+  .cw-post{padding:12px;border-radius:14px}
+  .cw-post-image{max-height: min(68vh,420px);object-fit:contain;background:#faf7fb}
+  .cw-post-actions{gap:5px;flex-wrap:wrap}
+  .cw-post-actions button,.cw-text-button{min-height:38px;padding:7px 9px}
+  .cw-compose textarea{min-height:100px;font-size:14px}
+  .cw-compose-bottom{gap:8px}
+  .cw-compose-bottom button{width:100%;margin:2px 0 0}
+  .cw-profile-panel label,.cw-modal-card label{font-size:12px}
+  .cw-profile-panel input,.cw-profile-panel textarea,.cw-modal-card input{font-size:16px;min-height:42px}
+  .cw-btn{min-height:40px}
+  .cw-footer{padding:18px 2px;font-size:10px}
+  .cw-modal{padding:10px;align-items:end}
+  .cw-modal-card{max-height:90dvh;overflow:auto;padding:23px 18px calc(18px + env(safe-area-inset-bottom));border-radius:22px 22px 14px 14px}
+  .cw-public-info{align-items:center;flex-wrap:wrap;padding:0 6px}
+}
+@media(max-width:380px){
+  .cw-brand{font-size:15px}
+  .cw-account{max-width:45vw}
+  .cw-account .cw-btn{padding:8px 9px}
+  .cw-hero{padding:19px 15px}
+  .cw-panel{padding:12px}
+}
