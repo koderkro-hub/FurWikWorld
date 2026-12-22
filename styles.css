@@ -222,26 +222,28 @@ body.fww-editing .fww-image-edit{display:block}
 .hero-art [data-home-edit]{z-index:5}
 
 
-/* Subtle fluffy perimeter — decorative edge only, never covers content */
+
+/* Visible but restrained fluffy frame: stays in the outer 18px only */
 html::after{
   content:"";
   position:fixed;
   inset:0;
-  z-index:30;
+  z-index:999;
   pointer-events:none;
+  opacity:.9;
   background:
-    repeating-linear-gradient(92deg,transparent 0 8px,#bd91ff20 9px,#bd91ff08 11px,transparent 14px) top/100% 9px no-repeat,
-    repeating-linear-gradient(88deg,transparent 0 9px,#ffad7b1c 10px,#ffad7b08 12px,transparent 15px) bottom/100% 9px no-repeat,
-    repeating-linear-gradient(178deg,transparent 0 8px,#bd91ff20 9px,#bd91ff08 11px,transparent 14px) left/9px 100% no-repeat,
-    repeating-linear-gradient(182deg,transparent 0 9px,#ffad7b1c 10px,#ffad7b08 12px,transparent 15px) right/9px 100% no-repeat,
-    linear-gradient(90deg,#bd91ff16,transparent 18px,transparent calc(100% - 18px),#bd91ff16),
-    linear-gradient(180deg,#ffad7b10,transparent 20px,transparent calc(100% - 20px),#ffad7b10);
-  opacity:.72;
+    repeating-radial-gradient(ellipse 5px 12px at 8px 0, #bd91ff55 0 45%, transparent 58%) top left/22px 18px repeat-x,
+    repeating-radial-gradient(ellipse 5px 12px at 8px 18px, #ffad7b44 0 45%, transparent 58%) bottom left/22px 18px repeat-x,
+    repeating-radial-gradient(ellipse 12px 5px at 0 8px, #bd91ff55 0 45%, transparent 58%) top left/18px 22px repeat-y,
+    repeating-radial-gradient(ellipse 12px 5px at 18px 8px, #ffad7b44 0 45%, transparent 58%) top right/18px 22px repeat-y,
+    linear-gradient(90deg,#bd91ff2b,transparent 22px,transparent calc(100% - 22px),#bd91ff2b),
+    linear-gradient(180deg,#ffad7b22,transparent 22px,transparent calc(100% - 22px),#ffad7b22);
+  filter:drop-shadow(0 0 5px #bd91ff38);
 }
 @media(max-width:600px){
-  html::after{opacity:.48;background-size:100% 6px,100% 6px,6px 100%,6px 100%,14px 100%,100% 14px}
+  html::after{opacity:.68;background-size:18px 13px,18px 13px,13px 18px,13px 18px,16px 100%,100% 16px}
 }
 @media(prefers-reduced-motion:no-preference){
-  html::after{animation:fww-fur-edge-glow 8s ease-in-out infinite alternate}
-  @keyframes fww-fur-edge-glow{from{opacity:.48}to{opacity:.78}}
+  html::after{animation:fww-fur-edge-glow 7s ease-in-out infinite alternate}
+  @keyframes fww-fur-edge-glow{from{opacity:.62}to{opacity:.96}}
 }
