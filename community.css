@@ -65,3 +65,52 @@
   .cw-account span{display:none}
   .cw-top nav{grid-column:1;grid-row:2;width:100%;margin-top:2px}
 }
+
+
+/* Mobile account controls: keep login/logout below the logo */
+@media(max-width:600px){
+  .cw-top{
+    grid-template-columns:minmax(0,1fr);
+    grid-template-rows:auto auto auto;
+    justify-items:stretch;
+    row-gap:8px;
+    padding:10px 10px 7px;
+  }
+  .cw-brand{
+    grid-column:1;
+    grid-row:1;
+    justify-self:center;
+    max-width:100%;
+  }
+  .cw-account{
+    position:static;
+    grid-column:1;
+    grid-row:2;
+    justify-self:center;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:7px;
+    width:100%;
+    max-width:100%;
+    margin:1px 0 0;
+  }
+  .cw-account span{display:none}
+  .cw-account .cw-btn{
+    min-height:34px;
+    padding:7px 15px;
+    border:1px solid #eadcf1;
+    border-radius:999px;
+    font-size:11px;
+    line-height:1.2;
+    white-space:nowrap;
+    box-shadow:0 2px 8px #b99bc514;
+  }
+  .cw-top nav{
+    grid-column:1;
+    grid-row:3;
+    width:100%;
+    margin-top:0;
+  }
+}
