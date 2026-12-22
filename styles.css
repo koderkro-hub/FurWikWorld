@@ -357,3 +357,34 @@ body.fww-editing .fww-image-edit{display:block}
   .feature-card:hover,.category-card:hover,.result-card:hover,.photo-card:hover{transform:none}
   .photo-card:hover img{transform:none}
 }
+
+
+/* Keep the floating image-editor control inside the mobile viewport. */
+@media(max-width:600px){
+  #fww-edit-launch{
+    left:auto;
+    right:max(12px, env(safe-area-inset-right));
+    bottom:max(12px, env(safe-area-inset-bottom));
+    width:max-content;
+    max-width:calc(100vw - 24px - env(safe-area-inset-left) - env(safe-area-inset-right));
+    box-sizing:border-box;
+    white-space:normal;
+    overflow-wrap:anywhere;
+    text-align:center;
+    padding:11px 14px;
+    font-size:11px;
+    line-height:1.35;
+  }
+  .fww-edit-dialog{
+    width:100%;
+    max-width:460px;
+    max-height:calc(100dvh - 28px);
+    overflow-y:auto;
+    box-sizing:border-box;
+    padding:20px;
+  }
+  .fww-edit-modal{
+    padding:14px;
+    box-sizing:border-box;
+  }
+}
