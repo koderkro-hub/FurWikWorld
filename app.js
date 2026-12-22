@@ -69,7 +69,7 @@
   base(t("Словарь furry fandom","Furry fandom glossary"),t("Расширенный справочник терминов на русском и английском языках: персонажи, искусство, костюмы, события и культура общения. Значения могут различаться в зависимости от сообщества.","An expanded Russian-English reference covering characters, art, costumes, events and community culture. Meanings may vary between communities."),`<div class="glossary-visual-grid">${visualHtml}</div><div class="view-toolbar"><input id="glossaryInput" type="search" value="${esc(query)}" placeholder="${t("Найти термин…","Find a term…")}"><span class="result-meta" id="glossaryCount"></span></div><div id="glossaryList" class="glossary-list"></div>`);
   draw(query);$("#glossaryInput").addEventListener("input",e=>draw(e.target.value));
 }
- function restoreHome(){if(!app.querySelector("#home"))app.innerHTML=homeMarkup;renderHome()}
+ function restoreHome(){if(!app.querySelector("#home"))app.innerHTML=homeMarkup;renderHome();loadHomepageImages().then(decorateHomeImages)}
  function route(){
   const raw=location.hash.slice(1);
   if(!raw||raw==="home"){if(!app.querySelector("#home"))restoreHome();window.scrollTo(0,0);return}
@@ -150,13 +150,13 @@
   document.addEventListener("click",e=>{
    const edit=e.target.closest("[data-home-edit]");if(!edit)return;
    const img=document.querySelector('[data-home-image="'+edit.dataset.homeEdit+'"]');if(!img)return;
-   modal.dataset.slot=edit.dataset.homeEdit;modal.dataset.target="";$("fww-edit-alt").value=img.alt||"";$("fww-edit-file").value="";$("fww-edit-status").textContent="";modal.classList.add("open");
+   modal.dataset.slot=edit.dataset.homeEdit;modal.dataset.target="";$("#fww-edit-alt").value=img.alt||"";$("#fww-edit-file").value="";$("#fww-edit-status").textContent="";modal.classList.add("open");
   });
-  $("fww-edit-save").onclick=async()=>{
-   const slot=modal.dataset.slot,file=$("fww-edit-file").files[0],alt=$("fww-edit-alt").value.trim();
-   if(!file||!slot){$("fww-edit-status").textContent="Сначала выбери изображение.";return}
-   if(!["image/jpeg","image/png","image/webp","image/avif"].includes(file.type)||file.size>15*1024*1024){$("fww-edit-status").textContent="Нужен JPG, PNG, WebP или AVIF до 15 МБ.";return}
-   const save=$("fww-edit-save");save.disabled=true;$("fww-edit-status").textContent="Загружаю…";
+  $("#fww-edit-save").onclick=async()=>{
+   const slot=modal.dataset.slot,file=$("#fww-edit-file").files[0],alt=$("#fww-edit-alt").value.trim();
+   if(!file||!slot){$("#fww-edit-status").textContent="Сначала выбери изображение.";return}
+   if(!["image/jpeg","image/png","image/webp","image/avif"].includes(file.type)||file.size>15*1024*1024){$("#fww-edit-status").textContent="Нужен JPG, PNG, WebP или AVIF до 15 МБ.";return}
+   const save=$("#fww-edit-save");save.disabled=true;$("#fww-edit-status").textContent="Загружаю…";
    try{
     const ext=({ "image/jpeg":"jpg","image/png":"png","image/webp":"webp","image/avif":"avif"})[file.type];
     const path="homepage/"+slot+"/"+crypto.randomUUID()+"."+ext;
@@ -167,8 +167,8 @@
     const {error:dbErr}=await fwwDb.from("fw_homepage_media").upsert({slot_key:slot,image_url:imageUrl,alt_text:alt,updated_by:userData.user.id},{onConflict:"slot_key"});
     if(dbErr){await fwwDb.storage.from("furwikworld-images").remove([path]);throw dbErr}
     const img=document.querySelector('[data-home-image="'+slot+'"]');if(img){img.src=imageUrl;img.alt=alt}
-    $("fww-edit-status").textContent="Готово! Изображение на главной странице заменено.";setTimeout(()=>modal.classList.remove("open"),900);
-   }catch(err){$("fww-edit-status").textContent="Ошибка: "+(err.message||"не удалось сохранить")}
+    $("#fww-edit-status").textContent="Готово! Изображение на главной странице заменено.";setTimeout(()=>modal.classList.remove("open"),900);
+   }catch(err){$("#fww-edit-status").textContent="Ошибка: "+(err.message||"не удалось сохранить")}
    finally{save.disabled=false}
   };
  }
