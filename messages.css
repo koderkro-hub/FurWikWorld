@@ -31,3 +31,6 @@
   .dm-compose button{height:42px;min-height:42px;padding:8px 10px;font-size:11px}
   .dm-welcome{padding:20px 12px}
 }
+
+/* Native hidden state must override button display styles. */
+[hidden]{display:none!important}
