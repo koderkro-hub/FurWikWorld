@@ -170,7 +170,7 @@
   });
   launch.onclick=()=>{
    if(fwwAdmin){document.body.classList.toggle("fww-editing");launch.textContent=document.body.classList.contains("fww-editing")?"✓ Режим редактирования включён":"✎ Редактировать фото";return}
-   resetAdminAuth();authModal.classList.add("open");authEmail.focus();
+   authStatus.textContent="";authEmail.disabled=false;authEmail.value="";sendLink.disabled=false;sendLink.hidden=false;checkAccess.hidden=true;authModal.classList.add("open");authEmail.focus();
   };
   modal.addEventListener("click",e=>{if(e.target===modal)modal.classList.remove("open")});
   document.addEventListener("click",e=>{
