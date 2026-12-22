@@ -227,3 +227,13 @@
 @media (prefers-reduced-motion:reduce){
   .cw-panel,.cw-top nav a,.cw-btn,.cw-text-button,.cw-upload{transition:none!important}
 }
+
+
+/* Keep page links neatly to the left of the account controls on desktop */
+@media(min-width:601px){
+  .cw-top nav{justify-content:flex-end;gap:6px}
+  .cw-top nav .fw-menu-account{
+    margin-left:14px;padding-left:16px;
+    border-left:1px solid #eee3f0;
+  }
+}
