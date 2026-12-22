@@ -177,3 +177,53 @@
   .game-top .fw-game-user{font-size:11px;padding:8px 4px;color:#94849d}
 }
 @media(min-width:601px){.fw-mobile-toggle{display:none!important}}
+
+
+/* Desktop refinement: calmer spacing, clear hierarchy and consistent interactions */
+@media (min-width: 601px){
+  .cw-top{
+    position:sticky;top:0;z-index:40;
+    display:flex;align-items:center;justify-content:space-between;
+    gap:22px;padding:13px clamp(22px,4vw,64px);
+    background:rgba(255,250,253,.92);
+    border-bottom:1px solid #eee3f0;
+    box-shadow:0 6px 24px #8e6e9a0a;
+    backdrop-filter:blur(18px);
+  }
+  .cw-brand{flex:0 0 auto;font-size:19px;letter-spacing:-.35px}
+  .cw-top nav{
+    display:flex;align-items:center;justify-content:center;gap:5px;
+    flex:1;min-width:0;flex-wrap:wrap;
+  }
+  .cw-top nav a{
+    display:inline-flex;align-items:center;gap:5px;
+    padding:9px 12px;border-radius:12px;
+    color:#887b91;font-size:12px;font-weight:700;
+    text-decoration:none;transition:background .2s,color .2s,transform .2s;
+  }
+  .cw-top nav a:hover{background:#f7effa;color:#a46fae;transform:translateY(-1px)}
+  .cw-top nav a.active{background:#f0e7f8;color:#9b6cad}
+  .cw-account{display:flex;align-items:center;justify-content:flex-end;gap:9px;flex:0 0 auto}
+  .cw-shell{width:min(1240px,calc(100% - 48px));padding:30px 0 52px}
+  .cw-hero{padding:clamp(34px,4vw,58px);border-radius:28px;box-shadow:0 16px 42px #b58bb51a}
+  .cw-layout{gap:22px;align-items:start}
+  .cw-main,.cw-side{min-width:0}
+  .cw-panel{box-shadow:0 8px 28px #8e6e8b0b;transition:box-shadow .22s,border-color .22s}
+  .cw-panel:hover{box-shadow:0 12px 34px #8e6e8b12;border-color:#eadbed}
+  .cw-post{padding:20px;border-radius:18px}
+  .cw-post-image{max-height:680px;object-fit:contain;background:#faf7fb;border-radius:14px}
+  .cw-compose textarea{min-height:120px}
+  .cw-btn,.cw-text-button,.cw-upload{transition:transform .18s,box-shadow .18s,background .18s}
+  .cw-btn:hover,.cw-text-button:hover{transform:translateY(-1px)}
+  .cw-btn:active,.cw-text-button:active{transform:translateY(0)}
+  .cw-modal-card{box-shadow:0 24px 80px #49344f30}
+}
+@media (min-width: 601px) and (max-width: 1050px){
+  .cw-top{gap:12px;padding-inline:20px}
+  .cw-top nav{gap:2px}
+  .cw-top nav a{padding:8px 9px;font-size:11px}
+  .cw-shell{width:calc(100% - 36px)}
+}
+@media (prefers-reduced-motion:reduce){
+  .cw-panel,.cw-top nav a,.cw-btn,.cw-text-button,.cw-upload{transition:none!important}
+}
