@@ -155,7 +155,7 @@
   }
   sendLink.onclick=async()=>{
    const email=authEmail.value.trim().toLowerCase();
-   if(!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)){authStatus.textContent="Введи корректный адрес электронной почты.";return}
+   if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){authStatus.textContent="Введи корректный адрес электронной почты.";return}
    sendLink.disabled=true;authStatus.textContent="Отправляю ссылку…";
    try{
     const {error}=await fwwDb.auth.signInWithOtp({email,options:{shouldCreateUser:false}});
