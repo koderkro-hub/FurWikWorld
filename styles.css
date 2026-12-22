@@ -220,3 +220,28 @@ body.fww-editing .fww-image-edit{display:block}
 .hero-art.has-hero-image .hero-art-image{display:block}
 .hero-art.has-hero-image>:not(.hero-art-image):not([data-home-edit]){display:none!important}
 .hero-art [data-home-edit]{z-index:5}
+
+
+/* Subtle fluffy perimeter — decorative edge only, never covers content */
+html::after{
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:30;
+  pointer-events:none;
+  background:
+    repeating-linear-gradient(92deg,transparent 0 8px,#bd91ff20 9px,#bd91ff08 11px,transparent 14px) top/100% 9px no-repeat,
+    repeating-linear-gradient(88deg,transparent 0 9px,#ffad7b1c 10px,#ffad7b08 12px,transparent 15px) bottom/100% 9px no-repeat,
+    repeating-linear-gradient(178deg,transparent 0 8px,#bd91ff20 9px,#bd91ff08 11px,transparent 14px) left/9px 100% no-repeat,
+    repeating-linear-gradient(182deg,transparent 0 9px,#ffad7b1c 10px,#ffad7b08 12px,transparent 15px) right/9px 100% no-repeat,
+    linear-gradient(90deg,#bd91ff16,transparent 18px,transparent calc(100% - 18px),#bd91ff16),
+    linear-gradient(180deg,#ffad7b10,transparent 20px,transparent calc(100% - 20px),#ffad7b10);
+  opacity:.72;
+}
+@media(max-width:600px){
+  html::after{opacity:.48;background-size:100% 6px,100% 6px,6px 100%,6px 100%,14px 100%,100% 14px}
+}
+@media(prefers-reduced-motion:no-preference){
+  html::after{animation:fww-fur-edge-glow 8s ease-in-out infinite alternate}
+  @keyframes fww-fur-edge-glow{from{opacity:.48}to{opacity:.78}}
+}
