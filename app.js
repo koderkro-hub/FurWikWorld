@@ -92,7 +92,7 @@
  }
  async function loadApprovedArticles(){
   if(!window.supabase?.createClient)return;
-  const client=window.supabase.createClient("https://jbxisyyarxdbchxpgkgk.supabase.co","eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImpieGlzeXlhcnhkYmNoeHBna2drIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc4Mzg2NzksImV4cCI6MjExMzQxNDY3OX0.nReQ3rdt8uS7f9H4vrf9Ddu56xHXM70UYaU4SCjQATU");
+  const client=window.supabase.createClient("https://jbxisyyarxdbchxpgkgk.supabase.co","sb_publishable_FZILnG92iL8xGRxgC91dng_8wl59I0E");
   const {data,error}=await client.from("fw_content_drafts").select("slug,category_id,title_ru,title_en,summary_ru,summary_en,body_ru,body_en,sources,reviewed_at,created_at,published_at").eq("status","approved").order("published_at",{ascending:false}).limit(300);
   if(error){console.warn("Approved article feed unavailable",error.message);return}
   const toBlocks=arr=>(Array.isArray(arr)?arr:[]).filter(b=>b&&["h2","p","ul"].includes(b.type)).map(b=>b.type==="ul"?["ul",...(Array.isArray(b.items)?b.items:[]).filter(x=>typeof x==="string").slice(0,30)]:[b.type,typeof b.text==="string"?b.text:""]);
