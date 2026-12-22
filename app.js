@@ -125,7 +125,7 @@
 
  // Homepage image editor: visible only to verified project administrators.
  const FWW_URL="https://jbxisyyarxdbchxpgkgk.supabase.co";
- const FWW_KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJIUzI1NiIsInJlZiI6ImpieGlzeXlhcnhkYmNoeHBna2drIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc4Mzg2NzksImV4cCI6MjExMzQxNDY3OX0.nReQ3rdt8uS7f9H4vrf9Ddu56xHXM70UYaU4SCjQATU";
+ const FWW_KEY="sb_publishable_FZILnG92iL8xGRxgC91dng_8wl59I0E";
  const fwwDb=window.supabase?.createClient?window.supabase.createClient(FWW_URL,FWW_KEY):null;
  let fwwAdmin=false, fwwOverrides={};
  function fwwEditorUi(){
