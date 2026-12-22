@@ -220,30 +220,3 @@ body.fww-editing .fww-image-edit{display:block}
 .hero-art.has-hero-image .hero-art-image{display:block}
 .hero-art.has-hero-image>:not(.hero-art-image):not([data-home-edit]){display:none!important}
 .hero-art [data-home-edit]{z-index:5}
-
-
-
-/* Visible but restrained fluffy frame: stays in the outer 18px only */
-html::after{
-  content:"";
-  position:fixed;
-  inset:0;
-  z-index:999;
-  pointer-events:none;
-  opacity:.9;
-  background:
-    repeating-radial-gradient(ellipse 5px 12px at 8px 0, #bd91ff55 0 45%, transparent 58%) top left/22px 18px repeat-x,
-    repeating-radial-gradient(ellipse 5px 12px at 8px 18px, #ffad7b44 0 45%, transparent 58%) bottom left/22px 18px repeat-x,
-    repeating-radial-gradient(ellipse 12px 5px at 0 8px, #bd91ff55 0 45%, transparent 58%) top left/18px 22px repeat-y,
-    repeating-radial-gradient(ellipse 12px 5px at 18px 8px, #ffad7b44 0 45%, transparent 58%) top right/18px 22px repeat-y,
-    linear-gradient(90deg,#bd91ff2b,transparent 22px,transparent calc(100% - 22px),#bd91ff2b),
-    linear-gradient(180deg,#ffad7b22,transparent 22px,transparent calc(100% - 22px),#ffad7b22);
-  filter:drop-shadow(0 0 5px #bd91ff38);
-}
-@media(max-width:600px){
-  html::after{opacity:.68;background-size:18px 13px,18px 13px,13px 18px,13px 18px,16px 100%,100% 16px}
-}
-@media(prefers-reduced-motion:no-preference){
-  html::after{animation:fww-fur-edge-glow 7s ease-in-out infinite alternate}
-  @keyframes fww-fur-edge-glow{from{opacity:.62}to{opacity:.96}}
-}
