@@ -122,5 +122,72 @@
  $("#searchForm").addEventListener("submit",e=>{e.preventDefault();location.hash="search/"+encodeURIComponent($("#heroSearchInput").value)});
  $("#langToggle").addEventListener("click",()=>setLang(({ru:"en",en:"es",es:"de",de:"ru"})[lang]||"ru"));$("#nextFact").addEventListener("click",()=>{factIndex++;renderHome()});$("#menuToggle").addEventListener("click",()=>$(".desktop-nav").classList.toggle("open"));document.querySelectorAll(".desktop-nav a").forEach(a=>a.addEventListener("click",()=>$(".desktop-nav").classList.remove("open")));
  const heroArt=$(".hero-art");if(heroArt&&window.matchMedia("(pointer:fine)").matches){heroArt.addEventListener("pointermove",e=>{const r=heroArt.getBoundingClientRect();heroArt.style.setProperty("--mouse-x",((e.clientX-r.left)/r.width*100)+"%");heroArt.style.setProperty("--mouse-y",((e.clientY-r.top)/r.height*100)+"%")});heroArt.addEventListener("pointerleave",()=>{heroArt.style.setProperty("--mouse-x","50%");heroArt.style.setProperty("--mouse-y","50%")})}
+
+ // Homepage image editor: visible only to verified project administrators.
+ const FWW_URL="https://jbxisyyarxdbchxpgkgk.supabase.co";
+ const FWW_KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJIUzI1NiIsInJlZiI6ImpieGlzeXlhcnhkYmNoeHBna2drIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc4Mzg2NzksImV4cCI6MjExMzQxNDY3OX0.nReQ3rdt8uS7f9H4vrf9Ddu56xHXM70UYaU4SCjQATU";
+ const fwwDb=window.supabase?.createClient?window.supabase.createClient(FWW_URL,FWW_KEY):null;
+ let fwwAdmin=false, fwwOverrides={};
+ function fwwEditorUi(){
+  if(!fwwDb||document.getElementById("fww-edit-launch"))return;
+  const launch=document.createElement("button");launch.id="fww-edit-launch";launch.type="button";launch.textContent="✎ Редактировать фото";
+  document.body.appendChild(launch);
+  const modal=document.createElement("div");modal.id="fww-edit-modal";modal.className="fww-edit-modal";modal.innerHTML='<div class="fww-edit-dialog" role="dialog" aria-modal="true" aria-labelledby="fww-edit-title"><button class="fww-edit-close" type="button" aria-label="Закрыть">×</button><div class="eyebrow">FURWIKWORLD / IMAGE EDITOR</div><h2 id="fww-edit-title">Изменить изображение</h2><p class="fww-edit-help">Выбери новое фото. Оно заменит изображение в выбранном блоке главной страницы.</p><label>Новое изображение<input id="fww-edit-file" type="file" accept="image/jpeg,image/png,image/webp,image/avif"></label><label>Описание изображения<input id="fww-edit-alt" type="text" maxlength="240" placeholder="Например: фурсьютеры на конвенте"></label><p id="fww-edit-status" role="status"></p><button id="fww-edit-save" class="primary" type="button">Загрузить и заменить</button></div></div>';
+  document.body.appendChild(modal);
+  modal.querySelector(".fww-edit-close").onclick=()=>modal.classList.remove("open");
+  launch.onclick=async()=>{
+   if(!fwwAdmin){
+    const email=prompt("Почта администратора Supabase:");if(!email)return;
+    const password=prompt("Пароль администратора:");if(!password)return;
+    const {error}=await fwwDb.auth.signInWithPassword({email,password});
+    if(error){alert("Не удалось войти: "+error.message);return}
+    const {data, error:roleError}=await fwwDb.from("fw_admins").select("user_id").eq("user_id",(await fwwDb.auth.getUser()).data.user.id).maybeSingle();
+    if(roleError||!data){await fwwDb.auth.signOut();alert("У аккаунта нет прав администратора.");return}
+    fwwAdmin=true;launch.textContent="✓ Режим редактирования включён";document.body.classList.add("fww-editing");decorateHomeImages();
+   }else{document.body.classList.toggle("fww-editing");launch.textContent=document.body.classList.contains("fww-editing")?"✓ Режим редактирования включён":"✎ Редактировать фото"}
+  };
+  modal.addEventListener("click",e=>{if(e.target===modal)modal.classList.remove("open")});
+  document.addEventListener("click",e=>{
+   const edit=e.target.closest("[data-home-edit]");if(!edit)return;
+   const img=document.querySelector('[data-home-image="'+edit.dataset.homeEdit+'"]');if(!img)return;
+   modal.dataset.slot=edit.dataset.homeEdit;modal.dataset.target="";$("fww-edit-alt").value=img.alt||"";$("fww-edit-file").value="";$("fww-edit-status").textContent="";modal.classList.add("open");
+  });
+  $("fww-edit-save").onclick=async()=>{
+   const slot=modal.dataset.slot,file=$("fww-edit-file").files[0],alt=$("fww-edit-alt").value.trim();
+   if(!file||!slot){$("fww-edit-status").textContent="Сначала выбери изображение.";return}
+   if(!["image/jpeg","image/png","image/webp","image/avif"].includes(file.type)||file.size>15*1024*1024){$("fww-edit-status").textContent="Нужен JPG, PNG, WebP или AVIF до 15 МБ.";return}
+   const save=$("fww-edit-save");save.disabled=true;$("fww-edit-status").textContent="Загружаю…";
+   try{
+    const ext=({ "image/jpeg":"jpg","image/png":"png","image/webp":"webp","image/avif":"avif"})[file.type];
+    const path="homepage/"+slot+"/"+crypto.randomUUID()+"."+ext;
+    const {error:upErr}=await fwwDb.storage.from("furwikworld-images").upload(path,file,{contentType:file.type,upsert:false});
+    if(upErr)throw upErr;
+    const imageUrl=fwwDb.storage.from("furwikworld-images").getPublicUrl(path).data.publicUrl;
+    const {data:userData}=await fwwDb.auth.getUser();
+    const {error:dbErr}=await fwwDb.from("fw_homepage_media").upsert({slot_key:slot,image_url:imageUrl,alt_text:alt,updated_by:userData.user.id},{onConflict:"slot_key"});
+    if(dbErr){await fwwDb.storage.from("furwikworld-images").remove([path]);throw dbErr}
+    const img=document.querySelector('[data-home-image="'+slot+'"]');if(img){img.src=imageUrl;img.alt=alt}
+    $("fww-edit-status").textContent="Готово! Изображение на главной странице заменено.";setTimeout(()=>modal.classList.remove("open"),900);
+   }catch(err){$("fww-edit-status").textContent="Ошибка: "+(err.message||"не удалось сохранить")}
+   finally{save.disabled=false}
+  };
+ }
+ function decorateHomeImages(){
+  if(!document.getElementById("home"))return;
+  document.querySelectorAll("[data-home-image]").forEach(img=>{
+   const slot=img.dataset.homeImage,figure=img.closest("figure");if(!figure||figure.querySelector("[data-home-edit]"))return;
+   const b=document.createElement("button");b.type="button";b.className="fww-image-edit";b.dataset.homeEdit=slot;b.textContent="✎ Изменить это фото";figure.appendChild(b);
+  });
+ }
+ async function loadHomepageImages(){
+  if(!fwwDb)return;
+  const {data,error}=await fwwDb.from("fw_homepage_media").select("slot_key,image_url,alt_text");
+  if(error){console.warn("Homepage image overrides unavailable",error.message);return}
+  fwwOverrides=Object.fromEntries((data||[]).map(x=>[x.slot_key,x]));
+  Object.entries(fwwOverrides).forEach(([slot,row])=>{const img=document.querySelector('[data-home-image="'+slot+'"]');if(img){img.src=row.image_url;if(row.alt_text)img.alt=row.alt_text}});
+ }
+ fwwEditorUi();
+ loadHomepageImages().then(decorateHomeImages);
+
  window.addEventListener("hashchange",route);document.documentElement.lang=lang;$("#langToggle").textContent=({ru:"EN",en:"ES",es:"DE",de:"RU"})[lang];renderHome();route();loadApprovedArticles().then(()=>{const current=location.hash.slice(1);if(!current||current==="home")renderHome();else if(current.startsWith("category/"))route()});
 })();
