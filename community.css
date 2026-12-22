@@ -56,3 +56,12 @@
   .cw-hero{padding:19px 15px}
   .cw-panel{padding:12px}
 }
+
+/* Centered framed brand on phones */
+@media(max-width:600px){
+  .cw-top{position:sticky;position:sticky;isolation:isolate;grid-template-columns:1fr;grid-template-rows:auto auto;justify-items:center;padding:9px 10px 7px;gap:8px}
+  .cw-brand{grid-column:1;grid-row:1;justify-self:center;max-width:calc(100% - 104px);padding:7px 17px;border:1px solid #e8d7f0;border-radius:16px;background:linear-gradient(135deg,#fffafd,#f8f0ff);box-shadow:0 3px 12px #b99bc51c,inset 0 0 0 3px #ffffff;outline:1px solid #f5eaf7;outline-offset:2px;font-size:17px;line-height:1.15}
+  .cw-account{position:absolute;right:10px;top:10px;max-width:100px}
+  .cw-account span{display:none}
+  .cw-top nav{grid-column:1;grid-row:2;width:100%;margin-top:2px}
+}
