@@ -161,7 +161,7 @@
     const {error}=await fwwDb.auth.signInWithOtp({email,options:{shouldCreateUser:false}});
     if(error)throw error;
     authEmail.disabled=true;sendLink.hidden=true;checkAccess.hidden=false;authStatus.textContent="Если адрес зарегистрирован, письмо со ссылкой отправлено. Открой письмо и нажми Sign in. Используй тот же браузер, в котором открыт FurWikWorld.";
-   }catch(err){authStatus.textContent="Не удалось отправить ссылку. Проверь адрес и попробуй позже.";sendLink.disabled=false;console.warn("Admin magic-link request failed",err.message)}
+   }catch(err){const detail=String(err?.message||"Неизвестная ошибка");authStatus.textContent="Supabase не отправил ссылку: "+detail.slice(0,220);sendLink.disabled=false;console.warn("Admin magic-link request failed",detail)}
   };
   checkAccess.onclick=checkAdminAccess;
   fwwDb.auth.onAuthStateChange((event,session)=>{
