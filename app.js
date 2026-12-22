@@ -192,7 +192,7 @@
     const {data:userData}=await fwwDb.auth.getUser();
     const {error:dbErr}=await fwwDb.from("fw_homepage_media").upsert({slot_key:slot,image_url:imageUrl,alt_text:alt,updated_by:userData.user.id},{onConflict:"slot_key"});
     if(dbErr){await fwwDb.storage.from("furwikworld-images").remove([path]);throw dbErr}
-    const img=document.querySelector('[data-home-image="'+slot+'"]');if(img){img.src=imageUrl;img.alt=alt}
+    const img=document.querySelector('[data-home-image="'+slot+'"]');if(img){img.src=imageUrl;img.alt=alt;if(slot==="hero-main")img.closest(".hero-art")?.classList.add("has-hero-image")}
     $("#fww-edit-status").textContent="Готово! Изображение на главной странице заменено.";setTimeout(()=>modal.classList.remove("open"),900);
    }catch(err){$("#fww-edit-status").textContent="Ошибка: "+(err.message||"не удалось сохранить")}
    finally{save.disabled=false}
@@ -201,8 +201,8 @@
  function decorateHomeImages(){
   if(!document.getElementById("home"))return;
   document.querySelectorAll("[data-home-image]").forEach(img=>{
-   const slot=img.dataset.homeImage,figure=img.closest("figure");if(!figure||figure.querySelector("[data-home-edit]"))return;
-   const b=document.createElement("button");b.type="button";b.className="fww-image-edit";b.dataset.homeEdit=slot;b.textContent="✎ Изменить это фото";figure.appendChild(b);
+   const slot=img.dataset.homeImage,container=img.closest("figure")||img.closest(".hero-art");if(!container||container.querySelector("[data-home-edit]"))return;
+   const b=document.createElement("button");b.type="button";b.className="fww-image-edit";b.dataset.homeEdit=slot;b.textContent=slot==="hero-main"?"✎ Изменить главную картинку":"✎ Изменить это фото";container.appendChild(b);
   });
  }
  async function loadHomepageImages(){
@@ -210,7 +210,7 @@
   const {data,error}=await fwwDb.from("fw_homepage_media").select("slot_key,image_url,alt_text");
   if(error){console.warn("Homepage image overrides unavailable",error.message);return}
   fwwOverrides=Object.fromEntries((data||[]).map(x=>[x.slot_key,x]));
-  Object.entries(fwwOverrides).forEach(([slot,row])=>{const img=document.querySelector('[data-home-image="'+slot+'"]');if(img){img.src=row.image_url;if(row.alt_text)img.alt=row.alt_text}});
+  Object.entries(fwwOverrides).forEach(([slot,row])=>{const img=document.querySelector('[data-home-image="'+slot+'"]');if(img){img.src=row.image_url;if(row.alt_text)img.alt=row.alt_text;if(slot==="hero-main")img.closest(".hero-art")?.classList.add("has-hero-image")}});
  }
  fwwEditorUi();
  loadHomepageImages().then(decorateHomeImages);
