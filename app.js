@@ -135,39 +135,39 @@
   const modal=document.createElement("div");modal.id="fww-edit-modal";modal.className="fww-edit-modal";modal.innerHTML='<div class="fww-edit-dialog" role="dialog" aria-modal="true" aria-labelledby="fww-edit-title"><button class="fww-edit-close" type="button" aria-label="Закрыть">×</button><div class="eyebrow">FURWIKWORLD / IMAGE EDITOR</div><h2 id="fww-edit-title">Изменить изображение</h2><p class="fww-edit-help">Выбери новое фото. Оно заменит изображение в выбранном блоке главной страницы.</p><label>Новое изображение<input id="fww-edit-file" type="file" accept="image/jpeg,image/png,image/webp,image/avif"></label><label>Описание изображения<input id="fww-edit-alt" type="text" maxlength="240" placeholder="Например: фурсьютеры на конвенте"></label><p id="fww-edit-status" role="status"></p><button id="fww-edit-save" class="primary" type="button">Загрузить и заменить</button></div></div>';
   document.body.appendChild(modal);
   modal.querySelector(".fww-edit-close").onclick=()=>modal.classList.remove("open");
-  const authModal=document.createElement("div");authModal.id="fww-admin-auth";authModal.className="fww-edit-modal";authModal.innerHTML='<div class="fww-edit-dialog" role="dialog" aria-modal="true" aria-labelledby="fww-auth-title"><button class="fww-edit-close" type="button" aria-label="Закрыть">×</button><div class="eyebrow">FURWIKWORLD / ADMIN ACCESS</div><h2 id="fww-auth-title">Вход администратора</h2><p class="fww-edit-help">Подтверди доступ одноразовым кодом, который придёт на почту администратора.</p><label>Электронная почта<input id="fww-auth-email" type="email" autocomplete="email" placeholder="admin@example.com" maxlength="254"></label><label id="fww-auth-code-wrap" hidden>Код из письма<input id="fww-auth-code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="8" placeholder="6-значный код"></label><p id="fww-auth-status" role="status" aria-live="polite"></p><button id="fww-auth-send" class="primary" type="button">Отправить код на почту</button><button id="fww-auth-verify" class="primary" type="button" hidden>Подтвердить код</button><button id="fww-auth-back" class="fww-auth-back" type="button" hidden>Изменить почту</button></div></div>';
+  const authModal=document.createElement("div");authModal.id="fww-admin-auth";authModal.className="fww-edit-modal";authModal.innerHTML='<div class="fww-edit-dialog" role="dialog" aria-modal="true" aria-labelledby="fww-auth-title"><button class="fww-edit-close" type="button" aria-label="Закрыть">×</button><div class="eyebrow">FURWIKWORLD / ADMIN ACCESS</div><h2 id="fww-auth-title">Вход администратора</h2><p class="fww-edit-help">Введи почту администратора. Мы отправим одноразовую ссылку для входа. Открой её в этом же браузере.</p><label>Электронная почта<input id="fww-auth-email" type="email" autocomplete="email" placeholder="admin@example.com" maxlength="254"></label><p id="fww-auth-status" role="status" aria-live="polite"></p><button id="fww-auth-send" class="primary" type="button">Отправить ссылку на почту</button><button id="fww-auth-check" class="primary" type="button" hidden>Я перешёл по ссылке — проверить доступ</button></div></div>';
   document.body.appendChild(authModal);
-  let pendingAdminEmail="";
-  const authStatus=authModal.querySelector("#fww-auth-status"),authEmail=authModal.querySelector("#fww-auth-email"),authCode=authModal.querySelector("#fww-auth-code"),sendCode=authModal.querySelector("#fww-auth-send"),verifyCode=authModal.querySelector("#fww-auth-verify"),backEmail=authModal.querySelector("#fww-auth-back"),codeWrap=authModal.querySelector("#fww-auth-code-wrap");
+  const authStatus=authModal.querySelector("#fww-auth-status"),authEmail=authModal.querySelector("#fww-auth-email"),sendLink=authModal.querySelector("#fww-auth-send"),checkAccess=authModal.querySelector("#fww-auth-check");
   authModal.querySelector(".fww-edit-close").onclick=()=>authModal.classList.remove("open");
   authModal.addEventListener("click",e=>{if(e.target===authModal)authModal.classList.remove("open")});
-  function resetAdminAuth(){pendingAdminEmail="";authEmail.disabled=false;authEmail.value="";authCode.value="";authStatus.textContent="";codeWrap.hidden=true;sendCode.hidden=false;verifyCode.hidden=true;backEmail.hidden=true;sendCode.disabled=false;verifyCode.disabled=false}
-  backEmail.onclick=resetAdminAuth;
-  sendCode.onclick=async()=>{
+  let adminCheckInProgress=false;
+  async function checkAdminAccess(){
+   if(adminCheckInProgress)return false;
+   adminCheckInProgress=true;checkAccess.disabled=true;authStatus.textContent="Проверяю вход…";
+   try{
+    const {data:userData,error:userErr}=await fwwDb.auth.getUser();
+    if(userErr||!userData?.user){authStatus.textContent="Сначала открой ссылку из письма в этом же браузере, затем нажми эту кнопку.";return false;}
+    const {data:role,error:roleError}=await fwwDb.from("fw_admins").select("user_id").eq("user_id",userData.user.id).maybeSingle();
+    if(roleError||!role){await fwwDb.auth.signOut();throw new Error("У этого аккаунта нет прав администратора.");}
+    fwwAdmin=true;launch.textContent="✓ Режим редактирования включён";document.body.classList.add("fww-editing");decorateHomeImages();authModal.classList.remove("open");return true;
+   }catch(err){authStatus.textContent=err.message||"Не удалось проверить права администратора.";return false}
+   finally{adminCheckInProgress=false;checkAccess.disabled=false}
+  }
+  sendLink.onclick=async()=>{
    const email=authEmail.value.trim().toLowerCase();
-   if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){authStatus.textContent="Введи корректный адрес электронной почты.";return}
-   sendCode.disabled=true;authStatus.textContent="Отправляю код…";
+   if(!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)){authStatus.textContent="Введи корректный адрес электронной почты.";return}
+   sendLink.disabled=true;authStatus.textContent="Отправляю ссылку…";
    try{
     const {error}=await fwwDb.auth.signInWithOtp({email,options:{shouldCreateUser:false}});
     if(error)throw error;
-    pendingAdminEmail=email;authEmail.disabled=true;codeWrap.hidden=false;sendCode.hidden=true;verifyCode.hidden=false;backEmail.hidden=false;authStatus.textContent="Если адрес зарегистрирован, на него отправлено письмо с кодом. Проверь также папку «Спам».";
-    authCode.focus();
-   }catch(err){authStatus.textContent="Не удалось отправить код. Проверь почту и попробуй позже.";sendCode.disabled=false;console.warn("Admin OTP request failed",err.message)}
+    authEmail.disabled=true;sendLink.hidden=true;checkAccess.hidden=false;authStatus.textContent="Если адрес зарегистрирован, письмо со ссылкой отправлено. Открой письмо и нажми Sign in. Используй тот же браузер, в котором открыт FurWikWorld.";
+   }catch(err){authStatus.textContent="Не удалось отправить ссылку. Проверь адрес и попробуй позже.";sendLink.disabled=false;console.warn("Admin magic-link request failed",err.message)}
   };
-  verifyCode.onclick=async()=>{
-   const token=authCode.value.replace(/\s/g,"");
-   if(!/^\d{6,8}$/.test(token)){authStatus.textContent="Введи код из письма.";return}
-   verifyCode.disabled=true;authStatus.textContent="Проверяю код…";
-   try{
-    const {error}=await fwwDb.auth.verifyOtp({email:pendingAdminEmail,token,type:"email"});
-    if(error)throw error;
-    const {data:userData,error:userErr}=await fwwDb.auth.getUser();
-    if(userErr||!userData?.user)throw new Error("Не удалось подтвердить аккаунт.");
-    const {data:role,error:roleError}=await fwwDb.from("fw_admins").select("user_id").eq("user_id",userData.user.id).maybeSingle();
-    if(roleError||!role){await fwwDb.auth.signOut();throw new Error("У этого аккаунта нет прав администратора.");}
-    fwwAdmin=true;launch.textContent="✓ Режим редактирования включён";document.body.classList.add("fww-editing");decorateHomeImages();authModal.classList.remove("open");resetAdminAuth();
-   }catch(err){authStatus.textContent=err.message==="Invalid login credentials"?"Код неверный или уже истёк. Запроси новый.":(err.message||"Не удалось проверить код.");verifyCode.disabled=false}
-  };
+  checkAccess.onclick=checkAdminAccess;
+  fwwDb.auth.onAuthStateChange((event,session)=>{
+   if(event==="SIGNED_IN"&&session?.user){setTimeout(()=>{checkAdminAccess()},0)}
+   if(event==="SIGNED_OUT"){fwwAdmin=false;document.body.classList.remove("fww-editing");launch.textContent="✎ Редактировать фото"}
+  });
   launch.onclick=()=>{
    if(fwwAdmin){document.body.classList.toggle("fww-editing");launch.textContent=document.body.classList.contains("fww-editing")?"✓ Режим редактирования включён":"✎ Редактировать фото";return}
    resetAdminAuth();authModal.classList.add("open");authEmail.focus();
