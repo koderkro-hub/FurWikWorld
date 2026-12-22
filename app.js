@@ -165,7 +165,7 @@
   };
   checkAccess.onclick=checkAdminAccess;
   fwwDb.auth.onAuthStateChange((event,session)=>{
-   if(event==="SIGNED_IN"&&session?.user){setTimeout(()=>{checkAdminAccess()},0)}
+   if(event==="SIGNED_IN"&&session?.user){checkAccess.hidden=false;authStatus.textContent="Ссылка подтверждена. Нажми «Я перешёл по ссылке — проверить доступ», чтобы включить редактор."}
    if(event==="SIGNED_OUT"){fwwAdmin=false;document.body.classList.remove("fww-editing");launch.textContent="✎ Редактировать фото"}
   });
   launch.onclick=()=>{
