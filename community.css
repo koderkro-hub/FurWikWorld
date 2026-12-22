@@ -236,3 +236,5 @@
  .cw-top nav{justify-content:flex-start}
  .cw-top nav .fw-menu-account{margin-left:auto;margin-right:0;padding-left:16px;border-left:1px solid #eee3f0}
 }
+/* Respect native hidden state even when component styles set display. */
+[hidden]{display:none!important}
