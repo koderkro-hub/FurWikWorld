@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#fff5fb">
+<title>Мой профиль — FurWikWorld</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="community.css"><link rel="stylesheet" href="profile.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1"></script></head>
+<body>
+<header class="cw-top"><a class="cw-brand" href="index.html">🐾 <span>FurWik<span>World</span></span></a>
+<nav><a href="community.html">Главная</a><a href="members.html">Участники</a><a href="friends.html">Друзья</a><a href="notifications.html">Уведомления</a><a href="messages.html">Сообщения</a><a href="game.html">Игровой уголок</a><a class="active" href="profile.html">Мой профиль</a></nav>
+<div class="cw-account"><span id="profile-user-label">Гость</span><a class="cw-btn cw-btn-soft" href="community.html">В сообщество</a><button id="profile-signout" class="cw-btn cw-btn-soft" hidden>Выйти</button></div></header>
+<main class="cw-shell profile-shell">
+<section class="cw-hero profile-hero"><div><div class="cw-kicker">YOUR LITTLE HOME / PROFILE</div><h1>Твой уголок <em>в стае</em> 🐾</h1><p>Настрой профиль, расскажи о себе и добавь своих фурсон.</p></div><div class="profile-hero-art">🌸🐾</div></section>
+<div id="profile-notice" class="cw-notice" role="status" hidden></div>
+<section id="profile-login" class="cw-panel profile-login" hidden><h2>Сначала загляни в аккаунт</h2><p>Войди или зарегистрируйся в сообществе — и здесь появится твой личный уголок.</p><a class="cw-btn cw-btn-primary" href="community.html">Войти или создать аккаунт</a></section>
+<div id="profile-content" class="profile-columns" hidden>
+<section class="cw-panel profile-card"><div class="cw-kicker">ABOUT YOU</div><h2>Расскажи о себе</h2><form id="profile-form" class="profile-form">
+<div class="profile-avatar-row"><div id="profile-avatar-preview" class="profile-avatar">🐾</div><label class="profile-file">Выбрать аватар<input id="profile-avatar-file" type="file" accept="image/jpeg,image/png,image/webp,image/avif"></label></div>
+<label>Никнейм<input id="profile-username" required minlength="3" maxlength="24" pattern="[A-Za-z0-9_]+" placeholder="my_fursona"></label>
+<label>Отображаемое имя<input id="profile-display" maxlength="48" placeholder="Как тебя называть?"></label>
+<label>О себе<textarea id="profile-bio" maxlength="500" rows="4" placeholder="Что тебе нравится, чем увлекаешься…"></textarea></label>
+<label>Город / страна<input id="profile-location" maxlength="80" placeholder="Необязательно"></label>
+<label>Интересы<input id="profile-interests" maxlength="160" placeholder="рисование, музыка, конвенты"></label>
+<button class="cw-btn cw-btn-primary cw-full" type="submit">Сохранить профиль ✨</button></form></section>
+<section class="cw-panel profile-card"><div class="cw-kicker">YOUR CHARACTERS</div><h2>Мои фурсоны 🐺</h2><p class="profile-hint">Добавь персонажа, которым хочешь делиться с сообществом.</p>
+<form id="fursona-form" class="profile-form"><label>Имя персонажа<input id="fursona-name" maxlength="48" required placeholder="Например, Луна"></label><label>Вид<input id="fursona-species" maxlength="60" placeholder="Лиса, волк, дракон…"></label><label>Описание<textarea id="fursona-desc" rows="3" maxlength="500" placeholder="Характер, история, особенности…"></textarea></label><label>Цвета<input id="fursona-colors" maxlength="120" placeholder="фиолетовый, белый, розовый"></label><button class="cw-btn cw-btn-soft cw-full" type="submit">Добавить фурсону +</button></form>
+<div class="profile-fursonas" id="profile-fursonas"><p class="cw-muted">Загружаем твоих фурсон…</p></div></section>
+</div>
+<footer class="cw-footer"><a href="community.html">← Вернуться в сообщество</a><span>FurWikWorld · Твоё место в стае 🧡</span></footer>
+</main><script src="mobile-nav.js"></script><script src="profile.js"></script></body></html>
