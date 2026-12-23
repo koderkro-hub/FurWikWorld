@@ -646,3 +646,38 @@ body[data-season="autumn"] .seasonal-ribbon{background:linear-gradient(100deg,#3
 .season-theme-control select{max-width:112px;border:0;outline:0;background:transparent;color:inherit;font:600 11px 'DM Sans',sans-serif;cursor:pointer}
 .season-theme-control option{background:#211d2a;color:#fff}
 @media(max-width:800px){.header-actions{gap:7px}.season-theme-control{padding:5px 6px}.season-theme-control select{max-width:82px;font-size:10px}}
+
+
+/* Seasonal decorative layer: pawprints remain in every theme, while each
+   season adds its own subtle floating motif. */
+body::after{
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:-1;
+  pointer-events:none;
+  opacity:.19;
+  background-repeat:repeat;
+  background-size:150px 150px;
+  background-position:22px 18px;
+  transition:opacity .35s ease,filter .35s ease;
+}
+:root[data-season="winter"] body::after{
+  opacity:.23;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='150' viewBox='0 0 150 150'%3E%3Cg fill='none' stroke='%239bdcff' stroke-width='2' stroke-linecap='round' opacity='.8'%3E%3Cpath d='M35 25v26m-11-19 22 12m0-12L24 44m78 38v28m-12-20 24 12m0-12-24 12M42 104v17m-7-12 14 8m0-8-14 8'/%3E%3C/g%3E%3C/svg%3E");
+}
+:root[data-season="spring"] body::after{
+  opacity:.2;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='150' viewBox='0 0 150 150'%3E%3Cg fill='none' stroke='%23f3a8cf' stroke-width='2' opacity='.85'%3E%3Cpath d='M36 30c-10-12-21 2-8 10-13 8-2 22 8 10 10 12 21-2 8-10 13-8 2-22-8-10Z'/%3E%3Ccircle cx='36' cy='40' r='3' fill='%23f6d78d' stroke='none'/%3E%3Cpath d='M105 91c-8-10-18 1-7 8-11 7-1 18 7 8 8 10 18-1 7-8 11-7 1-18-7-8Z'/%3E%3Ccircle cx='105' cy='99' r='3' fill='%23f6d78d' stroke='none'/%3E%3C/g%3E%3C/svg%3E");
+}
+:root[data-season="summer"] body::after{
+  opacity:.19;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='150' viewBox='0 0 150 150'%3E%3Cg fill='none' stroke='%23ffd27c' stroke-width='2' stroke-linecap='round' opacity='.85'%3E%3Ccircle cx='39' cy='39' r='12'/%3E%3Cpath d='M39 18v-7m0 56v-7M18 39h-7m56 0h-7M24 24l-5-5m40 40-5-5m0-30 5-5M19 59l5-5M105 100l3-9 3 9 9 3-9 3-3 9-3-9-9-3Z'/%3E%3C/g%3E%3C/svg%3E");
+}
+:root[data-season="autumn"] body::after{
+  opacity:.22;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='150' viewBox='0 0 150 150'%3E%3Cg fill='%23e99a63' fill-opacity='.72' stroke='%23f5bd82' stroke-width='1.2'%3E%3Cpath d='M34 22c-2 15-19 15-13 31 5 13 22 9 27-2 7-15-9-17-14-29Z'/%3E%3Cpath d='M35 26 29 49m1-11-8-3m10 9 9-6' fill='none'/%3E%3Cpath d='M105 88c-2 15-19 15-13 31 5 13 22 9 27-2 7-15-9-17-14-29Z'/%3E%3Cpath d='m106 92-6 23m1-11-8-3m10 9 9-6' fill='none'/%3E%3C/g%3E%3C/svg%3E");
+}
+@media (max-width:800px),(pointer:coarse){
+  body::after{position:absolute;inset:0;background-attachment:initial;opacity:.14}
+}
