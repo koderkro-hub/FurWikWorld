@@ -569,3 +569,19 @@ html,body{width:100%;max-width:100%;overflow-x:hidden;overscroll-behavior-x:none
 @supports (overflow:clip){html,body{overflow-x:clip}}
 body{min-width:0}
 img,video,canvas,iframe{max-width:100%}
+
+
+/* Mobile: keep the decorative background stationary so it cannot make
+   the whole viewport appear to drift while the user scrolls. */
+@media (max-width: 800px), (pointer: coarse) {
+  body::before {
+    position:absolute;
+    inset:0;
+    width:100%;
+    height:100%;
+    animation:none !important;
+    background-position:0 0,0 0,0 0 !important;
+    transform:none !important;
+    translate:none !important;
+  }
+}
