@@ -59,10 +59,8 @@
  function getCalendarSeason(){const month=new Date().getMonth();return month===11||month<=1?"winter":month>=2&&month<=4?"spring":month>=5&&month<=7?"summer":"autumn"}
  function renderSeasonalRibbon(){
   const hero=document.querySelector("#home");if(!hero)return;
-  const selector=$("#seasonTheme"),saved=localStorage.getItem("fw-season-theme")||"auto";
-  const chosen=["auto","winter","spring","summer","autumn"].includes(saved)?saved:"auto";
-  const season=chosen==="auto"?getCalendarSeason():chosen;
-  if(selector&&selector.value!==chosen)selector.value=chosen;
+  localStorage.removeItem("fw-season-theme");
+  const season=getCalendarSeason();
   const copy={winter:{icon:"❄️",ru:"Зимние открытия",en:"Winter discoveries",es:"Descubrimientos de invierno",de:"Winterliche Entdeckungen"},spring:{icon:"🌸",ru:"Время новых открытий",en:"A season for new discoveries",es:"Tiempo de nuevos descubrimientos",de:"Zeit für neue Entdeckungen"},summer:{icon:"☀️",ru:"Лето творчества и приключений",en:"A summer of creativity and adventure",es:"Un verano de creatividad y aventuras",de:"Ein Sommer voller Kreativität und Abenteuer"},autumn:{icon:"🍂",ru:"Уютный сезон историй",en:"A cozy season for stories",es:"Una temporada acogedora de historias",de:"Eine gemütliche Zeit für Geschichten"}}[season];
   document.body.dataset.season=season;document.documentElement.dataset.season=season;
   const existing=document.querySelector(".seasonal-ribbon");
@@ -175,7 +173,7 @@
   }
  });
  $("#searchForm").addEventListener("submit",e=>{e.preventDefault();location.hash="search/"+encodeURIComponent($("#heroSearchInput").value)});
- $("#langToggle").addEventListener("click",()=>setLang(({ru:"en",en:"es",es:"de",de:"ru"})[lang]||"ru"));$("#seasonTheme")?.addEventListener("change",e=>{const value=e.target.value;localStorage.setItem("fw-season-theme",value);renderSeasonalRibbon()});$("#nextFact").addEventListener("click",()=>{const facts=Array.isArray(D.facts)?D.facts:[];if(facts.length>1){const current=factIndex;factIndex=Math.floor(Math.random()*(facts.length-1));if(factIndex>=current)factIndex++}else factIndex++;renderHome()});$("#menuToggle").addEventListener("click",()=>$(".desktop-nav").classList.toggle("open"));document.querySelectorAll(".desktop-nav a").forEach(a=>a.addEventListener("click",()=>$(".desktop-nav").classList.remove("open")));
+ $("#langToggle").addEventListener("click",()=>setLang(({ru:"en",en:"es",es:"de",de:"ru"})[lang]||"ru"));$("#nextFact").addEventListener("click",()=>{const facts=Array.isArray(D.facts)?D.facts:[];if(facts.length>1){const current=factIndex;factIndex=Math.floor(Math.random()*(facts.length-1));if(factIndex>=current)factIndex++}else factIndex++;renderHome()});$("#menuToggle").addEventListener("click",()=>$(".desktop-nav").classList.toggle("open"));document.querySelectorAll(".desktop-nav a").forEach(a=>a.addEventListener("click",()=>$(".desktop-nav").classList.remove("open")));
  const heroArt=$(".hero-art");if(heroArt&&window.matchMedia("(pointer:fine)").matches){heroArt.addEventListener("pointermove",e=>{const r=heroArt.getBoundingClientRect();heroArt.style.setProperty("--mouse-x",((e.clientX-r.left)/r.width*100)+"%");heroArt.style.setProperty("--mouse-y",((e.clientY-r.top)/r.height*100)+"%")});heroArt.addEventListener("pointerleave",()=>{heroArt.style.setProperty("--mouse-x","50%");heroArt.style.setProperty("--mouse-y","50%")})}
 
  // Encyclopedia accounts and administrator-only homepage editor.
@@ -186,7 +184,7 @@
  function fwwEditorUi(){
   if(!fwwDb||document.getElementById("fww-account-open"))return;
   const headerActions=document.querySelector(".header-actions");
-  const account=document.createElement("button");account.id="fww-account-open";account.type="button";account.className="fww-account-open";account.textContent="Войти / Регистрация";headerActions?.append(account);const themeControl=headerActions?.querySelector(".season-theme-control");if(themeControl){headerActions.appendChild(themeControl);headerActions.appendChild(account);}
+  const account=document.createElement("button");account.id="fww-account-open";account.type="button";account.className="fww-account-open";account.textContent="Войти / Регистрация";headerActions?.append(account);
   const launch=document.createElement("button");launch.id="fww-edit-launch";launch.type="button";launch.textContent="✎ Редактировать фото";
   const modal=document.createElement("div");modal.id="fww-edit-modal";modal.className="fww-edit-modal";modal.innerHTML='<div class="fww-edit-dialog" role="dialog" aria-modal="true" aria-labelledby="fww-edit-title"><button class="fww-edit-close" type="button" aria-label="Закрыть">×</button><div class="eyebrow">FURWIKWORLD / IMAGE EDITOR</div><h2 id="fww-edit-title">Изменить изображение</h2><p class="fww-edit-help">Выбери новое фото. Оно заменит изображение в выбранном блоке главной страницы.</p><label>Новое изображение<input id="fww-edit-file" type="file" accept="image/jpeg,image/png,image/webp,image/avif"></label><label>Описание изображения<input id="fww-edit-alt" type="text" maxlength="240" placeholder="Например: фурсьютеры на конвенте"></label><p id="fww-edit-status" role="status"></p><button id="fww-edit-save" class="primary" type="button">Загрузить и заменить</button></div></div>';
   document.body.appendChild(modal);
