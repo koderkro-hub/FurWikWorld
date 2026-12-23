@@ -10,6 +10,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
+<style>
+.community-gallery-section{margin-top:44px}.community-gallery-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.community-gallery-card{overflow:hidden;border:1px solid #f0e5f2;border-radius:16px;background:#fffafd;box-shadow:0 5px 18px #8e6e9a0b}.community-gallery-card img{display:block;width:100%;height:260px;object-fit:cover;background:#faf6fb}.community-gallery-caption{padding:12px;display:grid;gap:6px}.community-gallery-caption p{margin:0;color:#786b83;font-size:13px;overflow-wrap:anywhere}.community-gallery-caption a{color:#a276b6;font-size:12px;font-weight:800;text-decoration:none}.community-gallery-caption small,.gallery-loading{color:#b0a3b8;font-size:11px}@media(max-width:760px){.community-gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.community-gallery-card img{height:180px}.community-gallery-caption{padding:9px}}@media(max-width:420px){.community-gallery-grid{grid-template-columns:1fr}.community-gallery-card img{height:230px}}
+</style>
 </head>
 <body>
   <div class="ambient ambient-a"></div><div class="ambient ambient-b"></div>
@@ -30,8 +33,12 @@
         <figure class="photo-card"><img data-home-image="gallery-4" src="assets/furwikworld-hero.png" alt="Оригинальная иллюстрация друзей-фурри на конвенте" loading="lazy"><figcaption><strong>FurWikWorld — community art</strong><span>Оригинальная иллюстрация, созданная для проекта · 2026</span></figcaption></figure>
       </div>
     </section>
+    <section class="section community-gallery-section" id="community-gallery">
+      <div class="section-heading"><div><div class="eyebrow">CREATIVE CORNER / COMMUNITY</div><h2>Галерея участников</h2><p class="section-subtitle">Рисунки, фурсоны и фотографии, которыми поделились участники FurWikWorld.</p></div></div>
+      <div id="community-gallery-grid" class="community-gallery-grid"><p class="gallery-loading">Загружаем работы участников…</p></div>
+    </section>
   </main>
   <footer><a class="footer-brand" href="index.html">FurWikWorld<span>.</span></a><span>Галерея FurWikWorld · Visual archive</span><a href="community.html">Галерея сообщества ↗</a><a href="index.html">← На главную</a></footer>
-  <script src="data.js"></script><script src="app.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1"></script><script src="data.js"></script><script src="app.js"></script><script src="community-gallery.js"></script>
 </body>
 </html>
