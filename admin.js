@@ -147,8 +147,20 @@
   }
   async function reviewDraft(id,status){
     if(!confirm(status==="approved"?"Опубликовать? Проверь текст и источники.":"Отклонить черновик?"))return;
+    let publishedDraft=null;
+    if(status==="approved"){
+      const {data,error:readError}=await db.from("fw_content_drafts").select("title_ru,slug").eq("id",id).maybeSingle();
+      if(readError){alert("Не удалось получить данные статьи: "+errorText(readError));return}
+      publishedDraft=data;
+    }
     const {error}=await db.from("fw_content_drafts").update({status,reviewed_at:new Date().toISOString(),reviewed_by:currentUser.id,published_at:status==="approved"?new Date().toISOString():null}).eq("id",id).eq("status","pending");
-    if(error){alert(errorText(error));return} await loadDrafts();
+    if(error){alert(errorText(error));return}
+    await loadDrafts();
+    if(status==="approved"&&publishedDraft?.slug){
+      const articleUrl="https://furwikfur.vercel.app/#article/"+encodeURIComponent(publishedDraft.slug);
+      const {error:notifyError}=await db.functions.invoke("fw-telegram-notify",{body:{title_ru:publishedDraft.title_ru,url:articleUrl}});
+      if(notifyError)alert("Статья опубликована, но уведомление в Telegram не отправлено. Проверь секреты бота в Supabase. Ошибка: "+errorText(notifyError));
+    }
   }
   $("refreshDraftsBtn").addEventListener("click",loadDrafts);
   $("generateBtn").addEventListener("click",async()=>{
