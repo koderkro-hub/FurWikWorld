@@ -585,3 +585,37 @@ img,video,canvas,iframe{max-width:100%}
     translate:none !important;
   }
 }
+
+
+/* Hard-lock the mobile document to vertical panning only.
+   The page itself must never be draggable left/right. */
+@media (max-width: 800px), (pointer: coarse) {
+  html {
+    width:100%;
+    max-width:100%;
+    overflow-x:clip !important;
+    overscroll-behavior-x:none !important;
+    touch-action:pan-y pinch-zoom;
+  }
+  body {
+    position:relative;
+    width:100%;
+    min-width:0;
+    max-width:100%;
+    margin-inline:0;
+    overflow-x:clip !important;
+    overscroll-behavior-x:none !important;
+    touch-action:pan-y pinch-zoom;
+  }
+  #app {
+    width:100%;
+    min-width:0;
+    max-width:100%;
+    overflow-x:clip;
+  }
+  .topbar, .hero, .stats-strip, .section, .view-wrap, footer {
+    min-width:0;
+    max-width:100%;
+  }
+  .topbar {width:100%; overflow-x:clip}
+}
