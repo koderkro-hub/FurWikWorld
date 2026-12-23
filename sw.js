@@ -1,4 +1,4 @@
-const CACHE='furwikworld-shell-v1';
+const CACHE='furwikworld-shell-v2';
 const SHELL=['/','/index.html','/install.html','/community.html','/gallery.html','/friends.html','/game.html','/members.html','/messages.html','/notifications.html','/profile.html','/styles.css','/community.css','/friends.css','/game.css','/messages.css','/profile.css','/app.js','/data.js','/community.js','/community-gallery.js','/friends.js','/game.js','/members.js','/messages.js','/notifications.js','/profile.js','/mobile-nav.js','/media-viewer.js','/manifest.webmanifest','/assets/fww-app-icon.svg'];
 self.addEventListener('install',event=>{event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(SHELL.map(path=>new Request(path,{cache:'reload'})).filter(Boolean)).catch(()=>{})).then(()=>self.skipWaiting()));});
 self.addEventListener('activate',event=>{event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key!==CACHE).map(key=>caches.delete(key)))).then(()=>self.clients.claim()));});
