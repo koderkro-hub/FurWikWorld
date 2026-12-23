@@ -619,3 +619,13 @@ img,video,canvas,iframe{max-width:100%}
   }
   .topbar {width:100%; overflow-x:clip}
 }
+
+
+/* Seasonal homepage accent — changes automatically with the calendar. */
+.seasonal-ribbon{max-width:var(--max);margin:0 auto 12px;padding:12px 18px;display:flex;align-items:center;justify-content:center;gap:10px;border:1px solid #ffffff1c;border-radius:14px;background:linear-gradient(100deg,#282238,#25202c);color:#e9dff5;font-size:12px;font-weight:700;letter-spacing:.3px}
+.seasonal-icon{font-size:17px}.seasonal-sparkle{color:var(--orange);font-size:13px}
+body[data-season="winter"] .seasonal-ribbon{background:linear-gradient(100deg,#202d42,#282238);border-color:#9dc9f044}
+body[data-season="spring"] .seasonal-ribbon{background:linear-gradient(100deg,#29352f,#292338);border-color:#a9e7c044}
+body[data-season="summer"] .seasonal-ribbon{background:linear-gradient(100deg,#3b3026,#292338);border-color:#ffd18a44}
+body[data-season="autumn"] .seasonal-ribbon{background:linear-gradient(100deg,#3b2b27,#292338);border-color:#f2a47744}
+@media(max-width:800px){.seasonal-ribbon{margin:0 16px 10px;padding:10px 12px;font-size:11px}}
