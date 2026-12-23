@@ -271,7 +271,7 @@
   verifyAdmin();
  }
  function decorateHomeImages(){
-  if(!document.getElementById("home"))return;
+  if(!fwwAdmin||!document.getElementById("home"))return;
   document.querySelectorAll("[data-home-image]").forEach(img=>{
    const slot=img.dataset.homeImage,container=img.closest("figure")||img.closest(".hero-art");if(!container||container.querySelector("[data-home-edit]"))return;
    const b=document.createElement("button");b.type="button";b.className="fww-image-edit";b.dataset.homeEdit=slot;b.textContent=slot==="hero-main"?"✎ Изменить главную картинку":"✎ Изменить это фото";container.appendChild(b);
