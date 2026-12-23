@@ -67,19 +67,12 @@ input,select,textarea{cursor:text}
 @media(prefers-reduced-motion:reduce){.hero-art,.feature-card,.category-card,.result-card,.photo-card{transition:none!important}.hero-art:hover,.feature-card:hover,.category-card:hover,.result-card:hover,.photo-card:hover{transform:none}}
 
 
-/* FurWikWorld animated furry pointer */
-@media (pointer:fine){
-  html,body,body *{cursor:none!important}
-  input,textarea,[contenteditable="true"]{cursor:text!important}
-  #fww-paw-cursor{position:fixed;left:0;top:0;width:36px;height:36px;z-index:2147483647;pointer-events:none;opacity:0;translate:-7px -7px;rotate:-12deg;filter:drop-shadow(0 2px 4px #0009);transition:opacity .12s ease,rotate .18s ease,scale .18s ease}
-  #fww-paw-cursor.visible{opacity:1}
-  #fww-paw-cursor svg{display:block;width:100%;height:100%;animation:fww-paw-float .9s ease-in-out infinite}
-  #fww-paw-cursor.is-link{rotate:12deg;scale:1.18;filter:drop-shadow(0 0 7px #d9a8ff)}
-  #fww-paw-cursor.pressed{scale:.82}
-  #fww-paw-cursor.is-text{opacity:0}
-  @keyframes fww-paw-float{0%,100%{translate:0 0}50%{translate:0 -3px}}
-}
-@media (pointer:coarse){#fww-paw-cursor{display:none!important}}
+/* Keep the native pointer visible above decorative background layers.
+   Decorative pseudo-elements must never replace or obscure the system cursor. */
+html,body,body *{cursor:auto}
+a,button,[role="button"]{cursor:pointer}
+input,textarea,[contenteditable="true"]{cursor:text}
+#fww-paw-cursor{display:none!important;pointer-events:none!important}
 
 
 /* Animated furry-night atmosphere: drifting pawprints and soft aurora */
