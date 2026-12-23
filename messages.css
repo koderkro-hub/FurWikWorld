@@ -34,3 +34,14 @@
 
 /* Native hidden state must override button display styles. */
 [hidden]{display:none!important}
+
+
+/* Prevent horizontal page movement on narrow screens. */
+html,body{width:100%;max-width:100%;overflow-x:hidden;overscroll-behavior-x:none}
+@supports (overflow:clip){html,body{overflow-x:clip}}
+body{min-width:0}
+.dm-page,.dm-shell,.dm-heading,.dm-window,.dm-chat,.dm-active{min-width:0;max-width:100%}
+@media(max-width:700px){
+ .dm-list{flex-wrap:wrap;overflow-x:hidden;overflow-y:auto;max-width:100%}
+ .dm-contact{flex:0 1 76px;max-width:calc(50% - 4px)}
+}
