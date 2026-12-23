@@ -629,3 +629,20 @@ body[data-season="spring"] .seasonal-ribbon{background:linear-gradient(100deg,#2
 body[data-season="summer"] .seasonal-ribbon{background:linear-gradient(100deg,#3b3026,#292338);border-color:#ffd18a44}
 body[data-season="autumn"] .seasonal-ribbon{background:linear-gradient(100deg,#3b2b27,#292338);border-color:#f2a47744}
 @media(max-width:800px){.seasonal-ribbon{margin:0 16px 10px;padding:10px 12px;font-size:11px}}
+
+
+/* Four complete seasonal palettes for the encyclopedia homepage. */
+:root[data-season="winter"]{--bg:#101a29;--panel:#172638;--panel2:#203449;--text:#edf7ff;--muted:#a9c1d4;--line:#b9e4ff20;--orange:#8fd8f5;--purple:#a8baff;--mint:#a4eadb;color-scheme:dark}
+:root[data-season="spring"]{--bg:#171b20;--panel:#202a28;--panel2:#293632;--text:#f1f8f0;--muted:#b1c5b4;--line:#c8f0d51f;--orange:#f2a8c8;--purple:#c2a7f2;--mint:#a6e5b7;color-scheme:dark}
+:root[data-season="summer"]{--bg:#201a18;--panel:#2b231f;--panel2:#382b24;--text:#fff5e8;--muted:#d0bca6;--line:#ffe0b51f;--orange:#ffc06e;--purple:#d2a3e8;--mint:#a9dfbd;color-scheme:dark}
+:root[data-season="autumn"]{--bg:#211916;--panel:#2c211d;--panel2:#382923;--text:#fff1e7;--muted:#cbb2a3;--line:#f2c4a31f;--orange:#f29a68;--purple:#c39acb;--mint:#b8d1a0;color-scheme:dark}
+:root[data-season] body{background:var(--bg);color:var(--text);transition:background .45s ease,color .45s ease}
+:root[data-season] .topbar{background:color-mix(in srgb,var(--bg) 92%,transparent)}
+:root[data-season] .hero-search,:root[data-season] .view-toolbar input,:root[data-season] .view-toolbar select{background:var(--panel)}
+:root[data-season] .feature-card,:root[data-season] .category-card,:root[data-season] .result-card{background:linear-gradient(145deg,var(--panel2),var(--panel))}
+:root[data-season] .discovery-card{background:linear-gradient(145deg,var(--panel2),var(--panel))}
+:root[data-season] .fact-band{background:linear-gradient(100deg,var(--panel2),var(--panel) 65%);border-color:color-mix(in srgb,var(--orange) 35%,transparent)}
+.season-theme-control{display:flex;align-items:center;gap:5px;padding:5px 8px;border:1px solid #ffffff25;border-radius:9px;background:#ffffff08;color:var(--text);font-size:12px}
+.season-theme-control select{max-width:112px;border:0;outline:0;background:transparent;color:inherit;font:600 11px 'DM Sans',sans-serif;cursor:pointer}
+.season-theme-control option{background:#211d2a;color:#fff}
+@media(max-width:800px){.header-actions{gap:7px}.season-theme-control{padding:5px 6px}.season-theme-control select{max-width:82px;font-size:10px}}
