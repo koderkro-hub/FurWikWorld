@@ -62,24 +62,56 @@
   const button = document.getElementById('installButton');
   const note = document.getElementById('installNote');
   const standalone = () => window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
-  if (standalone()) { button.textContent = 'Приложение уже установлено ✓'; button.disabled = true; button.style.opacity = '.7'; note.textContent = 'FurWikWorld уже установлен на этом устройстве.'; }
-  window.addEventListener('beforeinstallprompt', event => { event.preventDefault(); installPrompt = event; });
+  const setInstalled = () => {
+    button.textContent = 'Приложение установлено ✓';
+    button.disabled = true;
+    button.style.opacity = '.7';
+    note.textContent = 'FurWikWorld уже установлен на этом устройстве.';
+  };
+  if (standalone()) setInstalled();
+
+  window.addEventListener('beforeinstallprompt', event => {
+    event.preventDefault();
+    installPrompt = event;
+    button.disabled = false;
+    button.textContent = '↓ Установить приложение';
+    note.textContent = 'Устройство поддерживает быструю установку — нажми кнопку.';
+  });
+
   button.addEventListener('click', async () => {
-    if (standalone()) return;
+    if (standalone()) return setInstalled();
     if (installPrompt) {
-      installPrompt.prompt();
-      const choice = await installPrompt.userChoice;
-      note.textContent = choice.outcome === 'accepted' ? 'Отлично! Заверши установку в появившемся окне.' : 'Установку можно начать позже — инструкция остаётся на этой странице.';
+      const promptEvent = installPrompt;
       installPrompt = null;
+      try {
+        await promptEvent.prompt();
+        const choice = await promptEvent.userChoice;
+        if (choice.outcome === 'accepted') {
+          note.textContent = 'Запрос на установку принят. Следуй подсказке браузера.';
+        } else {
+          note.textContent = 'Установка отменена. Её можно запустить позже из меню браузера.';
+        }
+      } catch (error) {
+        note.textContent = 'Браузер не открыл окно установки. Открой меню браузера и выбери «Установить приложение».';
+      }
       return;
     }
     const ua = navigator.userAgent;
-    if (/android/i.test(ua)) note.textContent = 'В Chrome нажми ⋮ в правом верхнем углу → «Установить приложение» или «Добавить на главный экран».';
-    else if (/iphone|ipad|ipod/i.test(ua)) note.textContent = 'В Safari нажми «Поделиться» → «На экран Домой» → «Добавить».';
-    else note.textContent = 'В меню Chrome или Edge найди «Установить FurWikWorld» или значок установки в адресной строке.';
+    if (/android/i.test(ua)) {
+      note.textContent = 'Чтобы установить: открой меню Chrome ⋮ → «Установить приложение» (или «Добавить на главный экран»). Если пункта нет, открой сайт именно в Chrome, а не во встроенном браузере.';
+    } else if (/iphone|ipad|ipod/i.test(ua)) {
+      note.textContent = 'На iPhone установка запускается вручную: открой эту страницу в Safari → «Поделиться» → «На экран Домой» → «Добавить».';
+    } else {
+      note.textContent = 'Открой меню Chrome или Edge (⋮) и выбери «Установить FurWikWorld» либо нажми значок установки справа в адресной строке.';
+    }
   });
-  window.addEventListener('appinstalled', () => { button.textContent = 'Приложение установлено ✓'; button.disabled = true; note.textContent = 'FurWikWorld добавлен на устройство.'; });
-  if ('serviceWorker' in navigator && location.protocol === 'https:') window.addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {}));
+
+  window.addEventListener('appinstalled', setInstalled);
+  if ('serviceWorker' in navigator && location.protocol === 'https:') {
+    window.addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {
+      note.textContent = 'Страница установки открыта, но офлайн-компонент не загрузился. Установку можно выполнить через меню браузера.';
+    }));
+  }
 })();
 </script>
 </body>
