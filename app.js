@@ -161,71 +161,104 @@
  $("#langToggle").addEventListener("click",()=>setLang(({ru:"en",en:"es",es:"de",de:"ru"})[lang]||"ru"));$("#nextFact").addEventListener("click",()=>{factIndex++;renderHome()});$("#menuToggle").addEventListener("click",()=>$(".desktop-nav").classList.toggle("open"));document.querySelectorAll(".desktop-nav a").forEach(a=>a.addEventListener("click",()=>$(".desktop-nav").classList.remove("open")));
  const heroArt=$(".hero-art");if(heroArt&&window.matchMedia("(pointer:fine)").matches){heroArt.addEventListener("pointermove",e=>{const r=heroArt.getBoundingClientRect();heroArt.style.setProperty("--mouse-x",((e.clientX-r.left)/r.width*100)+"%");heroArt.style.setProperty("--mouse-y",((e.clientY-r.top)/r.height*100)+"%")});heroArt.addEventListener("pointerleave",()=>{heroArt.style.setProperty("--mouse-x","50%");heroArt.style.setProperty("--mouse-y","50%")})}
 
- // Homepage image editor: visible only to verified project administrators.
+ // Encyclopedia accounts and administrator-only homepage editor.
  const FWW_URL="https://jbxisyyarxdbchxpgkgk.supabase.co";
  const FWW_KEY="sb_publishable_FZILnG92iL8xGRxgC91dng_8wl59I0E";
  const fwwDb=window.supabase?.createClient?window.supabase.createClient(FWW_URL,FWW_KEY):null;
- let fwwAdmin=false, fwwOverrides={};
+ let fwwAdmin=false, fwwOverrides={}, fwwUser=null;
  function fwwEditorUi(){
-  if(!fwwDb||document.getElementById("fww-edit-launch"))return;
+  if(!fwwDb||document.getElementById("fww-account-open"))return;
+  const headerActions=document.querySelector(".header-actions");
+  const account=document.createElement("button");account.id="fww-account-open";account.type="button";account.className="fww-account-open";account.textContent="Войти / Регистрация";headerActions?.prepend(account);
   const launch=document.createElement("button");launch.id="fww-edit-launch";launch.type="button";launch.textContent="✎ Редактировать фото";
-  document.body.appendChild(launch);
   const modal=document.createElement("div");modal.id="fww-edit-modal";modal.className="fww-edit-modal";modal.innerHTML='<div class="fww-edit-dialog" role="dialog" aria-modal="true" aria-labelledby="fww-edit-title"><button class="fww-edit-close" type="button" aria-label="Закрыть">×</button><div class="eyebrow">FURWIKWORLD / IMAGE EDITOR</div><h2 id="fww-edit-title">Изменить изображение</h2><p class="fww-edit-help">Выбери новое фото. Оно заменит изображение в выбранном блоке главной страницы.</p><label>Новое изображение<input id="fww-edit-file" type="file" accept="image/jpeg,image/png,image/webp,image/avif"></label><label>Описание изображения<input id="fww-edit-alt" type="text" maxlength="240" placeholder="Например: фурсьютеры на конвенте"></label><p id="fww-edit-status" role="status"></p><button id="fww-edit-save" class="primary" type="button">Загрузить и заменить</button></div></div>';
   document.body.appendChild(modal);
-  modal.querySelector(".fww-edit-close").onclick=()=>modal.classList.remove("open");
-  const authModal=document.createElement("div");authModal.id="fww-admin-auth";authModal.className="fww-edit-modal";authModal.innerHTML='<div class="fww-edit-dialog" role="dialog" aria-modal="true" aria-labelledby="fww-auth-title"><button class="fww-edit-close" type="button" aria-label="Закрыть">×</button><div class="eyebrow">FURWIKWORLD / ADMIN ACCESS</div><h2 id="fww-auth-title">Вход администратора</h2><p class="fww-edit-help">Введи почту администратора. Мы отправим одноразовую ссылку для входа. Открой её в этом же браузере.</p><label>Электронная почта<input id="fww-auth-email" type="email" autocomplete="email" placeholder="admin@example.com" maxlength="254"></label><p id="fww-auth-status" role="status" aria-live="polite"></p><button id="fww-auth-send" class="primary" type="button">Отправить ссылку на почту</button><button id="fww-auth-check" class="primary" type="button" hidden>Я перешёл по ссылке — проверить доступ</button></div></div>';
+  const authModal=document.createElement("div");authModal.id="fww-account-modal";authModal.className="fww-edit-modal";authModal.innerHTML='<div class="fww-edit-dialog" role="dialog" aria-modal="true" aria-labelledby="fww-account-title"><button class="fww-edit-close" type="button" aria-label="Закрыть">×</button><div class="eyebrow">FURWIKWORLD / ACCOUNT</div><h2 id="fww-account-title">Твой аккаунт энциклопедии</h2><p class="fww-edit-help">Создай аккаунт или войди. Редактирование фотографий доступно только подтверждённым администраторам.</p><div class="fww-auth-tabs"><button type="button" data-auth-mode="signup" class="active">Регистрация</button><button type="button" data-auth-mode="signin">Вход</button></div><label>Электронная почта<input id="fww-auth-email" type="email" autocomplete="email" placeholder="you@example.com" maxlength="254" required></label><label>Пароль<input id="fww-auth-password" type="password" autocomplete="new-password" minlength="8" placeholder="Не менее 8 символов" required></label><p id="fww-auth-status" role="status" aria-live="polite"></p><button id="fww-auth-submit" class="primary" type="button">Создать аккаунт</button><button id="fww-auth-magic" class="fww-auth-secondary" type="button">Получить ссылку для входа на почту</button><button id="fww-auth-signout" class="fww-auth-secondary" type="button" hidden>Выйти из аккаунта</button></div></div>';
   document.body.appendChild(authModal);
-  const authStatus=authModal.querySelector("#fww-auth-status"),authEmail=authModal.querySelector("#fww-auth-email"),sendLink=authModal.querySelector("#fww-auth-send"),checkAccess=authModal.querySelector("#fww-auth-check");
+  const authStatus=authModal.querySelector("#fww-auth-status"),authEmail=authModal.querySelector("#fww-auth-email"),authPassword=authModal.querySelector("#fww-auth-password"),authSubmit=authModal.querySelector("#fww-auth-submit"),magic=authModal.querySelector("#fww-auth-magic"),signout=authModal.querySelector("#fww-auth-signout");
+  let authMode="signup",checking=false;
+  const setAuthMode=mode=>{authMode=mode;authModal.querySelectorAll("[data-auth-mode]").forEach(b=>b.classList.toggle("active",b.dataset.authMode===mode));authSubmit.textContent=mode==="signup"?"Создать аккаунт":"Войти";authPassword.autocomplete=mode==="signup"?"new-password":"current-password";authStatus.textContent="";};
+  authModal.querySelectorAll("[data-auth-mode]").forEach(b=>b.onclick=()=>setAuthMode(b.dataset.authMode));
   authModal.querySelector(".fww-edit-close").onclick=()=>authModal.classList.remove("open");
   authModal.addEventListener("click",e=>{if(e.target===authModal)authModal.classList.remove("open")});
-  let adminCheckInProgress=false;
-  async function checkAdminAccess(){
-   if(adminCheckInProgress)return false;
-   adminCheckInProgress=true;checkAccess.disabled=true;authStatus.textContent="Проверяю вход…";
-   try{
-    const {data:userData,error:userErr}=await fwwDb.auth.getUser();
-    if(userErr||!userData?.user){authStatus.textContent="Сначала открой ссылку из письма в этом же браузере, затем нажми эту кнопку.";return false;}
-    const {data:role,error:roleError}=await fwwDb.from("fw_admins").select("user_id").eq("user_id",userData.user.id).maybeSingle();
-    if(roleError||!role){await fwwDb.auth.signOut();throw new Error("У этого аккаунта нет прав администратора.");}
-    fwwAdmin=true;launch.textContent="✓ Режим редактирования включён";document.body.classList.add("fww-editing");decorateHomeImages();authModal.classList.remove("open");return true;
-   }catch(err){authStatus.textContent=err.message||"Не удалось проверить права администратора.";return false}
-   finally{adminCheckInProgress=false;checkAccess.disabled=false}
+  modal.querySelector(".fww-edit-close").onclick=()=>modal.classList.remove("open");
+  function updateAccountUi(){
+   account.textContent=fwwUser?(fwwUser.email||"Мой аккаунт"):"Войти / Регистрация";
+   signout.hidden=!fwwUser;
+   authEmail.value=fwwUser?.email||"";
+   authEmail.disabled=!!fwwUser;authPassword.hidden=!!fwwUser;
+   authModal.querySelector('label:has(#fww-auth-password)').hidden=!!fwwUser;
+   authSubmit.hidden=!!fwwUser;magic.hidden=!!fwwUser;
+   if(fwwUser)authStatus.textContent=fwwAdmin?"Вход выполнен. Права администратора подтверждены. 🐾":"Ты вошёл. Аккаунт не имеет прав редактирования.";
   }
-  sendLink.onclick=async()=>{
+  async function verifyAdmin(){
+   if(checking)return;checking=true;
+   try{
+    const {data,error}=await fwwDb.auth.getUser();
+    const user=data?.user||null;fwwUser=user;
+    if(!user){fwwAdmin=false;launch.remove();document.body.classList.remove("fww-editing");updateAccountUi();return false;}
+    let allowed=false;
+    if(user.email_confirmed_at){
+     const {data:role,error:roleError}=await fwwDb.from("fw_admins").select("user_id").eq("user_id",user.id).maybeSingle();
+     allowed=!roleError&&!!role;
+    }
+    fwwAdmin=allowed;
+    if(allowed){
+     if(!launch.isConnected)document.body.appendChild(launch);
+     decorateHomeImages();
+    }else{
+     launch.remove();document.body.classList.remove("fww-editing");
+    }
+    updateAccountUi();return allowed;
+   }catch(err){console.warn("FurWikWorld account check failed",err);fwwAdmin=false;launch.remove();document.body.classList.remove("fww-editing");updateAccountUi();return false}
+   finally{checking=false}
+  }
+  authSubmit.onclick=async()=>{
+   const email=authEmail.value.trim().toLowerCase(),password=authPassword.value;
+   if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){authStatus.textContent="Введи корректный адрес электронной почты.";return}
+   if(password.length<8){authStatus.textContent="Пароль должен содержать не менее 8 символов.";return}
+   authSubmit.disabled=true;authStatus.textContent=authMode==="signup"?"Создаём аккаунт…":"Выполняем вход…";
+   try{
+    if(authMode==="signup"){
+     const {data,error}=await fwwDb.auth.signUp({email,password,options:{emailRedirectTo:location.origin+location.pathname}});
+     if(error)throw error;
+     if(data.session){await verifyAdmin();authModal.classList.remove("open");authStatus.textContent="Аккаунт создан. Добро пожаловать!";}
+     else{authStatus.textContent="Почти готово! Проверь почту и перейди по ссылке подтверждения, затем вернись сюда и войди.";}
+    }else{
+     const {error}=await fwwDb.auth.signInWithPassword({email,password});if(error)throw error;
+     await verifyAdmin();authModal.classList.remove("open");
+    }
+   }catch(err){authStatus.textContent=err.message||"Не удалось выполнить действие."}
+   finally{authSubmit.disabled=false}
+  };
+  magic.onclick=async()=>{
    const email=authEmail.value.trim().toLowerCase();
    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){authStatus.textContent="Введи корректный адрес электронной почты.";return}
-   sendLink.disabled=true;authStatus.textContent="Отправляю ссылку…";
-   try{
-    const {error}=await fwwDb.auth.signInWithOtp({email,options:{shouldCreateUser:false}});
-    if(error)throw error;
-    authEmail.disabled=true;sendLink.hidden=true;checkAccess.hidden=false;authStatus.textContent="Если адрес зарегистрирован, письмо со ссылкой отправлено. Открой письмо и нажми Sign in. Используй тот же браузер, в котором открыт FurWikWorld.";
-   }catch(err){const detail=String(err?.message||"Неизвестная ошибка");authStatus.textContent="Supabase не отправил ссылку: "+detail.slice(0,220);sendLink.disabled=false;console.warn("Admin magic-link request failed",detail)}
+   magic.disabled=true;authStatus.textContent="Отправляем ссылку…";
+   try{const {error}=await fwwDb.auth.signInWithOtp({email,options:{shouldCreateUser:false,emailRedirectTo:location.origin+location.pathname}});if(error)throw error;authStatus.textContent="Если аккаунт существует, ссылка для входа отправлена. Открой письмо в этом браузере."}
+   catch(err){authStatus.textContent=err.message||"Не удалось отправить письмо."}
+   finally{magic.disabled=false}
   };
-  checkAccess.onclick=checkAdminAccess;
-  fwwDb.auth.onAuthStateChange((event,session)=>{
-   if(event==="SIGNED_IN"&&session?.user){checkAccess.hidden=false;authStatus.textContent="Ссылка подтверждена. Нажми «Я перешёл по ссылке — проверить доступ», чтобы включить редактор."}
-   if(event==="SIGNED_OUT"){fwwAdmin=false;document.body.classList.remove("fww-editing");launch.textContent="✎ Редактировать фото"}
-  });
-  launch.onclick=()=>{
-   if(fwwAdmin){document.body.classList.toggle("fww-editing");launch.textContent=document.body.classList.contains("fww-editing")?"✓ Режим редактирования включён":"✎ Редактировать фото";return}
-   authStatus.textContent="";authEmail.disabled=false;authEmail.value="";sendLink.disabled=false;sendLink.hidden=false;checkAccess.hidden=true;authModal.classList.add("open");authEmail.focus();
-  };
+  signout.onclick=async()=>{const {error}=await fwwDb.auth.signOut();if(error){authStatus.textContent=error.message;return}fwwUser=null;fwwAdmin=false;launch.remove();document.body.classList.remove("fww-editing");updateAccountUi();authModal.classList.remove("open")};
+  account.onclick=()=>{authModal.classList.add("open");if(fwwUser)updateAccountUi();else{setAuthMode("signup");authEmail.disabled=false;authPassword.hidden=false;authModal.querySelector('label:has(#fww-auth-password)').hidden=false;authSubmit.hidden=false;magic.hidden=false;}};
+  fwwDb.auth.onAuthStateChange((event)=>{if(event==="SIGNED_IN"||event==="TOKEN_REFRESHED")setTimeout(verifyAdmin,0);if(event==="SIGNED_OUT"){fwwUser=null;fwwAdmin=false;launch.remove();document.body.classList.remove("fww-editing");updateAccountUi()}});
+  launch.onclick=()=>{if(!fwwAdmin)return;document.body.classList.toggle("fww-editing");launch.textContent=document.body.classList.contains("fww-editing")?"✓ Режим редактирования включён":"✎ Редактировать фото"};
   modal.addEventListener("click",e=>{if(e.target===modal)modal.classList.remove("open")});
   document.addEventListener("click",e=>{
-   const edit=e.target.closest("[data-home-edit]");if(!edit)return;
+   const edit=e.target.closest("[data-home-edit]");if(!edit||!fwwAdmin)return;
    const img=document.querySelector('[data-home-image="'+edit.dataset.homeEdit+'"]');if(!img)return;
-   modal.dataset.slot=edit.dataset.homeEdit;modal.dataset.target="";$("#fww-edit-alt").value=img.alt||"";$("#fww-edit-file").value="";$("#fww-edit-status").textContent="";modal.classList.add("open");
+   modal.dataset.slot=edit.dataset.homeEdit;$("#fww-edit-alt").value=img.alt||"";$("#fww-edit-file").value="";$("#fww-edit-status").textContent="";modal.classList.add("open");
   });
   $("#fww-edit-save").onclick=async()=>{
+   if(!fwwAdmin){$("#fww-edit-status").textContent="Нет прав администратора.";return}
    const slot=modal.dataset.slot,file=$("#fww-edit-file").files[0],alt=$("#fww-edit-alt").value.trim();
    if(!file||!slot){$("#fww-edit-status").textContent="Сначала выбери изображение.";return}
    if(!["image/jpeg","image/png","image/webp","image/avif"].includes(file.type)||file.size>15*1024*1024){$("#fww-edit-status").textContent="Нужен JPG, PNG, WebP или AVIF до 15 МБ.";return}
    const save=$("#fww-edit-save");save.disabled=true;$("#fww-edit-status").textContent="Загружаю…";
    try{
-    const ext=({ "image/jpeg":"jpg","image/png":"png","image/webp":"webp","image/avif":"avif"})[file.type];
+    const ext=({"image/jpeg":"jpg","image/png":"png","image/webp":"webp","image/avif":"avif"})[file.type];
     const path="homepage/"+slot+"/"+crypto.randomUUID()+"."+ext;
-    const {error:upErr}=await fwwDb.storage.from("furwikworld-images").upload(path,file,{contentType:file.type,upsert:false});
-    if(upErr)throw upErr;
+    const {error:upErr}=await fwwDb.storage.from("furwikworld-images").upload(path,file,{contentType:file.type,upsert:false});if(upErr)throw upErr;
     const imageUrl=fwwDb.storage.from("furwikworld-images").getPublicUrl(path).data.publicUrl;
     const {data:userData}=await fwwDb.auth.getUser();
     const {error:dbErr}=await fwwDb.from("fw_homepage_media").upsert({slot_key:slot,image_url:imageUrl,alt_text:alt,updated_by:userData.user.id},{onConflict:"slot_key"});
@@ -235,6 +268,7 @@
    }catch(err){$("#fww-edit-status").textContent="Ошибка: "+(err.message||"не удалось сохранить")}
    finally{save.disabled=false}
   };
+  verifyAdmin();
  }
  function decorateHomeImages(){
   if(!document.getElementById("home"))return;
