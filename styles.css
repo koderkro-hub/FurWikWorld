@@ -654,7 +654,7 @@ body::after{
   content:"";
   position:fixed;
   inset:0;
-  z-index:-1;
+  z-index:0;
   pointer-events:none;
   opacity:.19;
   background-repeat:repeat;
@@ -681,3 +681,9 @@ body::after{
 @media (max-width:800px),(pointer:coarse){
   body::after{position:absolute;inset:0;background-attachment:initial;opacity:.14}
 }
+
+
+/* Keep seasonal decoration above the transparent body background but below
+   all page content, so it remains visible after the first paint. */
+#app{position:relative;z-index:1}
+body::after{will-change:opacity;contain:paint}
