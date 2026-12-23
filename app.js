@@ -32,6 +32,28 @@
  de:{nav_home:"Startseite",nav_categories:"Kategorien",nav_history:"Geschichte",nav_glossary:"Glossar",nav_about:"Über das Projekt",eyebrow:"OFFENE FANDOM-ENZYKLOPÄDIE",hero_title:"Die Welt des Furry-Fandoms.<br><em>Ohne Grenzen.</em>",hero_lead:"Entdecke die Geschichte, Kreativität und Menschen des Furry-Fandoms – von den ersten Schritten bis zu vertieftem Wissen.",search_placeholder:"Artikel, Begriff oder Thema suchen…",search_button:"Suchen",try_search:"Probiere:",chip_creativity:"Kreativität",chip_community:"Gemeinschaft",hero_footer:"WISSEN, DAS UNS VERBINDET",stat_categories:"Themenbereiche",stat_languages:"Oberflächensprachen",stat_growth:"Raum zum Wachsen",stats_note:"Die Enzyklopädie wächst gemeinsam mit ihrer Community.",discover:"ENTDECKEN",popular_title:"Erste Schritte",all_categories:"Alle Kategorien ↗",knowledge_map:"WISSENSKARTE",categories_title:"Themen entdecken",categories_subtitle:"Zehn Themenbereiche – von den Grundlagen bis zur Community-Kultur.",gallery_title:"Das Fandom in Bildern",gallery_subtitle:"Fotos aus der Community und originale Illustrationen von FurWikWorld.",timeline_title:"Historische Meilensteine",timeline_subtitle:"Ein orientierender Zeitstrahl auf Grundlage akademischer und offizieller Quellen.",timeline_1976:"Das Fanzine Vootie gilt in Forschungsarbeiten häufig als einer der frühen dokumentierten Bezugspunkte der anthropomorphen Fanszene.",timeline_1980:"Die Arbeiten von Steve Gallacci werden oft in Darstellungen der frühen Furry-Szene und Comic-Kultur erwähnt.",timeline_1989:"Die Veranstaltung wird häufig als erste eigenständige Furry-Convention beschrieben; die frühe Geschichte stützt sich auf erhaltene Berichte und Fan-Chroniken.",timeline_1997:"Laut der offiziellen Geschichte von Anthrocon begann die Veranstaltung 1997 in Albany.",timeline_2006:"Anthrocon zog 2006 nach Pittsburgh um und entwickelte sich dort weiter.",timeline_note:"Dies ist keine vollständige Geschichte und legt kein einziges exaktes Gründungsdatum des Fandoms fest.",fresh_updates:"NEUE INHALTE",latest_title:"Neueste Artikel",browse_articles:"Zu den Artikeln ↗",did_you_know:"SCHON GEWUSST?",about_title:"Wissen ist eine gemeinsame Sprache.",about_text:"FurWikWorld ist eine unabhängige Enzyklopädie über das Furry-Fandom. Die Benutzeroberfläche ist in vier Sprachen verfügbar. Die Furry-Community ist mehrsprachig und weltweit vertreten; wir erheben hier keinen Anspruch darauf, alle verwendeten Sprachen aufzuzählen.",explore:"Jetzt entdecken ↗",footer_note:"Offene Furry-Fandom-Enzyklopädie · Projekt in Entwicklung",back_top:"Nach oben ↑"}
 
  };
+ const favoriteKey="fww-favorite-articles";
+ function getFavorites(){try{return JSON.parse(localStorage.getItem(favoriteKey)||"[]").filter(id=>D.articles.some(a=>a.id===id))}catch{return[]}}
+ function setFavorites(ids){localStorage.setItem(favoriteKey,JSON.stringify([...new Set(ids)]));updateFavoriteCount()}
+ function updateFavoriteCount(){const el=$("#favoriteCount");if(el)el.textContent=String(getFavorites().length)}
+ function dailyArticle(){const items=D.articles.filter(a=>a.title&&a.summary);if(!items.length)return null;const day=Math.floor(Date.now()/86400000);return items[day%items.length]}
+ function renderDiscovery(){
+  const a=dailyArticle(),slot=$("#dailyArticleCard");
+  if(slot)slot.innerHTML=a?'<div class="result-meta">'+esc(catName(a.cat).toUpperCase())+' · '+esc(a.date||"")+'</div><h3 class="discovery-article-title">'+esc(field(a.title))+'</h3><p class="discovery-article-summary">'+esc(field(a.summary))+'</p><a class="discovery-article-open" href="#article/'+encodeURIComponent(a.id)+'">Заглянуть в статью ↗</a>':'<p>Статьи скоро появятся.</p>';
+  updateFavoriteCount();
+ }
+ function renderFavorites(){
+  const ids=getFavorites(),items=ids.map(id=>D.articles.find(a=>a.id===id)).filter(Boolean);
+  base("Мои закладки","Статьи, которые ты решил оставить рядом.",items.length?'<div class="results-grid">'+items.map(articleCard).join("")+'</div>':'<div class="favorites-empty">Пока здесь пусто. Открой любую статью и нажми «Сохранить в закладки» — она появится на этой полочке. <p><a class="text-link" href="#home">Вернуться к энциклопедии ↗</a></p></div>');
+ }
+ function initMascot(){
+  if(document.getElementById("fww-mascot"))return;
+  const widget=document.createElement("aside");widget.id="fww-mascot";widget.className="mascot-widget";widget.innerHTML='<div class="mascot-bubble"><button type="button" aria-label="Закрыть">×</button><strong>Привет! Я Плюш 🐾</strong><p>Потерялся среди статей? Могу подсказать, с чего начать. Загляни в случайную статью или сохрани интересное на потом.</p><a href="#discover-more">Покажи находки дня ↗</a></div><button class="mascot-toggle" type="button" aria-label="Открыть подсказку маскота" aria-expanded="false">🐾</button>';
+  document.body.appendChild(widget);
+  const toggle=widget.querySelector(".mascot-toggle");
+  toggle.addEventListener("click",()=>{const open=widget.classList.toggle("open");toggle.setAttribute("aria-expanded",String(open))});
+  widget.querySelector(".mascot-bubble button").addEventListener("click",()=>{widget.classList.remove("open");toggle.setAttribute("aria-expanded","false")});
+ }
  function renderHome(){
   const articles=Array.isArray(D.articles)?D.articles:[];
   const categories=Array.isArray(D.categories)?D.categories:[];
@@ -40,6 +62,7 @@
   try{$("#categoryGrid").innerHTML=categories.map((c,i)=>{const count=c.id==="terms"?(D.terms||[]).length:articles.filter(a=>a.cat===c.id).length;return `<article class="category-card" data-category="${esc(c.id)}"><div class="cat-icon">${c.icon||"✦"}</div><h3>${esc(catName(c.id))}</h3><span>${count} ${t("материалов","items")} · 0${i+1}</span></article>`}).join("")}catch(e){console.error("FurWikWorld: category section failed",e);$("#categoryGrid").innerHTML='<div class="empty-state">Не удалось загрузить категории. Обновите страницу позже.</div>'}
   try{$("#latestList").innerHTML=[...articles].sort((a,b)=>(b.date||"").localeCompare(a.date||"")).slice(0,5).map((a,i)=>`<article class="latest-item" data-open="${esc(a.id)}"><span class="latest-num">0${i+1}</span><div><h3>${esc(field(a.title))}</h3><p>${esc(field(a.summary))}</p></div><span class="latest-tag">${esc(catName(a.cat))}</span><span class="latest-arrow">↗</span></article>`).join("")}catch(e){console.error("FurWikWorld: latest section failed",e)}
   const fact=$("#factText");if(fact)fact.textContent=facts.length?field(facts[factIndex%facts.length]):"";
+  renderDiscovery();
  }
  function articleCard(a){return `<article class="result-card ${a.image?"has-image":""}" data-open="${esc(a.id)}">${a.image?`<img class="result-card-image" src="${esc(a.image)}" alt="${esc(field(a.imageAlt||{ru:"Иллюстрация к статье",en:"Article illustration"}))}" loading="lazy">`:""}<div class="result-card-copy"><div class="result-meta">${esc(catName(a.cat).toUpperCase())} · ${esc(a.date||"")}</div><h3>${esc(field(a.title))}</h3><p>${esc(field(a.summary))}</p></div></article>`}
  function base(title,intro,content){app.innerHTML=`<div class="view-wrap"><a class="back-link" href="#home">← ${t("На главную","Home")}</a><div class="eyebrow">FURWIKWORLD / ${t("ЭНЦИКЛОПЕДИЯ","ENCYCLOPEDIA")}</div><h1 class="view-title">${title}</h1><p class="view-intro">${intro}</p>${content}</div>`}
@@ -51,7 +74,7 @@
  }
  function renderCategory(id){if(id==="terms"){renderGlossary();return}const c=D.categories.find(x=>x.id===id);if(!c){renderHome();return}const items=D.articles.filter(a=>a.cat===id);base(esc(t(c.ru,c.en)),esc(t(c.descRu,c.descEn)),`<div class="eyebrow">${items.length} ${t("СТАТЕЙ","ARTICLES")}</div><div class="results-grid" style="margin-top:18px">${items.length?items.map(articleCard).join(""):`<div class="empty-state">${t("Материалы этого раздела готовятся к публикации.","Articles for this section are being prepared.")}</div>`}</div>`)}
  function renderArticle(id){const a=D.articles.find(x=>x.id===id);if(!a){renderHome();return}const blocks=a.body?.[lang]||a.body?.ru||[];const headings=blocks.filter(b=>b[0]==="h2");let n=0;const body=blocks.map(b=>{if(b[0]==="h2"){n++;return `<h2 id="part-${n}">${esc(b[1])}</h2>`}if(b[0]==="ul")return `<ul>${b.slice(1).map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`;return `<p>${esc(b[1])}</p>`}).join("");const sources=(a.sources||[]).filter(s=>{try{return new URL(s.url).protocol==="https:"}catch{return false}}).map(s=>`<a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.label)} ↗</a>`).join("");
-  base(esc(field(a.title)),esc(field(a.summary)),`<div class="result-meta">${esc(catName(a.cat).toUpperCase())} · ${a.date}</div>${a.image?`<figure class="article-figure"><img src="${esc(a.image)}" alt="${esc(field(a.imageAlt||{ru:"Иллюстрация к статье",en:"Article illustration"}))}"><figcaption>${esc(a.imageCredit||"")} · <a href="${esc(a.imageSource||"#")}" target="_blank" rel="noopener">${t("Источник изображения и лицензия","Image source and license")}</a></figcaption></figure>`:""}<div class="article-layout"><article class="article-body">${body}<div class="source-list"><strong>${t("Источники и дополнительное чтение","Sources & further reading")}</strong>${sources||`<p>${t("Источники пока не добавлены.","Sources not added yet.")}</p>`}<p>${t("Последняя редакционная проверка:","Last editorial review:")} ${a.reviewed||t("не указана","not specified")}</p><p>${t("Примечание: материал является обзорным; проверяйте первоисточники и дату их актуальности.","Note: this is an introductory overview; verify primary sources and their current status.")}</p></div></article><aside class="article-aside"><h3>${t("В ЭТОЙ СТАТЬЕ","IN THIS ARTICLE")}</h3>${headings.map((h,i)=>`<a href="#part-${i+1}">${esc(h[1])}</a>`).join("")}<h3 style="margin-top:28px">${t("СВЯЗАННЫЕ МАТЕРИАЛЫ","RELATED")}</h3>${D.articles.filter(x=>x.cat===a.cat&&x.id!==a.id).map(x=>`<a href="#article/${x.id}">${esc(field(x.title))} ↗</a>`).join("")||`<a href="#category/${a.cat}">${t("Открыть категорию","Open category")} ↗</a>`}</aside></div>`);
+  const isSaved=getFavorites().includes(a.id);base(esc(field(a.title)),esc(field(a.summary)),`<div class="result-meta">${esc(catName(a.cat).toUpperCase())} · ${a.date}</div><div class="article-tools"><button class="article-save ${isSaved?"is-saved":""}" type="button" data-favorite="${esc(a.id)}">${isSaved?"✓ В закладках":"＋ Сохранить в закладки"}</button></div>${a.image?`<figure class="article-figure"><img src="${esc(a.image)}" alt="${esc(field(a.imageAlt||{ru:"Иллюстрация к статье",en:"Article illustration"}))}"><figcaption>${esc(a.imageCredit||"")} · <a href="${esc(a.imageSource||"#")}" target="_blank" rel="noopener">${t("Источник изображения и лицензия","Image source and license")}</a></figcaption></figure>`:""}<div class="article-layout"><article class="article-body">${body}<div class="source-list"><strong>${t("Источники и дополнительное чтение","Sources & further reading")}</strong>${sources||`<p>${t("Источники пока не добавлены.","Sources not added yet.")}</p>`}<p>${t("Последняя редакционная проверка:","Last editorial review:")} ${a.reviewed||t("не указана","not specified")}</p><p>${t("Примечание: материал является обзорным; проверяйте первоисточники и дату их актуальности.","Note: this is an introductory overview; verify primary sources and their current status.")}</p></div></article><aside class="article-aside"><h3>${t("В ЭТОЙ СТАТЬЕ","IN THIS ARTICLE")}</h3>${headings.map((h,i)=>`<a href="#part-${i+1}">${esc(h[1])}</a>`).join("")}<h3 style="margin-top:28px">${t("СВЯЗАННЫЕ МАТЕРИАЛЫ","RELATED")}</h3>${D.articles.filter(x=>x.cat===a.cat&&x.id!==a.id).map(x=>`<a href="#article/${x.id}">${esc(field(x.title))} ↗</a>`).join("")||`<a href="#category/${a.cat}">${t("Открыть категорию","Open category")} ↗</a>`}</aside></div>`);
  }
  function renderGlossary(query=""){
   const visuals=[
@@ -87,6 +110,7 @@
   else if(type==="article"&&arg)renderArticle(arg);
   else if(type==="search")renderSearch(arg);
   else if(type==="glossary")renderGlossary();
+  else if(type==="favorites")renderFavorites();
   else {if(!app.querySelector("#home"))restoreHome();window.scrollTo(0,0);return}
   window.scrollTo(0,0);
  }
@@ -103,6 +127,8 @@
   }
  }
  document.addEventListener("click",e=>{
+  const favorite=e.target.closest("[data-favorite]");
+  if(favorite){const id=favorite.dataset.favorite,ids=getFavorites(),saved=ids.includes(id);setFavorites(saved?ids.filter(x=>x!==id):[...ids,id]);favorite.classList.toggle("is-saved",!saved);favorite.textContent=saved?"＋ Сохранить в закладки":"✓ В закладках";return}
   const open=e.target.closest("[data-open]");
   if(open){location.hash="article/"+encodeURIComponent(open.dataset.open);return}
   const cat=e.target.closest("[data-category]");
@@ -120,7 +146,7 @@
   }
  });
  $("#searchForm").addEventListener("submit",e=>{e.preventDefault();location.hash="search/"+encodeURIComponent($("#heroSearchInput").value)});
- $("#langToggle").addEventListener("click",()=>setLang(({ru:"en",en:"es",es:"de",de:"ru"})[lang]||"ru"));$("#nextFact").addEventListener("click",()=>{factIndex++;renderHome()});$("#menuToggle").addEventListener("click",()=>$(".desktop-nav").classList.toggle("open"));document.querySelectorAll(".desktop-nav a").forEach(a=>a.addEventListener("click",()=>$(".desktop-nav").classList.remove("open")));
+ $("#langToggle").addEventListener("click",()=>setLang(({ru:"en",en:"es",es:"de",de:"ru"})[lang]||"ru"));$("#randomArticle").addEventListener("click",()=>{const items=D.articles.filter(a=>a.title);if(items.length){const current=location.hash.startsWith("#article/")?decodeURIComponent(location.hash.slice(8)):"";const pool=items.filter(a=>a.id!==current);const chosen=pool[Math.floor(Math.random()*pool.length)]||items[0];location.hash="article/"+encodeURIComponent(chosen.id)}});$("#nextFact").addEventListener("click",()=>{factIndex++;renderHome()});$("#menuToggle").addEventListener("click",()=>$(".desktop-nav").classList.toggle("open"));document.querySelectorAll(".desktop-nav a").forEach(a=>a.addEventListener("click",()=>$(".desktop-nav").classList.remove("open")));
  const heroArt=$(".hero-art");if(heroArt&&window.matchMedia("(pointer:fine)").matches){heroArt.addEventListener("pointermove",e=>{const r=heroArt.getBoundingClientRect();heroArt.style.setProperty("--mouse-x",((e.clientX-r.left)/r.width*100)+"%");heroArt.style.setProperty("--mouse-y",((e.clientY-r.top)/r.height*100)+"%")});heroArt.addEventListener("pointerleave",()=>{heroArt.style.setProperty("--mouse-x","50%");heroArt.style.setProperty("--mouse-y","50%")})}
 
  // Homepage image editor: visible only to verified project administrators.
@@ -212,6 +238,7 @@
   fwwOverrides=Object.fromEntries((data||[]).map(x=>[x.slot_key,x]));
   Object.entries(fwwOverrides).forEach(([slot,row])=>{const img=document.querySelector('[data-home-image="'+slot+'"]');if(img){img.src=row.image_url;if(row.alt_text)img.alt=row.alt_text;if(slot==="hero-main")img.closest(".hero-art")?.classList.add("has-hero-image")}});
  }
+ initMascot();
  fwwEditorUi();
  loadHomepageImages().then(decorateHomeImages);
 
