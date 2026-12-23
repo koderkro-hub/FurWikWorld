@@ -317,3 +317,13 @@ body{min-width:0}
     min-height: 44px;
   }
 }
+
+
+/* Diaries, member stories and comment emoji reactions */
+.cw-post-kind{display:grid;gap:6px;margin:0 0 10px;color:#887796;font-size:11px;font-weight:900}
+.cw-post-kind select{width:100%;padding:10px 12px;border:1px solid #eee4f2;border-radius:11px;background:#fff;color:#665675;font:700 12px 'Nunito',sans-serif}
+.cw-comment{display:grid;gap:7px}
+.cw-comment-reactions{display:flex;flex-wrap:wrap;gap:5px}
+.cw-reaction{border:1px solid #eee5f2;border-radius:99px;background:#fff;padding:4px 8px;color:#8e7a9d;font:700 10px 'Nunito',sans-serif;cursor:pointer}
+.cw-reaction.active{background:#fbeaf3;border-color:#e9b8d0;color:#bd6f9a}
+.cw-reaction:disabled{cursor:default;opacity:.7}
