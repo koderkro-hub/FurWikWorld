@@ -327,3 +327,15 @@ body{min-width:0}
 .cw-reaction{border:1px solid #eee5f2;border-radius:99px;background:#fff;padding:4px 8px;color:#8e7a9d;font:700 10px 'Nunito',sans-serif;cursor:pointer}
 .cw-reaction.active{background:#fbeaf3;border-color:#e9b8d0;color:#bd6f9a}
 .cw-reaction:disabled{cursor:default;opacity:.7}
+
+/* Community artwork gallery */
+.cw-gallery{margin-top:22px}
+.cw-gallery-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.cw-gallery-item{min-width:0;overflow:hidden;border:1px solid #f0e5f2;border-radius:16px;background:#fffafd;box-shadow:0 5px 18px #8e6e9a0b}
+.cw-gallery-item>img{display:block;width:100%;height:220px;object-fit:cover;background:#faf6fb;cursor:zoom-in}
+.cw-gallery-caption{padding:10px 12px;display:grid;gap:5px}
+.cw-gallery-caption p{margin:0;color:#786b83;font-size:11px;line-height:1.5;overflow-wrap:anywhere}
+.cw-gallery-caption button{justify-self:start;border:0;background:transparent;color:#a276b6;padding:3px 0;font:800 11px 'Nunito',sans-serif;cursor:pointer}
+.cw-gallery-caption small{color:#b0a3b8;font-size:10px}
+@media(max-width:850px){.cw-gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.cw-gallery-item>img{height:190px}}
+@media(max-width:480px){.cw-gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.cw-gallery-item{border-radius:12px}.cw-gallery-item>img{height:150px}.cw-gallery-caption{padding:8px}.cw-gallery-caption p{font-size:10px}}
