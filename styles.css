@@ -408,3 +408,15 @@ body.fww-editing .fww-image-edit{display:block}
     bottom:max(12px, env(safe-area-inset-bottom));
   }
 }
+
+/* Encyclopedia account and admin-only controls */
+.fww-account-open{border:1px solid rgba(190,150,220,.55);background:rgba(255,255,255,.82);color:#654b78;border-radius:999px;padding:10px 15px;font:600 12px "DM Sans",sans-serif;cursor:pointer;white-space:nowrap}
+.fww-auth-tabs{display:flex;gap:8px;margin:18px 0}
+.fww-auth-tabs button,.fww-auth-secondary{border:1px solid rgba(190,150,220,.45);background:#fff;color:#765d89;border-radius:12px;padding:10px 14px;font:600 13px "DM Sans",sans-serif;cursor:pointer}
+.fww-auth-tabs button.active{background:#eadcf8;border-color:#c6a8e6;color:#513a69}
+.fww-edit-dialog label[hidden],.fww-edit-dialog button[hidden]{display:none!important}
+.fww-edit-dialog label{display:block;margin:12px 0;color:#6f5b7d;font-size:13px}
+.fww-edit-dialog input{display:block;width:100%;box-sizing:border-box;margin-top:7px;padding:12px;border:1px solid #dfd2e8;border-radius:12px;background:#fff;color:#382947;font:inherit}
+.fww-edit-dialog .fww-auth-secondary{display:block;width:100%;margin-top:10px}
+#fww-auth-status{min-height:22px;color:#765d89;font-size:13px;line-height:1.5}
+@media(max-width:600px){.fww-account-open{padding:9px 11px;font-size:11px}.header-actions{gap:7px}}
