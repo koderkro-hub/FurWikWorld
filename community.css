@@ -339,3 +339,16 @@ body{min-width:0}
 .cw-gallery-caption small{color:#b0a3b8;font-size:10px}
 @media(max-width:850px){.cw-gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.cw-gallery-item>img{height:190px}}
 @media(max-width:480px){.cw-gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.cw-gallery-item{border-radius:12px}.cw-gallery-item>img{height:150px}.cw-gallery-caption{padding:8px}.cw-gallery-caption p{font-size:10px}}
+
+/* Daily community question */
+.cw-daily-question{margin:0 0 22px;background:linear-gradient(135deg,#fffafd,#f9f2ff)}
+.cw-daily-prompt{margin:12px 0 16px;padding:18px 20px;border-radius:16px;background:#fff;border:1px solid #f0e3f4;color:#76558a;font:900 clamp(18px,2.4vw,25px) 'Nunito',sans-serif;line-height:1.35}
+.cw-daily-form{display:grid;gap:10px;margin-bottom:14px}
+.cw-daily-form textarea{width:100%;min-height:76px;padding:12px 14px;border:1px solid #eaddec;border-radius:12px;font:500 14px 'DM Sans',sans-serif;resize:vertical}
+.cw-daily-form button{justify-self:start}
+.cw-daily-answers{display:grid;gap:9px}
+.cw-daily-answer{padding:12px 14px;border:1px solid #f0e7f2;border-radius:13px;background:#fff}
+.cw-daily-answer strong{color:#9468a8;font-size:13px}
+.cw-daily-answer p{margin:5px 0;color:#62566b;font-size:13px;line-height:1.5;overflow-wrap:anywhere}
+.cw-daily-answer small{color:#b0a3b8;font-size:10px}
+@media(max-width:600px){.cw-daily-prompt{padding:14px;font-size:18px}.cw-daily-form button{width:100%}}
