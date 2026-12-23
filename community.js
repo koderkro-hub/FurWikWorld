@@ -35,7 +35,7 @@ const dailyQuestions=[
  'Какого персонажа из выдуманного мира ты хотел(а) бы встретить?',
  'Что ты давно хотел(а) показать или рассказать участникам?'
 ];
-function getDailyQuestion(){const start=new Date(2026,0,1);const today=new Date();today.setHours(0,0,0,0);const day=Math.floor((today-start)/86400000);return dailyQuestions[((day%dailyQuestions.length)+dailyQuestions.length)%dailyQuestions.length];}
+function getDailyQuestion(value=new Date()){const start=new Date(2026,0,1);const dayDate=new Date(value);dayDate.setHours(0,0,0,0);const day=Math.floor((dayDate-start)/86400000);return dailyQuestions[((day%dailyQuestions.length)+dailyQuestions.length)%dailyQuestions.length];}
 async function loadDailyQuestion(){
  const prompt=$('#cw-daily-prompt'),answers=$('#cw-daily-answers'),form=$('#cw-daily-form'),auth=$('#cw-daily-auth');
  prompt.textContent=getDailyQuestion();
@@ -76,8 +76,8 @@ async function loadFeed(){
  const emojiSet=['💗','😂','🐾','✨','👏'];
  $('#cw-feed-list').innerHTML=posts.map(p=>{
   const a=authorMap.get(p.user_id)||{},postLikes=(likes||[]).filter(l=>l.post_id===p.id),cs=(comments||[]).filter(c=>c.post_id===p.id);
-  const kind=p.post_type==='diary'?'📔 Личный дневник':p.post_type==='story'?'📖 История участника':p.post_type==='daily_answer'?'☀️ Ответ на вопрос дня':'';
-  return '<article class="cw-post"><div class="cw-post-head">'+avatar(a.avatar_url)+'<div><strong>'+esc(a.display_name||a.username||'Участник')+'</strong><small>@'+esc(a.username||'member')+' · '+date(p.created_at)+(kind?' · '+kind:'')+'</small></div></div><div class="cw-post-body">'+esc(p.body)+'</div>'+(p.image_url?'<img class="cw-post-image" src="'+esc(p.image_url)+'" alt="Изображение публикации" loading="lazy">':'')+'<div class="cw-post-actions"><button data-like="'+p.id+'" '+(!user?'disabled title="Войди, чтобы поставить лайк"':'')+'>'+((user&&postLikes.some(l=>l.user_id===user.id))?'💗':'♡')+' '+postLikes.length+'</button><span class="cw-muted">💬 '+cs.length+' комментариев</span>'+(user&&p.user_id===user.id?'<button data-delete-post="'+p.id+'">Удалить</button>':'')+'</div><div class="cw-comments">'+cs.map(c=>{
+  const kind=p.post_type==='diary'?'📔 Личный дневник':p.post_type==='story'?'📖 История участника':p.post_type==='daily_answer'?'☀️ Ответ на вопрос дня':'';const dailyQuestion=p.post_type==='daily_answer'?getDailyQuestion(p.created_at):'';
+  return '<article class="cw-post"><div class="cw-post-head">'+avatar(a.avatar_url)+'<div><strong>'+esc(a.display_name||a.username||'Участник')+'</strong><small>@'+esc(a.username||'member')+' · '+date(p.created_at)+(kind?' · '+kind:'')+'</small></div></div><div class="cw-post-body">'+(dailyQuestion?'<div class="cw-daily-question-ref">☀️ Вопрос дня: '+esc(dailyQuestion)+'</div>':'')+esc(p.body)+'</div>'+(p.image_url?'<img class="cw-post-image" src="'+esc(p.image_url)+'" alt="Изображение публикации" loading="lazy">':'')+'<div class="cw-post-actions"><button data-like="'+p.id+'" '+(!user?'disabled title="Войди, чтобы поставить лайк"':'')+'>'+((user&&postLikes.some(l=>l.user_id===user.id))?'💗':'♡')+' '+postLikes.length+'</button><span class="cw-muted">💬 '+cs.length+' комментариев</span>'+(user&&p.user_id===user.id?'<button data-delete-post="'+p.id+'">Удалить</button>':'')+'</div><div class="cw-comments">'+cs.map(c=>{
    const cr=(reactions||[]).filter(r=>r.comment_id===c.id);
    const buttons=emojiSet.map(em=>{const n=cr.filter(r=>r.emoji===em),mine=user&&n.some(r=>r.user_id===user.id);return '<button class="cw-reaction '+(mine?'active':'')+'" data-comment-reaction="'+c.id+'" data-emoji="'+em+'" '+(!user?'disabled title="Войди, чтобы реагировать"':'')+'>'+em+' '+(n.length||'')+'</button>';}).join('');
    return '<div class="cw-comment"><div><strong>'+esc(commentMap.get(c.user_id)?.display_name||commentMap.get(c.user_id)?.username||'Участник')+':</strong> '+esc(c.body)+'</div><div class="cw-comment-reactions">'+buttons+'</div></div>';
