@@ -88,7 +88,7 @@
   $("#searchPageInput").addEventListener("input",e=>{q=e.target.value.toLowerCase();draw()});$("#categoryFilter").addEventListener("change",e=>{selected=e.target.value;draw()});draw();
  }
  function renderCategory(id){if(id==="terms"){renderGlossary();return}const c=D.categories.find(x=>x.id===id);if(!c){renderHome();return}const items=D.articles.filter(a=>a.cat===id);base(esc(t(c.ru,c.en)),esc(t(c.descRu,c.descEn)),`<div class="eyebrow">${items.length} ${t("СТАТЕЙ","ARTICLES")}</div><div class="results-grid" style="margin-top:18px">${items.length?items.map(articleCard).join(""):`<div class="empty-state">${t("Материалы этого раздела готовятся к публикации.","Articles for this section are being prepared.")}</div>`}</div>`)}
- function renderArticle(id){const a=D.articles.find(x=>x.id===id);if(!a){renderHome();return}const blocks=a.body?.[lang]||a.body?.ru||[];const headings=blocks.filter(b=>b[0]==="h2");let n=0;const body=blocks.map(b=>{if(b[0]==="h2"){n++;return `<h2 id="part-${n}">${esc(b[1])}</h2>`}if(b[0]==="ul")return `<ul>${b.slice(1).map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`;return `<p>${esc(b[1])}</p>`}).join("");const sources=(a.sources||[]).filter(s=>{try{return new URL(s.url).protocol==="https:"}catch{return false}}).map(s=>`<a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.label)} ↗</a>`).join("");
+ function renderArticle(id){const a=D.articles.find(x=>x.id===id);if(!a){renderHome();return}recordArticleRead(a.id,a.cat);const blocks=a.body?.[lang]||a.body?.ru||[];const headings=blocks.filter(b=>b[0]==="h2");let n=0;const body=blocks.map(b=>{if(b[0]==="h2"){n++;return `<h2 id="part-${n}">${esc(b[1])}</h2>`}if(b[0]==="ul")return `<ul>${b.slice(1).map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`;return `<p>${esc(b[1])}</p>`}).join("");const sources=(a.sources||[]).filter(s=>{try{return new URL(s.url).protocol==="https:"}catch{return false}}).map(s=>`<a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.label)} ↗</a>`).join("");
   const isSaved=getFavorites().includes(a.id);base(esc(field(a.title)),esc(field(a.summary)),`<div class="result-meta">${esc(catName(a.cat).toUpperCase())} · ${a.date}</div><div class="article-tools"><button class="article-save ${isSaved?"is-saved":""}" type="button" data-favorite="${esc(a.id)}">${isSaved?"✓ В закладках":"＋ Сохранить в закладки"}</button></div>${a.image?`<figure class="article-figure"><img src="${esc(a.image)}" alt="${esc(field(a.imageAlt||{ru:"Иллюстрация к статье",en:"Article illustration"}))}"><figcaption>${esc(a.imageCredit||"")} · <a href="${esc(a.imageSource||"#")}" target="_blank" rel="noopener">${t("Источник изображения и лицензия","Image source and license")}</a></figcaption></figure>`:""}<div class="article-layout"><article class="article-body">${body}<div class="source-list"><strong>${t("Источники и дополнительное чтение","Sources & further reading")}</strong>${sources||`<p>${t("Источники пока не добавлены.","Sources not added yet.")}</p>`}<p>${t("Последняя редакционная проверка:","Last editorial review:")} ${a.reviewed||t("не указана","not specified")}</p><p>${t("Примечание: материал является обзорным; проверяйте первоисточники и дату их актуальности.","Note: this is an introductory overview; verify primary sources and their current status.")}</p></div></article><aside class="article-aside"><h3>${t("В ЭТОЙ СТАТЬЕ","IN THIS ARTICLE")}</h3>${headings.map((h,i)=>`<a href="#part-${i+1}">${esc(h[1])}</a>`).join("")}<h3 style="margin-top:28px">${t("СВЯЗАННЫЕ МАТЕРИАЛЫ","RELATED")}</h3>${D.articles.filter(x=>x.cat===a.cat&&x.id!==a.id).map(x=>`<a href="#article/${x.id}">${esc(field(x.title))} ↗</a>`).join("")||`<a href="#category/${a.cat}">${t("Открыть категорию","Open category")} ↗</a>`}</aside></div>`);
  }
  function renderGlossary(query=""){
@@ -180,6 +180,16 @@
  const FWW_URL="https://jbxisyyarxdbchxpgkgk.supabase.co";
  const FWW_KEY="sb_publishable_FZILnG92iL8xGRxgC91dng_8wl59I0E";
  const fwwDb=window.supabase?.createClient?window.supabase.createClient(FWW_URL,FWW_KEY):null;
+ async function recordArticleRead(articleId,categoryId){
+  if(!fwwDb||!articleId)return;
+  try{
+   const {data:{user},error:authError}=await fwwDb.auth.getUser();
+   if(authError||!user)return;
+   const {error}=await fwwDb.from("fw_article_reads").upsert({user_id:user.id,article_id:articleId,category_id:categoryId||"basics"},{onConflict:"user_id,article_id",ignoreDuplicates:true});
+   if(error)console.warn("Article progress was not saved",error.message);
+  }catch(err){console.warn("Article progress unavailable",err)}
+ }
+
  let fwwAdmin=false, fwwOverrides={}, fwwUser=null;
  function fwwEditorUi(){
   if(!fwwDb||document.getElementById("fww-account-open"))return;
