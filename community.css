@@ -238,3 +238,15 @@
 }
 /* Respect native hidden state even when component styles set display. */
 [hidden]{display:none!important}
+
+
+/* Keep the mobile community layout inside the viewport. */
+html,body{width:100%;max-width:100%;overflow-x:hidden;overscroll-behavior-x:none}
+@supports (overflow:clip){html,body{overflow-x:clip}}
+body{min-width:0}
+.cw-top,.cw-shell,.cw-layout,.cw-main,.cw-side,.cw-panel{min-width:0;max-width:100%}
+.cw-top nav{min-width:0}
+@media(max-width:600px){
+ .cw-top nav{flex-wrap:wrap;overflow-x:hidden;overflow-y:visible;white-space:normal}
+ .cw-top nav a{flex:0 1 auto;max-width:100%;white-space:normal}
+}
