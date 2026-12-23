@@ -451,25 +451,30 @@ body.fww-editing .fww-image-edit{display:block}
 #fww-account-modal .fww-auth-secondary{margin-top:10px;border:1px solid #e3d5ed;background:rgba(255,255,255,.75);color:#725887}
 #fww-account-modal .fww-edit-close{top:12px;right:14px;width:40px;height:40px;border-radius:50%;background:#f0e5f6;color:#755b87;font-size:25px}
 @media(max-width:600px){
-  #fww-account-modal{align-items:flex-end;justify-content:center;padding:0;background:rgba(35,23,45,.48);backdrop-filter:blur(5px)}
-  #fww-account-modal .fww-edit-dialog{
-    width:100%;
-    max-width:none;
-    max-height:min(90dvh,820px);
-    padding:24px 20px calc(20px + env(safe-area-inset-bottom));
-    border-radius:24px 24px 0 0;
-    border:1px solid rgba(201,173,225,.72);
-    border-bottom:0;
-    box-shadow:0 -12px 55px rgba(57,35,76,.18);
+  #fww-account-modal{
+    align-items:center;
+    justify-content:center;
+    padding:18px;
+    background:rgba(35,23,45,.52);
+    backdrop-filter:blur(5px);
   }
-  #fww-account-modal .fww-edit-dialog:before{content:"";display:block;width:38px;height:4px;margin:-11px auto 18px;border-radius:99px;background:#ddcce8}
-  #fww-account-modal h2{font-size:23px;margin:7px 0}
-  #fww-account-modal .fww-edit-help{font-size:12px;margin:8px 0 13px}
-  #fww-account-modal .fww-auth-tabs{margin:13px 0 15px}
-  #fww-account-modal .fww-edit-dialog label{margin:12px 0 4px;font-size:12px}
-  #fww-account-modal .fww-edit-dialog input{min-height:50px;font-size:16px}
-  #fww-account-modal #fww-auth-status{margin:10px 0;font-size:12px}
-  #fww-account-modal .fww-edit-dialog .primary,#fww-account-modal .fww-auth-secondary{min-height:50px}
+  #fww-account-modal .fww-edit-dialog{
+    width:min(100%,390px);
+    max-width:390px;
+    max-height:min(82dvh,680px);
+    padding:20px 18px;
+    border-radius:22px;
+    border:1px solid rgba(201,173,225,.78);
+    box-shadow:0 18px 60px rgba(57,35,76,.24);
+  }
+  #fww-account-modal .fww-edit-dialog:before{display:none}
+  #fww-account-modal h2{font-size:21px;margin:5px 0}
+  #fww-account-modal .fww-edit-help{font-size:12px;line-height:1.45;margin:7px 0 10px}
+  #fww-account-modal .fww-auth-tabs{margin:11px 0 12px}
+  #fww-account-modal .fww-edit-dialog label{margin:10px 0 4px;font-size:12px}
+  #fww-account-modal .fww-edit-dialog input{min-height:46px;font-size:16px}
+  #fww-account-modal #fww-auth-status{margin:8px 0;font-size:12px}
+  #fww-account-modal .fww-edit-dialog .primary,#fww-account-modal .fww-auth-secondary{min-height:44px}
 }
 @media(max-width:360px){
   #fww-account-modal .fww-edit-dialog{padding-left:16px;padding-right:16px}
