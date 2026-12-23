@@ -101,7 +101,7 @@
   try{type=decodeURIComponent(slash<0?raw:raw.slice(0,slash));arg=slash<0?"":decodeURIComponent(raw.slice(slash+1))}
   catch{if(location.hash!=="#home")location.hash="#home";return}
   if(type.startsWith("part-")){document.getElementById(type)?.scrollIntoView({behavior:"smooth"});return}
-  if(["categories","popular","gallery","timeline","about"].includes(type)){
+  if(["categories","popular","gallery","timeline","about","discover-more"].includes(type)){
     if(!app.querySelector("#home"))restoreHome();
     document.getElementById(type)?.scrollIntoView({behavior:"smooth",block:"start"});
     return;
