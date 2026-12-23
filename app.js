@@ -53,16 +53,36 @@
   const toggle=widget.querySelector(".mascot-toggle");
   toggle.addEventListener("click",()=>{const open=widget.classList.toggle("open");toggle.setAttribute("aria-expanded",String(open))});
   widget.querySelector(".mascot-bubble button").addEventListener("click",()=>{widget.classList.remove("open");toggle.setAttribute("aria-expanded","false")});
+  // A gentle, occasional greeting: once per browser tab session, never on every page load.
+  try{if(!sessionStorage.getItem("fww-plush-greeted")&&Math.random()<0.45){sessionStorage.setItem("fww-plush-greeted","1");setTimeout(()=>{if(!widget.isConnected||!document.getElementById("home"))return;widget.classList.add("open");toggle.setAttribute("aria-expanded","true");setTimeout(()=>{if(widget.classList.contains("open")){widget.classList.remove("open");toggle.setAttribute("aria-expanded","false")}},7000)},9000)}}catch{}
+ }
+ function renderSeasonalRibbon(){
+  const hero=document.querySelector("#home"),existing=document.querySelector(".seasonal-ribbon");
+  if(!hero)return;
+  const month=new Date().getMonth();
+  const season=month===11||month<=1?"winter":month>=2&&month<=4?"spring":month>=5&&month<=7?"summer":"autumn";
+  const copy={
+   winter:{icon:"❄️",ru:"Зимние открытия",en:"Winter discoveries",es:"Descubrimientos de invierno",de:"Winterliche Entdeckungen"},
+   spring:{icon:"🌸",ru:"Время новых открытий",en:"A season for new discoveries",es:"Tiempo de nuevos descubrimientos",de:"Zeit für neue Entdeckungen"},
+   summer:{icon:"☀️",ru:"Лето творчества и приключений",en:"A summer of creativity and adventure",es:"Un verano de creatividad y aventuras",de:"Ein Sommer voller Kreativität und Abenteuer"},
+   autumn:{icon:"🍂",ru:"Уютный сезон историй",en:"A cozy season for stories",es:"Una temporada acogedora de historias",de:"Eine gemütliche Zeit für Geschichten"}
+  }[season];
+  document.body.dataset.season=season;
+  if(!existing){const ribbon=document.createElement("div");ribbon.className="seasonal-ribbon";ribbon.setAttribute("aria-label","Seasonal feature");hero.insertAdjacentElement("afterend",ribbon)}
+  const ribbon=document.querySelector(".seasonal-ribbon");
+  ribbon.innerHTML='<span class="seasonal-icon" aria-hidden="true">'+copy.icon+'</span><span>'+esc(copy[lang]||copy.en)+'</span><span class="seasonal-sparkle" aria-hidden="true">✦</span>';
  }
  function renderHome(){
   const articles=Array.isArray(D.articles)?D.articles:[];
   const categories=Array.isArray(D.categories)?D.categories:[];
   const facts=Array.isArray(D.facts)?D.facts:[];
+  if(facts.length)factIndex=Math.floor(Math.random()*facts.length);
   try{$("#popularGrid").innerHTML=articles.filter(a=>a.featured).slice(0,3).map((a,i)=>`<article class="feature-card" data-open="${esc(a.id)}"><span class="card-number">0${i+1} / FEATURED</span><span class="card-icon">${["✦","◇","♧"][i]}</span><h3>${esc(field(a.title))}</h3><p>${esc(field(a.summary))}</p><span class="card-arrow">↗</span></article>`).join("")}catch(e){console.error("FurWikWorld: featured section failed",e)}
   try{$("#categoryGrid").innerHTML=categories.map((c,i)=>{const count=c.id==="terms"?(D.terms||[]).length:articles.filter(a=>a.cat===c.id).length;return `<article class="category-card" data-category="${esc(c.id)}"><div class="cat-icon">${c.icon||"✦"}</div><h3>${esc(catName(c.id))}</h3><span>${count} ${t("материалов","items")} · 0${i+1}</span></article>`}).join("")}catch(e){console.error("FurWikWorld: category section failed",e);$("#categoryGrid").innerHTML='<div class="empty-state">Не удалось загрузить категории. Обновите страницу позже.</div>'}
   try{$("#latestList").innerHTML=[...articles].sort((a,b)=>(b.date||"").localeCompare(a.date||"")).slice(0,5).map((a,i)=>`<article class="latest-item" data-open="${esc(a.id)}"><span class="latest-num">0${i+1}</span><div><h3>${esc(field(a.title))}</h3><p>${esc(field(a.summary))}</p></div><span class="latest-tag">${esc(catName(a.cat))}</span><span class="latest-arrow">↗</span></article>`).join("")}catch(e){console.error("FurWikWorld: latest section failed",e)}
   const fact=$("#factText");if(fact)fact.textContent=facts.length?field(facts[factIndex%facts.length]):"";
   renderDiscovery();
+  renderSeasonalRibbon();
  }
  function articleCard(a){return `<article class="result-card ${a.image?"has-image":""}" data-open="${esc(a.id)}">${a.image?`<img class="result-card-image" src="${esc(a.image)}" alt="${esc(field(a.imageAlt||{ru:"Иллюстрация к статье",en:"Article illustration"}))}" loading="lazy">`:""}<div class="result-card-copy"><div class="result-meta">${esc(catName(a.cat).toUpperCase())} · ${esc(a.date||"")}</div><h3>${esc(field(a.title))}</h3><p>${esc(field(a.summary))}</p></div></article>`}
  function base(title,intro,content){app.innerHTML=`<div class="view-wrap"><a class="back-link" href="#home">← ${t("На главную","Home")}</a><div class="eyebrow">FURWIKWORLD / ${t("ЭНЦИКЛОПЕДИЯ","ENCYCLOPEDIA")}</div><h1 class="view-title">${title}</h1><p class="view-intro">${intro}</p>${content}</div>`}
@@ -158,7 +178,7 @@
   }
  });
  $("#searchForm").addEventListener("submit",e=>{e.preventDefault();location.hash="search/"+encodeURIComponent($("#heroSearchInput").value)});
- $("#langToggle").addEventListener("click",()=>setLang(({ru:"en",en:"es",es:"de",de:"ru"})[lang]||"ru"));$("#nextFact").addEventListener("click",()=>{factIndex++;renderHome()});$("#menuToggle").addEventListener("click",()=>$(".desktop-nav").classList.toggle("open"));document.querySelectorAll(".desktop-nav a").forEach(a=>a.addEventListener("click",()=>$(".desktop-nav").classList.remove("open")));
+ $("#langToggle").addEventListener("click",()=>setLang(({ru:"en",en:"es",es:"de",de:"ru"})[lang]||"ru"));$("#nextFact").addEventListener("click",()=>{const facts=Array.isArray(D.facts)?D.facts:[];if(facts.length>1){const current=factIndex;factIndex=Math.floor(Math.random()*(facts.length-1));if(factIndex>=current)factIndex++}else factIndex++;renderHome()});$("#menuToggle").addEventListener("click",()=>$(".desktop-nav").classList.toggle("open"));document.querySelectorAll(".desktop-nav a").forEach(a=>a.addEventListener("click",()=>$(".desktop-nav").classList.remove("open")));
  const heroArt=$(".hero-art");if(heroArt&&window.matchMedia("(pointer:fine)").matches){heroArt.addEventListener("pointermove",e=>{const r=heroArt.getBoundingClientRect();heroArt.style.setProperty("--mouse-x",((e.clientX-r.left)/r.width*100)+"%");heroArt.style.setProperty("--mouse-y",((e.clientY-r.top)/r.height*100)+"%")});heroArt.addEventListener("pointerleave",()=>{heroArt.style.setProperty("--mouse-x","50%");heroArt.style.setProperty("--mouse-y","50%")})}
 
  // Encyclopedia accounts and administrator-only homepage editor.
