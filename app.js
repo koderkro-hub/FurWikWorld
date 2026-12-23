@@ -127,6 +127,18 @@
   }
  }
  document.addEventListener("click",e=>{
+  const random=e.target.closest("#randomArticle");
+  if(random){
+   e.preventDefault();
+   const items=Array.isArray(D?.articles)?D.articles.filter(a=>a&&a.id&&a.title):[];
+   if(!items.length){toast("Пока нет статей для случайного выбора.");return}
+   const current=location.hash.startsWith("#article/")?decodeURIComponent(location.hash.slice(9)):"";
+   const pool=items.filter(a=>a.id!==current);
+   const choices=pool.length?pool:items;
+   const chosen=choices[Math.floor(Math.random()*choices.length)];
+   if(chosen.id===current)route();else location.hash="article/"+encodeURIComponent(chosen.id);
+   return;
+  }
   const favorite=e.target.closest("[data-favorite]");
   if(favorite){const id=favorite.dataset.favorite,ids=getFavorites(),saved=ids.includes(id);setFavorites(saved?ids.filter(x=>x!==id):[...ids,id]);favorite.classList.toggle("is-saved",!saved);favorite.textContent=saved?"＋ Сохранить в закладки":"✓ В закладках";return}
   const open=e.target.closest("[data-open]");
@@ -146,7 +158,7 @@
   }
  });
  $("#searchForm").addEventListener("submit",e=>{e.preventDefault();location.hash="search/"+encodeURIComponent($("#heroSearchInput").value)});
- $("#langToggle").addEventListener("click",()=>setLang(({ru:"en",en:"es",es:"de",de:"ru"})[lang]||"ru"));$("#randomArticle").addEventListener("click",()=>{const items=D.articles.filter(a=>a.title);if(items.length){const current=location.hash.startsWith("#article/")?decodeURIComponent(location.hash.slice(8)):"";const pool=items.filter(a=>a.id!==current);const chosen=pool[Math.floor(Math.random()*pool.length)]||items[0];location.hash="article/"+encodeURIComponent(chosen.id)}});$("#nextFact").addEventListener("click",()=>{factIndex++;renderHome()});$("#menuToggle").addEventListener("click",()=>$(".desktop-nav").classList.toggle("open"));document.querySelectorAll(".desktop-nav a").forEach(a=>a.addEventListener("click",()=>$(".desktop-nav").classList.remove("open")));
+ $("#langToggle").addEventListener("click",()=>setLang(({ru:"en",en:"es",es:"de",de:"ru"})[lang]||"ru"));$("#nextFact").addEventListener("click",()=>{factIndex++;renderHome()});$("#menuToggle").addEventListener("click",()=>$(".desktop-nav").classList.toggle("open"));document.querySelectorAll(".desktop-nav a").forEach(a=>a.addEventListener("click",()=>$(".desktop-nav").classList.remove("open")));
  const heroArt=$(".hero-art");if(heroArt&&window.matchMedia("(pointer:fine)").matches){heroArt.addEventListener("pointermove",e=>{const r=heroArt.getBoundingClientRect();heroArt.style.setProperty("--mouse-x",((e.clientX-r.left)/r.width*100)+"%");heroArt.style.setProperty("--mouse-y",((e.clientY-r.top)/r.height*100)+"%")});heroArt.addEventListener("pointerleave",()=>{heroArt.style.setProperty("--mouse-x","50%");heroArt.style.setProperty("--mouse-y","50%")})}
 
  // Homepage image editor: visible only to verified project administrators.
