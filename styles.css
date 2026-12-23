@@ -686,4 +686,19 @@ body::after{
 /* Keep seasonal decoration above the transparent body background but below
    all page content, so it remains visible after the first paint. */
 #app{position:relative;z-index:1}
-body::after{will-change:opacity;contain:paint}
+body::after{contain:paint}
+
+
+/* Mobile seasonal accents: lighter, less dense and cheaper to paint. */
+@media (max-width:800px), (pointer:coarse){
+  body::after{
+    background-size:190px 190px !important;
+    background-position:14px 14px !important;
+    opacity:.10 !important;
+    transition:none !important;
+    contain:paint;
+  }
+}
+@media (prefers-reduced-motion:reduce){
+  body::after{transition:none !important}
+}
