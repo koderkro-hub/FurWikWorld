@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101018">
+  <meta name="description" content="Установи FurWikWorld на телефон, планшет или компьютер.">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/assets/fww-app-icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/assets/fww-app-icon.svg">
+  <title>Установка FurWikWorld</title>
+  <link rel="stylesheet" href="/styles.css">
+  <style>
+    .install-page{min-height:100vh;display:flex;flex-direction:column}
+    .install-main{width:min(920px,calc(100% - 36px));margin:0 auto;padding:54px 0 80px;flex:1}
+    .install-back{display:inline-flex;color:#c5b9d8;font-size:13px;margin-bottom:34px}
+    .install-hero{text-align:center;padding:22px 0 38px}
+    .install-logo{width:94px;height:94px;object-fit:contain;filter:drop-shadow(0 12px 28px #a78bfa44);margin-bottom:18px}
+    .install-hero h1{font-size:clamp(36px,7vw,58px);letter-spacing:-2px;margin:0 0 14px}
+    .install-hero p{max-width:610px;margin:0 auto;color:#aaa5b4;font-size:15px;line-height:1.8}
+    .install-cta{display:inline-flex;align-items:center;justify-content:center;gap:10px;margin-top:25px;padding:15px 25px;border:0;border-radius:12px;background:linear-gradient(110deg,#a78bfa,#ff874d);color:#17131d;font-weight:800;font-size:15px;cursor:pointer;box-shadow:0 10px 30px #a78bfa30}
+    .install-note{min-height:24px;color:#c8bed8;font-size:12px;margin:14px auto 0}
+    .install-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:28px}
+    .install-step{padding:22px;border:1px solid #ffffff18;border-radius:15px;background:linear-gradient(145deg,#201e2b,#171720)}
+    .install-step .step-no{font-size:11px;letter-spacing:2px;color:#ff874d}
+    .install-step h2{font-size:17px;margin:13px 0 8px}
+    .install-step p{font-size:12px;color:#a6a1b1;line-height:1.75;margin:0}
+    .install-benefits{margin-top:28px;padding:22px;border:1px solid #a78bfa33;border-radius:15px;background:#a78bfa0b}
+    .install-benefits h2{font-size:18px;margin:0 0 12px}
+    .install-benefits ul{padding-left:20px;margin:0;color:#b9b2c2;font-size:13px;line-height:2}
+    .install-footer{text-align:center;color:#777183;font-size:11px;padding:22px;border-top:1px solid #ffffff14}
+    @media(max-width:700px){.install-main{padding-top:28px}.install-steps{grid-template-columns:1fr}.install-step{padding:18px}.install-hero{padding-top:10px}.install-hero p{font-size:14px}}
+  </style>
+</head>
+<body>
+<div class="install-page">
+  <main class="install-main">
+    <a class="install-back" href="/">← На главную FurWikWorld</a>
+    <section class="install-hero">
+      <img class="install-logo" src="/assets/fww-app-icon.svg" alt="Логотип FurWikWorld">
+      <div class="eyebrow">ТВОЙ МИР ЗНАНИЙ — ВСЕГДА РЯДОМ</div>
+      <h1>Установи <em>FurWikWorld</em></h1>
+      <p>Добавь FurWikWorld на главный экран телефона или рабочий стол компьютера. Открывай энциклопедию, галерею и сообщество как отдельное приложение.</p>
+      <button class="install-cta" id="installButton" type="button">↓ Установить приложение</button>
+      <p class="install-note" id="installNote" aria-live="polite">Бесплатно · Без отдельной регистрации · Работает на телефонах и компьютерах</p>
+    </section>
+    <section class="install-steps" aria-label="Инструкция по установке">
+      <article class="install-step"><div class="step-no">01 / ANDROID</div><h2>Android</h2><p>Открой эту страницу в Chrome и нажми «Установить приложение». Если кнопка установки не появилась, открой меню ⋮ и выбери «Установить приложение» или «Добавить на главный экран».</p></article>
+      <article class="install-step"><div class="step-no">02 / IPHONE</div><h2>iPhone и iPad</h2><p>Открой страницу в Safari, нажми «Поделиться», затем «На экран Домой» и подтверди добавление.</p></article>
+      <article class="install-step"><div class="step-no">03 / DESKTOP</div><h2>Компьютер</h2><p>В Chrome или Edge нажми значок установки в адресной строке. Подтверди установку — приложение появится среди программ.</p></article>
+    </section>
+    <section class="install-benefits">
+      <h2>Внутри приложения</h2>
+      <ul><li>Энциклопедия и поиск статей</li><li>Галерея и публикации сообщества</li><li>Профили, закладки и другие разделы сайта</li><li>Быстрый запуск с иконки на главном экране</li></ul>
+    </section>
+  </main>
+  <footer class="install-footer">FurWikWorld · Открытая энциклопедия furry fandom</footer>
+</div>
+<script>
+(() => {
+  let installPrompt = null;
+  const button = document.getElementById('installButton');
+  const note = document.getElementById('installNote');
+  const standalone = () => window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+  if (standalone()) { button.textContent = 'Приложение уже установлено ✓'; button.disabled = true; button.style.opacity = '.7'; note.textContent = 'FurWikWorld уже установлен на этом устройстве.'; }
+  window.addEventListener('beforeinstallprompt', event => { event.preventDefault(); installPrompt = event; });
+  button.addEventListener('click', async () => {
+    if (standalone()) return;
+    if (installPrompt) {
+      installPrompt.prompt();
+      const choice = await installPrompt.userChoice;
+      note.textContent = choice.outcome === 'accepted' ? 'Отлично! Заверши установку в появившемся окне.' : 'Установку можно начать позже — инструкция остаётся на этой странице.';
+      installPrompt = null;
+      return;
+    }
+    const ua = navigator.userAgent;
+    if (/android/i.test(ua)) note.textContent = 'В Chrome нажми ⋮ в правом верхнем углу → «Установить приложение» или «Добавить на главный экран».';
+    else if (/iphone|ipad|ipod/i.test(ua)) note.textContent = 'В Safari нажми «Поделиться» → «На экран Домой» → «Добавить».';
+    else note.textContent = 'В меню Chrome или Edge найди «Установить FurWikWorld» или значок установки в адресной строке.';
+  });
+  window.addEventListener('appinstalled', () => { button.textContent = 'Приложение установлено ✓'; button.disabled = true; note.textContent = 'FurWikWorld добавлен на устройство.'; });
+  if ('serviceWorker' in navigator && location.protocol === 'https:') window.addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {}));
+})();
+</script>
+</body>
+</html>
