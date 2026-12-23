@@ -48,7 +48,7 @@
  }
  function initMascot(){
   if(document.getElementById("fww-mascot"))return;
-  const widget=document.createElement("aside");widget.id="fww-mascot";widget.className="mascot-widget";widget.innerHTML='<div class="mascot-bubble"><button type="button" aria-label="Закрыть">×</button><strong>Привет! Я Плюш 🐾</strong><p>Потерялся среди статей? Могу подсказать, с чего начать. Загляни в случайную статью или сохрани интересное на потом.</p><a href="#discover-more">Покажи находки дня ↗</a></div><button class="mascot-toggle" type="button" aria-label="Открыть подсказку маскота" aria-expanded="false">🐾</button>';
+  const widget=document.createElement("aside");widget.id="fww-mascot";widget.className="mascot-widget";widget.innerHTML='<div class="mascot-bubble"><button type="button" aria-label="Закрыть">×</button><strong>Привет! Я Плюш 🐾</strong><p>Потерялся среди статей? Могу подсказать, с чего начать. Загляни в случайную статью или сохрани интересное на потом.</p><a href="#discover-more">Покажи находки дня ↗</a></div><button class="mascot-toggle" type="button" aria-label="Открыть подсказку маскота" aria-expanded="false">🦊🐾</button>';
   document.body.appendChild(widget);
   const toggle=widget.querySelector(".mascot-toggle");
   toggle.addEventListener("click",()=>{const open=widget.classList.toggle("open");toggle.setAttribute("aria-expanded",String(open))});
